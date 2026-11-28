@@ -5064,19 +5064,3 @@ html body .page-content {
         transform: none;
     }
 }
-
-/* The footer is as wide as the window, which put the fixed side bar on top of
-   its text. Beside the bar (above 900px wide, bar showing) it starts where the
-   page content starts, at the same offsets as .page-content above. */
-@media (min-width: 901px) {
-    html body.loaded:not(.tbar-collapsed) .site-footer {
-        width: auto;
-        margin-left: 380px;
-    }
-}
-
-@media (min-width: 901px) and (max-width: 1100px) {
-    html body.loaded:not(.tbar-collapsed) .site-footer {
-        margin-left: 330px;
-    }
-}
