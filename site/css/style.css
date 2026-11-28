@@ -4605,6 +4605,10 @@ html body .page-content {
    not fit (under about 460px tall) the bar is capped to the window and the
    link list scrolls inside it, with the title still showing. Taller windows
    and the phone and tablet bar (900px and below) are untouched.
+   The sizes use dvh (the visible window) after a vh fallback: in Safari 100vh is
+   the window with its toolbars hidden, taller than what is on screen, which sized
+   the bar for a window up to ~100px taller than the visible one and pushed its
+   title off the top and its last row off the bottom.
    "html body" selectors and !important beat the older overlapping rules
    above, as in the block before this one.
    ------------------------------------------------------------------ */
@@ -4616,13 +4620,17 @@ html body .page-content {
         max-height: calc(100vh - 24px) !important;
         max-height: calc(100dvh - 24px) !important;
         padding: min(24px, 2.5vh) min(18px, 2.4vh) !important;
+        padding: min(24px, 2.5dvh) min(18px, 2.4dvh) !important;
         border-radius: clamp(14px, 3vh, 22px) !important;
+        border-radius: clamp(14px, 3dvh, 22px) !important;
     }
 
     html body .tbar-brand {
         flex: 0 0 auto !important;
         margin: 0 8px min(22px, 2.3vh) !important;
+        margin: 0 8px min(22px, 2.3dvh) !important;
         font-size: max(0.85rem, min(1.5rem, 2.5vh)) !important;
+        font-size: max(0.85rem, min(1.5rem, 2.5dvh)) !important;
         line-height: 1.2 !important;
     }
 
@@ -4630,6 +4638,7 @@ html body .page-content {
         flex: 1 1 auto !important;
         min-height: 0 !important;
         gap: min(8px, 0.85vh) !important;
+        gap: min(8px, 0.85dvh) !important;
         padding: 2px 6px 2px 2px !important;
         overflow-x: hidden !important;
         overflow-y: auto !important;
@@ -4644,9 +4653,12 @@ html body .page-content {
         box-sizing: border-box !important;
         min-height: 32px !important;
         padding: min(15px, 1.55vh) min(18px, 2vh) !important;
+        padding: min(15px, 1.55dvh) min(18px, 2dvh) !important;
         font-size: max(0.82rem, min(clamp(1rem, 2vw, 1.45rem), 2.4vh)) !important;
+        font-size: max(0.82rem, min(clamp(1rem, 2vw, 1.45rem), 2.4dvh)) !important;
         line-height: 1.15 !important;
         border-radius: clamp(9px, 1.8vh, 13px) !important;
+        border-radius: clamp(9px, 1.8dvh, 13px) !important;
     }
 }
 
