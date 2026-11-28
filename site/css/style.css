@@ -5064,3 +5064,12 @@ html body .page-content {
         transform: none;
     }
 }
+
+/* The side bar stops at the footer (above 900px wide): script.js sets
+   --tbar-shift, an upward offset, only while the footer is coming into view.
+   The bar keeps its size and moves up with the page, like a sticky sidebar. */
+@media (min-width: 901px) {
+    html body #tbar.tbar {
+        margin-top: var(--tbar-shift, 0px) !important;
+    }
+}

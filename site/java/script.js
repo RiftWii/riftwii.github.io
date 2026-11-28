@@ -2547,3 +2547,57 @@ if (motionToggle) {
     window.addEventListener("hashchange", route);
     load();
 })();
+
+// The side bar stops at the footer (above 900px wide). The bar is fixed and
+// centred in the window, so at the bottom of a page it sat on top of the
+// footer. While the footer is coming into view the bar is moved up with the page
+// so its bottom edge stays a small gap above the footer's top edge, like a
+// sticky sidebar at the end of a page; it keeps its size, and returns to its
+// normal fixed place when the page scrolls back up. It only sets one CSS
+// variable on the bar, --tbar-shift (its upward offset), and clears it when the
+// footer is out of the way. It runs from the scroll event, which the browser
+// already fires once per frame, so the bar never lags behind the page.
+(function () {
+    "use strict";
+
+    const bar = document.getElementById("tbar");
+    const footer = document.querySelector(".site-footer");
+    const desktop = window.matchMedia("(min-width: 901px)");
+
+    if (!bar || !footer) {
+        return;
+    }
+
+    const GAP = 14;
+
+    function fit() {
+        if (!desktop.matches || document.body.classList.contains("tbar-collapsed")) {
+            bar.style.removeProperty("--tbar-shift");
+            return;
+        }
+
+        // The bar's height is not affected by the shift, and its fixed position
+        // centres it, so its bottom edge without the shift is known.
+        const viewport = window.innerHeight;
+        const naturalBottom = (viewport + bar.offsetHeight) / 2;
+        const limit = footer.getBoundingClientRect().top - GAP;
+        const shift = Math.min(0, limit - naturalBottom);
+
+        if (shift < 0) {
+            bar.style.setProperty("--tbar-shift", shift + "px");
+        } else {
+            bar.style.removeProperty("--tbar-shift");
+        }
+    }
+
+    window.addEventListener("scroll", fit, { passive: true });
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+    desktop.addEventListener("change", fit);
+    // The footer also moves when the page above it changes height (a long list
+    // drawing its rows) without any scrolling.
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(fit).observe(document.body);
+    }
+    fit();
+})();
