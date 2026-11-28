@@ -1844,7 +1844,7 @@ if (motionToggle) {
             const img = el("img");
             img.src = previewUrl;
             img.alt = "Preview of " + (theme.name || theme.folder);
-            img.loading = "lazy";
+            img.loading = big ? "eager" : "lazy";
             preview.appendChild(img);
         } else {
             preview.appendChild(el("span", "theme-no-preview", "No preview yet"));
@@ -2300,7 +2300,7 @@ if (motionToggle) {
         if (url) {
             const img = document.createElement("img");
             img.alt = "";
-            img.loading = "lazy";
+            img.loading = big ? "eager" : "lazy";
             img.decoding = "async";
             img.addEventListener("load", () => letter.remove());
             img.addEventListener("error", () => img.remove());
@@ -2485,7 +2485,12 @@ if (motionToggle) {
             // The page reads the hash at load, then clears it; put the app's link back
             // in the address so it can be copied and shared.
             if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#" + encodeURIComponent(id));
-            window.scrollTo(0, Math.max(0, document.getElementById("appsBox").getBoundingClientRect().top + window.scrollY - 24));
+            // "instant": the page's smooth scrolling would otherwise still be moving
+            // (and can stop short) when the app page is already showing.
+            window.scrollTo({
+                top: Math.max(0, document.getElementById("appsBox").getBoundingClientRect().top + window.scrollY - 24),
+                behavior: "instant"
+            });
         } else {
             document.title = "Apps - RiftWii";
             detailEl.hidden = true;
