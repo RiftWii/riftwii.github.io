@@ -1,0 +1,203 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apps - RiftWii</title>
+    <meta name="description" content="Homebrew apps, games and emulators for the Wii, the same lineup the Rift Store installs from inside RiftWii.">
+    <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
+    <link rel="stylesheet" href="css/style.css?v=20261128-1">
+
+    <meta property="og:title" content="RiftWii Apps">
+    <meta
+        property="og:description"
+        content="Homebrew apps, games and emulators for the Wii, the same lineup the Rift Store installs from inside RiftWii."
+    >
+    <meta property="og:type" content="website">
+    <meta
+        property="og:image"
+        content="https://github.com/KakarottoCake/Riftwii/raw/main/docs/images/banner.png"
+    >
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RiftWii Apps">
+    <meta
+        name="twitter:description"
+        content="Homebrew apps, games and emulators for the Wii, the same lineup the Rift Store installs from inside RiftWii."
+    >
+    <meta
+        name="twitter:image"
+        content="https://github.com/KakarottoCake/Riftwii/raw/main/docs/images/banner.png"
+    >
+    <link
+        rel="icon"
+        type="image/png"
+        href="https://github.com/KakarottoCake/Riftwii/blob/main/hbc/icon.png?raw=true"
+    >
+</head>
+<!-- "loaded" from the start: this page has no title intro, so the navigation bar and the panels are there at once. -->
+<body class="loaded apps-page">
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <aside class="tbar delayed-ui" id="tbar" aria-label="Primary navigation">
+        <button
+            class="tbar-toggle"
+            id="tbarToggle"
+            type="button"
+            aria-label="Hide navigation"
+            aria-expanded="true"
+        >
+            <span class="tbar-arrow">‹</span>
+        </button>
+
+        <div class="tbar-brand">RIFTWII<span class="tbar-brand-extra"> NAVI</span></div>
+
+        <button
+            class="tbar-menu-button"
+            id="navMenuButton"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="navPanel"
+        >
+            <span class="tbar-menu-icon" aria-hidden="true"></span>
+            <span class="tbar-menu-text">Menu</span>
+        </button>
+
+        <nav class="tbar-links" id="navPanel" aria-label="Sections">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#download">Download</a>
+            <a href="themes.html">Themes</a>
+            <a class="active" href="apps.html" aria-current="page">Apps</a>
+            <a href="compatibility.html">Compatibility</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#tutorials">Tutorials</a>
+            <a href="index.html#socials">Socials</a>
+            <a href="index.html#credits">Credits</a>
+
+            <button
+                class="tbar-motion-toggle"
+                id="motionToggle"
+                type="button"
+                aria-pressed="false"
+            >
+                Animations: On
+            </button>
+        </nav>
+    </aside>
+    <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+    <main class="page-content">
+        <section class="page-section apps-top" id="top">
+            <div class="content-shell">
+                <article class="content-box intro-box section-box reveal-box">
+                    <span class="box-kicker">RIFTWII</span>
+                    <h1>Homebrew for your Wii</h1>
+                    <p>
+                        Games, emulators and tools you can run from your SD card. This is the same lineup the Rift Store offers inside RiftWii, so anything you find here you can also install straight from your Wii.
+                    </p>
+                    <div class="themes-actions">
+                        <a class="download-button" href="#apps">Browse apps</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="apps">
+            <div class="content-shell">
+                <!-- No reveal-box here: the list is far taller than the screen, so the reveal observer would never see 14% of it. -->
+                <article class="content-box section-box box-visible" id="appsBox">
+                    <div id="appsListView">
+                        <span class="box-kicker">APPS</span>
+                        <h2>Find an app</h2>
+                        <p id="appsCount">Loading the list…</p>
+
+                        <div class="tutorial-browser" id="appsBrowser" hidden>
+                            <div class="tutorial-search-wrap">
+                                <input
+                                    class="tutorial-search"
+                                    id="appsSearch"
+                                    type="search"
+                                    placeholder="Search by name, author or description"
+                                    aria-label="Search apps"
+                                >
+                            </div>
+                            <div class="apps-tabs" id="appsTabs" role="group" aria-label="Categories"></div>
+                            <div class="compat-filters apps-filters" role="group" aria-label="Filters">
+                                <div class="compat-filter">
+                                    <label for="appsPlatform">Console</label>
+                                    <select id="appsPlatform">
+                                        <option value="all">Any</option>
+                                        <option value="wii">Wii</option>
+                                        <option value="vwii">Wii U vWii</option>
+                                        <option value="mini">Wii mini</option>
+                                    </select>
+                                </div>
+                                <div class="compat-filter">
+                                    <label for="appsControls">Controller</label>
+                                    <select id="appsControls"><option value="all">Any</option></select>
+                                </div>
+                                <div class="compat-filter">
+                                    <label for="appsSort">Sort by</label>
+                                    <select id="appsSort">
+                                        <option value="name">Name</option>
+                                        <option value="new">Newest release</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="appsList" aria-live="polite"></div>
+                    </div>
+
+                    <div id="appsDetail" hidden></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="install">
+            <div class="content-shell">
+                <article class="content-box section-box reveal-box">
+                    <span class="box-kicker">INSTALL</span>
+                    <h2>Getting an app onto your Wii</h2>
+                    <div class="theme-steps">
+                        <div class="theme-step">
+                            <h3>From your Wii</h3>
+                            <p>Open RiftWii and go to <strong>Settings &gt; Online &gt; Rift Store</strong>. Pick an app and RiftWii downloads and installs it for you.</p>
+                        </div>
+                        <div class="theme-step">
+                            <h3>By hand</h3>
+                            <p>Download the app's file from its page here, check the SHA-256 if you like, and unpack it onto your SD card as the app's own instructions say.</p>
+                        </div>
+                    </div>
+                    <p class="themes-note">
+                        The list itself is
+                        <a href="/apps/apps.json">apps.json</a>.
+                        Each app belongs to its author, and its download comes from the author's own page.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-main">
+                <span class="footer-label">Website by</span>
+                <span class="footer-author">Ｄｉａ！♪～☆</span>
+            </div>
+            <div class="footer-year">
+                RiftWii 2026 · Not affiliated with Nintendo
+            </div>
+        </div>
+    </footer>
+
+    <script src="java/script.js?v=20261128-1"></script>
+<script src="java/lightbox.js?v=20261021-6"></script>
+</body>
+</html>
