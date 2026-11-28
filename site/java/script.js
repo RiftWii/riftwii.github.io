@@ -2550,13 +2550,13 @@ if (motionToggle) {
 
 // The side bar stops at the footer (above 900px wide). The bar is fixed and
 // centred in the window, so at the bottom of a page it sat on top of the
-// footer. While the footer is coming into view the bar shrinks to fit above it
-// and moves up with the page, keeping a small gap, then returns to its normal
-// place when the page scrolls back up. It sets two CSS variables on the bar
-// (--tbar-u, the height unit its sizes are built from, and --tbar-shift, its
-// upward offset) and clears them when the footer is out of the way, so the
-// short-window sizing in style.css is otherwise untouched. Work is done once
-// from a passive scroll listener.
+// footer. While the footer is coming into view the bar is moved up with the page
+// so its bottom edge stays a small gap above the footer's top edge, like a
+// sticky sidebar at the end of a page; it keeps its size, and returns to its
+// normal fixed place when the page scrolls back up. It only sets one CSS
+// variable on the bar, --tbar-shift (its upward offset), and clears it when the
+// footer is out of the way. It runs from the scroll event, which the browser
+// already fires once per frame, so the bar never lags behind the page.
 (function () {
     "use strict";
 
@@ -2569,50 +2569,25 @@ if (motionToggle) {
     }
 
     const GAP = 14;
-    const EDGE = 12;
 
-    function clear() {
-        bar.style.removeProperty("--tbar-u");
-        bar.style.removeProperty("--tbar-shift");
-    }
-
-    // Runs from the scroll event, which the browser already fires once per
-    // frame, so the bar is moved in the same frame as the page and never lags
-    // behind it. The bar's height follows its unit, so a few passes settle it.
     function fit() {
         if (!desktop.matches || document.body.classList.contains("tbar-collapsed")) {
-            clear();
+            bar.style.removeProperty("--tbar-shift");
             return;
         }
 
+        // The bar's height is not affected by the shift, and its fixed position
+        // centres it, so its bottom edge without the shift is known.
         const viewport = window.innerHeight;
-        const footerTop = footer.getBoundingClientRect().top;
+        const naturalBottom = (viewport + bar.offsetHeight) / 2;
+        const limit = footer.getBoundingClientRect().top - GAP;
+        const shift = Math.min(0, limit - naturalBottom);
 
-        // Footer still below the space the bar can use: nothing to do.
-        if (footerTop >= viewport - EDGE) {
-            clear();
-            return;
+        if (shift < 0) {
+            bar.style.setProperty("--tbar-shift", shift + "px");
+        } else {
+            bar.style.removeProperty("--tbar-shift");
         }
-
-        const room = Math.max(120, Math.min(viewport - 2 * EDGE, footerTop - GAP - EDGE));
-        const largest = viewport / 100;
-        let unit = parseFloat(bar.style.getPropertyValue("--tbar-u")) || largest;
-        let height = bar.offsetHeight;
-
-        for (let pass = 0; pass < 6 && height > 0; pass += 1) {
-            const tooTall = height > room + 1.5;
-            const canGrow = height < room - 1.5 && unit < largest - 0.01;
-            if (!tooTall && !canGrow) {
-                break;
-            }
-            unit = Math.min(largest, unit * (room / height));
-            bar.style.setProperty("--tbar-u", unit + "px");
-            height = bar.offsetHeight;
-        }
-
-        const naturalTop = (viewport - height) / 2;
-        const top = Math.max(EDGE, Math.min(naturalTop, footerTop - GAP - height));
-        bar.style.setProperty("--tbar-shift", (top - naturalTop) + "px");
     }
 
     window.addEventListener("scroll", fit, { passive: true });
