@@ -4751,8 +4751,26 @@ html body .page-content {
     font-size: 0.8em;
 }
 
-.apps-page .apps-filters {
+.apps-page .compat-filters.apps-filters {
+    display: grid;
+    gap: 12px;
     margin-top: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.apps-page .apps-filters .compat-filter {
+    flex: none;
+    max-width: none;
+}
+
+@media (max-width: 600px) {
+    .apps-page .compat-filters.apps-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .apps-page .apps-filters .compat-filter:last-child {
+        grid-column: 1 / -1;
+    }
 }
 
 .apps-page .compat-filter label {
@@ -4763,10 +4781,17 @@ html body .page-content {
 
 .apps-page .compat-filter select {
     width: 100%;
-    padding: 9px 12px;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 9px 38px 9px 12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238feaff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 8px;
     border: 1px solid rgba(126, 195, 255, 0.3);
     border-radius: 12px;
-    background: rgba(4, 8, 40, 0.55);
+    background-color: rgba(4, 8, 40, 0.55);
     color: #eafdff;
     font-family: Arial, sans-serif;
     font-size: 0.92rem;
@@ -4996,10 +5021,6 @@ html body .page-content {
         padding-top: 14px;
     }
 
-    .apps-page .compat-filter {
-        flex: 1 1 calc(50% - 6px);
-        max-width: none;
-    }
 
     .apps-page .app-head {
         gap: 14px;
