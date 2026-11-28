@@ -4594,7 +4594,7 @@ html body .page-content {
 }
 
 /* ------------------------------------------------------------------
-   Side bar in windows that are not tall enough (above 900px wide)
+   Side bar sizing and stopping at the footer (above 900px wide)
 
    At its normal size the bar (title, nine links and the Animations button)
    is about 850px tall plus its 24px gap to the window edge, so in any window
@@ -4609,28 +4609,33 @@ html body .page-content {
    the window with its toolbars hidden, taller than what is on screen, which sized
    the bar for a window up to ~100px taller than the visible one and pushed its
    title off the top and its last row off the bottom.
+   --tbar-u is the height unit the sizes are built from (1dvh by default). The
+   script sets it, and --tbar-shift, only while the footer is coming into view:
+   the bar then shrinks to fit above the footer and moves up so it never
+   overlaps it (see "The side bar stops at the footer" in script.js).
    "html body" selectors and !important beat the older overlapping rules
    above, as in the block before this one.
    ------------------------------------------------------------------ */
-@media (min-width: 901px) and (max-height: 950px) {
+@media (min-width: 901px) {
     html body #tbar.tbar {
         display: flex !important;
         flex-direction: column !important;
         box-sizing: border-box !important;
+        margin-top: var(--tbar-shift, 0px) !important;
         max-height: calc(100vh - 24px) !important;
         max-height: calc(100dvh - 24px) !important;
         padding: min(24px, 2.5vh) min(18px, 2.4vh) !important;
-        padding: min(24px, 2.5dvh) min(18px, 2.4dvh) !important;
+        padding: min(24px, calc(2.5 * var(--tbar-u, 1dvh))) min(18px, calc(2.4 * var(--tbar-u, 1dvh))) !important;
         border-radius: clamp(14px, 3vh, 22px) !important;
-        border-radius: clamp(14px, 3dvh, 22px) !important;
+        border-radius: clamp(14px, calc(3 * var(--tbar-u, 1dvh)), 22px) !important;
     }
 
     html body .tbar-brand {
         flex: 0 0 auto !important;
         margin: 0 8px min(22px, 2.3vh) !important;
-        margin: 0 8px min(22px, 2.3dvh) !important;
+        margin: 0 8px min(22px, calc(2.3 * var(--tbar-u, 1dvh))) !important;
         font-size: max(0.85rem, min(1.5rem, 2.5vh)) !important;
-        font-size: max(0.85rem, min(1.5rem, 2.5dvh)) !important;
+        font-size: max(0.85rem, min(1.5rem, calc(2.5 * var(--tbar-u, 1dvh)))) !important;
         line-height: 1.2 !important;
     }
 
@@ -4638,7 +4643,7 @@ html body .page-content {
         flex: 1 1 auto !important;
         min-height: 0 !important;
         gap: min(8px, 0.85vh) !important;
-        gap: min(8px, 0.85dvh) !important;
+        gap: min(8px, calc(0.85 * var(--tbar-u, 1dvh))) !important;
         padding: 2px 6px 2px 2px !important;
         overflow-x: hidden !important;
         overflow-y: auto !important;
@@ -4653,12 +4658,12 @@ html body .page-content {
         box-sizing: border-box !important;
         min-height: 32px !important;
         padding: min(15px, 1.55vh) min(18px, 2vh) !important;
-        padding: min(15px, 1.55dvh) min(18px, 2dvh) !important;
+        padding: min(15px, calc(1.55 * var(--tbar-u, 1dvh))) min(18px, calc(2 * var(--tbar-u, 1dvh))) !important;
         font-size: max(0.82rem, min(clamp(1rem, 2vw, 1.45rem), 2.4vh)) !important;
-        font-size: max(0.82rem, min(clamp(1rem, 2vw, 1.45rem), 2.4dvh)) !important;
+        font-size: max(0.82rem, min(clamp(1rem, 2vw, 1.45rem), calc(2.4 * var(--tbar-u, 1dvh)))) !important;
         line-height: 1.15 !important;
         border-radius: clamp(9px, 1.8vh, 13px) !important;
-        border-radius: clamp(9px, 1.8dvh, 13px) !important;
+        border-radius: clamp(9px, calc(1.8 * var(--tbar-u, 1dvh)), 13px) !important;
     }
 }
 
