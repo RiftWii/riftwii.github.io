@@ -3,7 +3,7 @@
 # Main Features:
 
 - Loads Riivolution-format packs without a disc
-- Big mods (CTGPR 1.02, REX, P+) work without launchers (CTGPR 1.03 does not work from RiftWii yet)
+- Big mods (CTGPR 1.02 and 1.03, REX, P+) work without launchers
 - Play from SD, USB, with FAT32 or NTFS
 
 # Game Management:
