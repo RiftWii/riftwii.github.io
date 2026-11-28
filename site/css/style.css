@@ -4594,40 +4594,42 @@ html body .page-content {
 }
 
 /* ------------------------------------------------------------------
-   Side bar in short windows (above 900px wide)
+   Side bar in windows that are not tall enough (above 900px wide)
 
-   The side bar is about 690px tall at its normal size, so in a window
-   shorter than that its last rows (Credits, Animations) were cut off below
-   the window edge. Up to 740px tall everything in it scales with the window
-   height, down to 32px rows and 13px text; the bar stays centred. Where even
-   that does not fit (under about 400px tall) the bar is capped to the window
-   and the link list scrolls inside it, with the title still showing. Taller
-   windows and the phone and tablet bar (900px and below) are untouched.
+   At its normal size the bar (title, nine links and the Animations button)
+   is about 850px tall plus its 24px gap to the window edge, so in any window
+   shorter than about 950px its first or last rows were cut off. Up to 950px
+   tall everything in it scales with the window height (the sizes below are the
+   normal ones, capped at a share of the height that reaches them at 950px),
+   down to 32px rows and 13px text; the bar stays centred. Where even that does
+   not fit (under about 460px tall) the bar is capped to the window and the
+   link list scrolls inside it, with the title still showing. Taller windows
+   and the phone and tablet bar (900px and below) are untouched.
    "html body" selectors and !important beat the older overlapping rules
    above, as in the block before this one.
    ------------------------------------------------------------------ */
-@media (min-width: 901px) and (max-height: 740px) {
+@media (min-width: 901px) and (max-height: 950px) {
     html body #tbar.tbar {
         display: flex !important;
         flex-direction: column !important;
         box-sizing: border-box !important;
         max-height: calc(100vh - 24px) !important;
         max-height: calc(100dvh - 24px) !important;
-        padding: clamp(10px, 3.2vh, 24px) clamp(10px, 2.4vh, 18px) !important;
+        padding: min(24px, 2.5vh) min(18px, 2.4vh) !important;
         border-radius: clamp(14px, 3vh, 22px) !important;
     }
 
     html body .tbar-brand {
         flex: 0 0 auto !important;
-        margin: 0 8px clamp(8px, 3vh, 22px) !important;
-        font-size: clamp(0.85rem, 3.2vh, 1.5rem) !important;
+        margin: 0 8px min(22px, 2.3vh) !important;
+        font-size: max(0.85rem, min(1.5rem, 2.5vh)) !important;
         line-height: 1.2 !important;
     }
 
     html body .tbar-links {
         flex: 1 1 auto !important;
         min-height: 0 !important;
-        gap: clamp(3px, 1vh, 8px) !important;
+        gap: min(8px, 0.85vh) !important;
         padding: 2px 6px 2px 2px !important;
         overflow-x: hidden !important;
         overflow-y: auto !important;
@@ -4641,8 +4643,8 @@ html body .page-content {
         flex: 0 0 auto !important;
         box-sizing: border-box !important;
         min-height: 32px !important;
-        padding: clamp(6px, 2vh, 15px) clamp(10px, 2vh, 18px) !important;
-        font-size: clamp(0.82rem, 3.1vh, clamp(1rem, 2vw, 1.45rem)) !important;
+        padding: min(15px, 1.55vh) min(18px, 2vh) !important;
+        font-size: max(0.82rem, min(clamp(1rem, 2vw, 1.45rem), 2.4vh)) !important;
         line-height: 1.15 !important;
         border-radius: clamp(9px, 1.8vh, 13px) !important;
     }
@@ -5048,5 +5050,21 @@ html body .page-content {
 
     .apps-page .content-box a.app-card:hover {
         transform: none;
+    }
+}
+
+/* The footer is as wide as the window, which put the fixed side bar on top of
+   its text. Beside the bar (above 900px wide, bar showing) it starts where the
+   page content starts, at the same offsets as .page-content above. */
+@media (min-width: 901px) {
+    html body.loaded:not(.tbar-collapsed) .site-footer {
+        width: auto;
+        margin-left: 380px;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+    html body.loaded:not(.tbar-collapsed) .site-footer {
+        margin-left: 330px;
     }
 }
