@@ -1,0 +1,180 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms - RiftWii</title>
+    <meta name="description" content="Public GameCube online rooms hosted from RiftWii, with the room code to join each one.">
+    <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
+    <link rel="stylesheet" href="css/style.css?v=20261128-10">
+
+    <meta property="og:title" content="RiftWii Rooms">
+    <meta
+        property="og:description"
+        content="Public GameCube online rooms hosted from RiftWii, with the room code to join each one."
+    >
+    <meta property="og:type" content="website">
+    <meta
+        property="og:image"
+        content="https://github.com/KakarottoCake/Riftwii/raw/main/docs/images/banner.png"
+    >
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RiftWii Rooms">
+    <meta
+        name="twitter:description"
+        content="Public GameCube online rooms hosted from RiftWii, with the room code to join each one."
+    >
+    <meta
+        name="twitter:image"
+        content="https://github.com/KakarottoCake/Riftwii/raw/main/docs/images/banner.png"
+    >
+    <link
+        rel="icon"
+        type="image/png"
+        href="https://github.com/KakarottoCake/Riftwii/blob/main/hbc/icon.png?raw=true"
+    >
+</head>
+<!-- "loaded" from the start: this page has no title intro, so the navigation bar and the panels are there at once. -->
+<body class="loaded rooms-page">
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <aside class="tbar delayed-ui" id="tbar" aria-label="Primary navigation">
+        <button
+            class="tbar-toggle"
+            id="tbarToggle"
+            type="button"
+            aria-label="Hide navigation"
+            aria-expanded="true"
+        >
+            <span class="tbar-arrow">‹</span>
+        </button>
+
+        <div class="tbar-brand">RIFTWII<span class="tbar-brand-extra"> NAVI</span></div>
+
+        <button
+            class="tbar-menu-button"
+            id="navMenuButton"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="navPanel"
+        >
+            <span class="tbar-menu-icon" aria-hidden="true"></span>
+            <span class="tbar-menu-text">Menu</span>
+        </button>
+
+        <nav class="tbar-links" id="navPanel" aria-label="Sections">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#download">Download</a>
+            <a href="themes.html">Themes</a>
+            <a href="apps.html">Apps</a>
+            <a href="compatibility.html">Compatibility</a>
+            <a class="active" href="rooms.html" aria-current="page">Rooms</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#tutorials">Tutorials</a>
+            <a href="index.html#socials">Socials</a>
+            <a href="index.html#credits">Credits</a>
+
+            <button
+                class="tbar-motion-toggle"
+                id="motionToggle"
+                type="button"
+                aria-pressed="false"
+            >
+                Animations: On
+            </button>
+        </nav>
+    </aside>
+    <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+    <main class="page-content">
+        <section class="page-section rooms-top" id="top">
+            <div class="content-shell">
+                <article class="content-box intro-box section-box reveal-box">
+                    <span class="box-kicker">RIFTWII</span>
+                    <h1>Online rooms</h1>
+                    <p>
+                        Public GameCube rooms that people are hosting from RiftWii right now. Pick one, type its code into RiftWii on your Wii, and play.
+                    </p>
+                    <div class="themes-actions">
+                        <a class="download-button" href="#rooms">See the rooms</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="rooms">
+            <div class="content-shell">
+                <article class="content-box section-box box-visible">
+                    <span class="box-kicker">ROOMS</span>
+                    <h2>Open rooms</h2>
+                    <p class="rooms-stats" id="roomsStats" aria-live="polite">Loading the rooms…</p>
+
+                    <div class="rooms-filter" id="roomsFilterWrap" hidden>
+                        <label for="roomsFilter">Game</label>
+                        <input
+                            id="roomsFilter"
+                            class="rooms-input"
+                            type="search"
+                            list="roomsGames"
+                            placeholder="Game title or ID"
+                            autocomplete="off"
+                            aria-label="Filter rooms by game"
+                        >
+                        <datalist id="roomsGames"></datalist>
+                    </div>
+
+                    <div id="roomsList" aria-live="polite"></div>
+                    <p class="rooms-updated" id="roomsUpdated"></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="how">
+            <div class="content-shell">
+                <article class="content-box section-box reveal-box">
+                    <span class="box-kicker">HOW IT WORKS</span>
+                    <h2>How rooms work</h2>
+                    <div class="theme-steps">
+                        <div class="theme-step">
+                            <h3>Made in RiftWii</h3>
+                            <p>Rooms are created from inside RiftWii. Host one and choose <strong>Public</strong> to have it listed here.</p>
+                        </div>
+                        <div class="theme-step">
+                            <h3>Private rooms stay private</h3>
+                            <p>Private rooms are never listed. They only count in the totals above, as numbers.</p>
+                        </div>
+                        <div class="theme-step">
+                            <h3>Straight to each other</h3>
+                            <p>Consoles connect directly to each other, so nothing you play goes through our server. The server only lists the rooms.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-main">
+                <span class="footer-label">Website by</span>
+                <span class="footer-author">Ｄｉａ！♪～☆</span>
+            </div>
+            <div class="footer-year">
+                RiftWii 2026 · Not affiliated with Nintendo
+            </div>
+        </div>
+    </footer>
+
+    <script src="java/script.js?v=20261128-6"></script>
+    <script src="java/rooms.js?v=20261219-1"></script>
+<script src="java/lightbox.js?v=20261021-6"></script>
+</body>
+</html>
