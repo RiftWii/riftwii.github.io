@@ -5121,7 +5121,7 @@ html body .page-content {
     color: rgba(190, 206, 245, 0.7);
 }
 
-.rooms-page .rooms-filter {
+.rooms-page .rooms-filter:not([hidden]) {
     display: flex;
     flex-direction: column;
     gap: 6px;

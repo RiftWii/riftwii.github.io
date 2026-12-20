@@ -53,6 +53,8 @@
     let controller = null;
     let lastFetch = 0;
     let copiedCode = "";
+    let hasError = false;
+    let hideAbort = false;
 
     function el(tag, className, text) {
         const node = document.createElement(tag);
@@ -207,6 +209,7 @@
         });
         codeRow.appendChild(code);
         codeRow.appendChild(button);
+        button.dataset.code = room.code;
         card.appendChild(codeRow);
         return card;
     }
@@ -233,7 +236,16 @@
     }
 
     function renderList() {
+        // A rebuild would drop keyboard focus from a Copy button, so note which
+        // room's button has it and give it back to the same room's new button.
+        const focused = document.activeElement;
+        const focusCode = focused && listEl.contains(focused) && focused.dataset ? focused.dataset.code : "";
         listEl.textContent = "";
+        if (hasError) {
+            // Stays until a refresh succeeds, whatever else re-renders the list.
+            listEl.appendChild(el("p", "rooms-status rooms-error",
+                "Can\u2019t reach the rooms server right now. Your game isn\u2019t affected. Trying again shortly\u2026"));
+        }
         if (!loaded) return;
         if (!rooms.length) {
             listEl.appendChild(el("p", "rooms-status",
@@ -251,15 +263,10 @@
         const grid = el("div", "room-grid");
         shown.forEach((room) => grid.appendChild(buildCard(room)));
         listEl.appendChild(grid);
-    }
-
-    function renderError() {
-        // Keep showing the last good list, if there is one, under the message.
-        const old = listEl.querySelector(".rooms-error");
-        if (old) old.remove();
-        const box = el("p", "rooms-status rooms-error",
-            "Can\u2019t reach the rooms server right now. Your game isn\u2019t affected. Trying again shortly\u2026");
-        listEl.insertBefore(box, listEl.firstChild);
+        if (focusCode) {
+            const again = [...grid.querySelectorAll(".room-copy")].find((b) => b.dataset.code === focusCode);
+            if (again) again.focus();
+        }
     }
 
     function fetchJson(url, signal) {
@@ -296,22 +303,31 @@
             stats = statsData;
             loaded = true;
             failures = 0;
+            hasError = false;
             renderStats();
             renderFilterOptions();
             renderList();
             updatedEl.textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) +
                 ". Refreshes every 15 seconds while this page is open.";
         }).catch(() => {
+            // Stop the other request too (the stats one may still be pending).
+            if (controller) controller.abort();
+            // Leaving the tab aborts the request on purpose: not a failure.
+            if (hideAbort) return;
             failures += 1;
-            if (!loaded) {
-                statsEl.textContent = "The rooms list didn\u2019t load.";
-                listEl.textContent = "";
-            }
-            renderError();
+            hasError = true;
+            if (!loaded) statsEl.textContent = "The rooms list didn\u2019t load.";
+            renderList();
         }).finally(() => {
             clearTimeout(abortTimer);
             inFlight = false;
             controller = null;
+            if (hideAbort) {
+                hideAbort = false;
+                // Back already? Fetch again now; otherwise resume on return.
+                schedule(0);
+                return;
+            }
             const wait = failures ? Math.min(REFRESH_MS * Math.pow(2, failures), MAX_BACKOFF_MS) : REFRESH_MS;
             schedule(wait);
         });
@@ -341,7 +357,10 @@
         if (document.hidden) {
             clearTimeout(timer);
             timer = null;
-            if (controller) controller.abort();
+            if (controller) {
+                hideAbort = true;
+                controller.abort();
+            }
         } else if (!inFlight) {
             // Back on the tab: refresh now unless a fetch just happened.
             const since = Date.now() - lastFetch;
