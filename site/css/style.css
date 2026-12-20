@@ -5073,3 +5073,181 @@ html body .page-content {
         margin-top: var(--tbar-shift, 0px) !important;
     }
 }
+
+/* The Rooms page (rooms.html). It reuses the panels and the navigation bar;
+   these rules are the stats line, the game filter and the room cards. */
+.rooms-page .rooms-top .content-shell {
+    padding-top: clamp(48px, 9vh, 96px);
+}
+
+.rooms-page .content-box h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+    font-weight: normal;
+    line-height: 1.12;
+    color: #f6fbff;
+    text-shadow:
+        0 0 18px rgba(88, 221, 255, 0.3),
+        0 0 36px rgba(158, 80, 255, 0.22);
+}
+
+.rooms-page .content-box h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: normal;
+    color: #f6fbff;
+    overflow-wrap: anywhere;
+}
+
+.rooms-page .content-box a {
+    color: #8feaff;
+}
+
+.rooms-page .content-box a.download-button {
+    color: #eafdff;
+}
+
+.rooms-page [hidden] {
+    display: none;
+}
+
+.rooms-page .rooms-stats {
+    font-size: 1.2rem;
+    color: #eafdff;
+}
+
+.rooms-page .rooms-stats-note {
+    font-size: 0.85rem;
+    color: rgba(190, 206, 245, 0.7);
+}
+
+.rooms-page .rooms-filter:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 360px;
+    margin-top: 16px;
+}
+
+.rooms-page .rooms-filter label {
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    color: rgba(190, 206, 245, 0.85);
+}
+
+.rooms-page .rooms-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid rgba(126, 195, 255, 0.3);
+    border-radius: 12px;
+    background-color: rgba(4, 8, 40, 0.55);
+    color: #eafdff;
+    font-family: Arial, sans-serif;
+    font-size: 0.92rem;
+}
+
+.rooms-page .rooms-input:focus-visible,
+.rooms-page .room-copy:focus-visible {
+    outline: 2px solid #8feaff;
+    outline-offset: 2px;
+}
+
+.rooms-page .rooms-status {
+    margin-top: 16px;
+    color: rgba(190, 206, 245, 0.85);
+}
+
+.rooms-page .rooms-error {
+    padding: 10px 14px;
+    border: 1px solid rgba(230, 184, 64, 0.55);
+    border-radius: 12px;
+    background: rgba(210, 153, 34, 0.18);
+    color: #ffe3a3;
+}
+
+.rooms-page .rooms-updated {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: rgba(190, 206, 245, 0.6);
+}
+
+.rooms-page .room-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.rooms-page .room-card {
+    min-width: 0;
+    padding: 14px 16px 16px;
+    border: 1px solid rgba(126, 195, 255, 0.2);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(25, 57, 118, 0.34), rgba(73, 31, 132, 0.28));
+    box-shadow: 0 10px 28px rgba(0, 0, 30, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.rooms-page .room-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    color: rgba(190, 206, 245, 0.85);
+}
+
+.rooms-page .room-id {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: rgba(190, 206, 245, 0.7);
+}
+
+.rooms-page .room-pill {
+    padding: 2px 10px;
+    border: 1px solid rgba(98, 217, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(59, 211, 255, 0.14);
+    color: #d6f6ff;
+    font-size: 0.78rem;
+}
+
+.rooms-page .room-pill-netplay {
+    border-color: rgba(190, 140, 255, 0.5);
+    background: rgba(158, 80, 255, 0.2);
+    color: #ecdcff;
+}
+
+.rooms-page .room-code-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 12px;
+}
+
+.rooms-page .room-code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    letter-spacing: 0.06em;
+    color: #f6fbff;
+    text-shadow: 0 0 14px rgba(88, 221, 255, 0.35);
+    user-select: all;
+}
+
+.rooms-page .room-copy {
+    min-width: 76px;
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 1px solid rgba(126, 229, 255, 0.45);
+    border-radius: 12px;
+    background: rgba(59, 211, 255, 0.16);
+    color: #eafdff;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.rooms-page .room-copy:hover {
+    background: rgba(59, 211, 255, 0.3);
+}
