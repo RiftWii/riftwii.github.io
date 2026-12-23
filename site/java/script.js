@@ -1844,7 +1844,7 @@ if (motionToggle) {
             const img = el("img");
             img.src = previewUrl;
             img.alt = "Preview of " + (theme.name || theme.folder);
-            img.loading = big ? "eager" : "lazy";
+            img.loading = "lazy";
             preview.appendChild(img);
         } else {
             preview.appendChild(el("span", "theme-no-preview", "No preview yet"));
