@@ -2,7 +2,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Games:
 
-- Wii and GameCube games from USB, SD or the disc
+- Wii and GameCube games from USB or SD
+- Wii games from the disc
 - WBFS, ISO and Dolphin's RVZ files
 - USB drives in FAT32, NTFS or WBFS
 - WiiWare and Virtual Console channels
