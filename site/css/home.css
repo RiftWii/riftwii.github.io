@@ -1,0 +1,364 @@
+/* SPDX-FileCopyrightText: 2026 RiftWii contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The home page's own layout, on top of style.css's sky, panels and logo. */
+
+.hero-pitch,
+.hero-pitch p,
+.content-box p,
+.pillar p,
+.feature-group li {
+    font-family: "Rounded", sans-serif;
+}
+
+/* ---- First screen ---- */
+
+.hero {
+    flex-direction: column;
+    align-items: center;
+    padding-top: clamp(56px, 9vh, 104px);
+}
+
+.hero-pitch {
+    margin-top: 34px;
+    max-width: 760px;
+    text-align: center;
+}
+
+.hero-stack .hero-pitch h2 {
+    margin: 0;
+    color: #f6fbff;
+    font-size: clamp(1.6rem, 3.3vw, 2.65rem);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+}
+
+.hero-stack .hero-pitch p {
+    max-width: 620px;
+    margin: 16px auto 0;
+    color: rgba(217, 229, 255, 0.86);
+    font-size: clamp(1rem, 1.35vw, 1.14rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.hero-actions .download-button {
+    margin-top: 0;
+    min-height: 52px;
+    padding: 12px 26px;
+    font-size: 1.04rem;
+}
+
+.hero-primary {
+    border-color: rgba(150, 236, 255, 0.75);
+    background: linear-gradient(100deg, #1c8fdc, #6a4df0);
+    color: #ffffff;
+    box-shadow:
+        0 0 22px rgba(47, 182, 233, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.hero-primary:hover,
+.hero-primary:focus-visible {
+    border-color: #d9f8ff;
+    box-shadow:
+        0 0 34px rgba(47, 182, 233, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.download-button:focus-visible,
+.release-needs a:focus-visible {
+    outline: 2px solid #bdf1ff;
+    outline-offset: 3px;
+}
+
+.hero-stack .hero-pitch .hero-note {
+    margin-top: 18px;
+    color: rgba(190, 210, 250, 0.72);
+    font-size: 0.92rem;
+}
+
+/* RiftWii on a TV: a thin dark frame, lit from behind by the rift. */
+.hero-screen {
+    position: relative;
+    width: min(820px, 100%);
+    margin: 48px 0 0;
+    padding: 10px;
+    border: 1px solid rgba(135, 200, 255, 0.28);
+    border-radius: 22px;
+    background: linear-gradient(160deg, #101a3c, #0a0d24);
+    box-shadow:
+        0 0 90px rgba(47, 150, 255, 0.34),
+        0 0 160px rgba(150, 90, 255, 0.22),
+        0 26px 60px rgba(0, 0, 20, 0.55);
+}
+
+.hero-screen img,
+.side-picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hero-screen img {
+    border-radius: 13px;
+}
+
+/* ---- What it is, in six ---- */
+
+.pillars-shell {
+    padding: 56px 0 30px;
+}
+
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.pillar {
+    padding: 24px 22px 26px;
+    border: 1px solid rgba(135, 181, 255, 0.18);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(12, 27, 75, 0.72), rgba(38, 15, 83, 0.56));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.pillar-icon {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: #8feaff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 7px rgba(80, 205, 255, 0.55));
+}
+
+.pillar h3 {
+    margin: 14px 0 8px;
+    color: #f4fbff;
+    font-size: 1.16rem;
+}
+
+.pillar p {
+    margin: 0;
+    color: rgba(217, 229, 255, 0.8);
+    font-size: 0.97rem;
+    line-height: 1.6;
+}
+
+/* ---- Download ---- */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin: 24px 0 28px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(126, 229, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(47, 182, 233, 0.16);
+    color: #c9f4ff;
+    font-size: 1.05rem;
+}
+
+.steps h3 {
+    margin: 12px 0 6px;
+    color: #f4fbff;
+    font-size: 1.08rem;
+}
+
+.content-box .steps p {
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.steps b {
+    color: #d8f5ff;
+    font-weight: inherit;
+}
+
+.release-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 22px 26px;
+    text-align: left;
+}
+
+.release-row .release-type {
+    margin-bottom: 4px;
+}
+
+.release-row h3 {
+    margin: 0;
+}
+
+.release-row .download-button {
+    flex: none;
+    margin-top: 0;
+    min-height: 50px;
+    padding: 12px 28px;
+}
+
+.content-box .release-needs {
+    margin-top: 18px;
+    font-size: 0.94rem;
+}
+
+.release-needs a {
+    color: #8feaff;
+    white-space: nowrap;
+}
+
+/* ---- Text beside a picture ---- */
+
+.side-box {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 34px;
+}
+
+.side-flip .side-text {
+    order: 2;
+}
+
+.side-picture img {
+    border: 1px solid rgba(120, 211, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 0 34px rgba(65, 160, 255, 0.16);
+}
+
+/* ---- Features ---- */
+
+.grid-image img {
+    margin: 0;
+}
+
+.all-features {
+    padding-top: 14px;
+}
+
+.content-box .features-note {
+    margin-top: 26px;
+    text-align: center;
+}
+
+/* ---- Smaller screens ---- */
+
+@media (max-width: 1180px) {
+    .pillars,
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-pitch {
+        margin-top: 22px;
+    }
+
+    .side-box {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .side-flip .side-text {
+        order: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .pillars,
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .pillar {
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        column-gap: 16px;
+        padding: 18px;
+    }
+
+    .pillar h3 {
+        align-self: center;
+        margin: 0;
+    }
+
+    .pillar p {
+        grid-column: 2;
+        margin-top: 6px;
+    }
+
+    .steps li {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        column-gap: 16px;
+    }
+
+    .steps h3 {
+        align-self: center;
+        margin: 0;
+    }
+
+    .steps p {
+        grid-column: 2;
+        margin-top: 4px;
+    }
+
+    .hero-actions .download-button {
+        width: 100%;
+    }
+
+    .hero-screen {
+        margin-top: 34px;
+        padding: 6px;
+        border-radius: 15px;
+    }
+
+    .hero-screen img {
+        border-radius: 10px;
+    }
+
+    .release-row {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .content-box {
+        padding: 22px 18px;
+    }
+}

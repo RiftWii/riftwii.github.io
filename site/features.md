@@ -1,26 +1,42 @@
 <!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-# Main Features:
+# Games:
 
-- Loads Riivolution-format packs without a disc
-- Big mods (CTGPR 1.02 and 1.03, REX, P+) work without launchers
-- Play from SD, USB, with FAT32 or NTFS
+- Wii and GameCube games from USB, SD or the disc
+- WBFS, ISO and Dolphin's RVZ files
+- USB drives in FAT32, NTFS or WBFS
+- WiiWare and Virtual Console channels
+- Games for older consoles, through emulators
 
-# Game Management:
+# Mods:
 
-- Saves can be kept separately on the SD Card
-- Per game settings with support of cheats, video modes, and more!
-- Online Play: Wiimmfi, WFC, AltWFC, or your own server
+- Riivolution-format mods, with no patching on a computer
+- Find and install mods and saves from the menu
+- Big mods: CTGP Revolution, Project+, Newer Super Mario Bros. Wii and more
+- Play mods from a computer over your network
 
-# Interface:
+# Every game your way:
 
-- Looks like a Wii - also downloads covers from GameTDB
-- Supports 5 Languages
-- Custom Themes!
+- Cheats, downloaded and ready to switch on
+- Saves from modded games can stay apart from your own
+- Video mode, picture width, language and more for each game
+- Online servers: Wiimmfi, WiiLink WFC, AltWFC, RiftWii's own or yours
 
-# Extra Features:
+# The menu:
 
-- Supports any controller with fakemote
-- Supports burnt discs, and also USB DVD Drives (experimental)
-- Can update without taking the SD Card out
+- Covers, 3D cases, a carousel, a shelf or channels with animated banners
+- Themes, sounds and music
+- Seven languages
+- Its own channel on the Wii Menu
 
+# Controllers:
+
+- Wii Remote, Classic Controller and GameCube controller
+- GameCube adapter and Wii U Pro Controller
+- Many USB controllers
+
+# Help is built in:
+
+- Updates from inside RiftWii
+- Problem reports in one step, no need to take out the SD card
+- Free and open source
