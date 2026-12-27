@@ -6,14 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compatibility - RiftWii</title>
-    <meta name="description" content="Which games run in RiftWii, as reported by players.">
+    <meta name="description" content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261227-6">
+    <link rel="stylesheet" href="css/style.css?v=20261227-8">
 
     <meta property="og:title" content="RiftWii Compatibility">
     <meta
         property="og:description"
-        content="Which games run in RiftWii, as reported by players."
+        content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled."
     >
     <meta property="og:type" content="website">
     <meta
@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="RiftWii Compatibility">
     <meta
         name="twitter:description"
-        content="Which games run in RiftWii, as reported by players."
+        content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled."
     >
     <meta
         name="twitter:image"
@@ -99,10 +99,10 @@
             <div class="content-shell">
                 <article class="content-box intro-box section-box">
                     <h1>Game compatibility</h1>
-                    <p>Check player reports for your console. Dolphin emulator results appear separately.</p>
+                    <p>Does a game run on your setup? Can friends stay in sync online? Choose the test that answers your question.</p>
                     <div class="themes-actions">
-                        <a class="download-button" href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml" target="_blank" rel="noopener noreferrer">Report a game</a>
-                        <a class="download-button" href="#list">Browse the list</a>
+                        <a class="download-button" href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml" target="_blank" rel="noopener noreferrer">Report regular play</a>
+                        <a class="download-button" href="#report">How to report</a>
                     </div>
                 </article>
             </div>
@@ -111,8 +111,21 @@
         <section class="page-section" id="list">
             <div class="content-shell">
                 <article class="content-box section-box box-visible">
-                    <h2>Find a game</h2>
-                    <p id="compatCount">Loading the list…</p>
+                    <nav id="riftplay" class="compat-modes" aria-label="Compatibility lists">
+                        <a id="regularMode" href="#list" aria-current="page">Regular play</a>
+                        <a id="playMode" href="#riftplay">RiftPlay</a>
+                    </nav>
+                    <div id="regularInfo" class="compat-info">
+                        <h2>Regular game reports</h2>
+                        <p>Each rating applies to the game ID, console and RiftWii version shown. Dolphin is an emulator. Check real hardware and RiftPlay separately.</p>
+                    </div>
+                    <div id="playInfo" class="compat-info" hidden>
+                        <h2>RiftPlay sync tests</h2>
+                        <p>These results cover multiplayer sessions over RiftPlay. They don’t rate regular play or GameCube LAN.</p>
+                        <p><strong>Hardware included</strong> means at least one real console took part. <strong>Dolphin only</strong> means the guide lists emulator testing alone.</p>
+                        <p>Based on the <a href="https://github.com/KakarottoCake/Riftwii/blob/v2612-1489/docs/RIFTPLAY.md#games-that-work">2612-1489 test list</a>. <a href="rooms.html#riftplay">How to join a room</a></p>
+                    </div>
+                    <p id="compatCount" role="status">Loading the list…</p>
 
                     <div class="tutorial-browser">
                         <div class="tutorial-search-wrap">
@@ -122,41 +135,23 @@
                                 type="search"
                                 placeholder="Search by name or Game ID"
                                 aria-label="Search games"
-                                hidden
                             >
                         </div>
                         <div class="compat-filters" role="group" aria-label="Filters">
                             <div class="compat-filter">
                                 <label for="compatStatus">Status</label>
-                                <select disabled id="compatStatus" aria-label="Filter by status">
-                                    <option value="all">All</option>
-                                    <option value="Perfect">Perfect</option>
-                                    <option value="Playable">Playable</option>
-                                    <option value="Has problems">Has problems</option>
-                                    <option value="Won't start">Won't start</option>
-                                    <option value="dolphin-only">Dolphin only</option>
-                                </select>
+                                <select disabled id="compatStatus"></select>
                             </div>
                             <div class="compat-filter">
                                 <label for="compatType">Game type</label>
-                                <select disabled id="compatType" aria-label="Filter by game type">
-                                    <option value="all">All</option>
-                                    <option value="Wii">Wii</option>
-                                    <option value="GameCube">GameCube</option>
-                                    <option value="Channel / WiiWare / VC">Channel</option>
-                                </select>
+                                <select disabled id="compatType" aria-label="Filter by game type"></select>
                             </div>
                             <div class="compat-filter">
-                                <label for="compatConsole">Console</label>
-                                <select disabled id="compatConsole" aria-label="Filter by console">
-                                    <option value="all">All</option>
-                                    <option value="Wii">Wii</option>
-                                    <option value="Wii mini">Wii mini</option>
-                                    <option value="Wii U (vWii)">Wii U (vWii)</option>
-                                </select>
+                                <label for="compatConsole">Tested on</label>
+                                <select disabled id="compatConsole"></select>
                             </div>
                         </div>
-                        <div id="compatList" aria-live="polite"></div>
+                        <div id="compatList"></div>
                     </div>
                 </article>
             </div>
@@ -165,9 +160,9 @@
         <section class="page-section" id="report">
             <div class="content-shell">
                 <article class="content-box section-box reveal-box">
-                    <span class="box-kicker">REPORT</span>
-                    <h2>How to report</h2>
-                    <p>Reports come from players, one form per game and setup.</p>
+                    <h2>Report a problem</h2>
+                    <p><strong>RiftPlay went out of sync?</strong> Send a <a href="tutorials/send-a-problem-report.html">problem report</a> from every console in the room. Include the game and what happened in the <a href="https://discord.gg/gGsTdjjQaK">RiftWii Discord</a>.</p>
+                    <p>For <strong>regular play</strong>, <a href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml">submit one report</a> for each game and setup.</p>
 
                     <div class="theme-steps">
                         <div class="theme-step">
@@ -180,7 +175,7 @@
                         </div>
                         <div class="theme-step">
                             <h3>Pick a status</h3>
-                            <p>Perfect: no problems found. Playable: small problems, can be finished. Has problems: big problems, crashes or can't be finished. Won't start: never gets in-game.</p>
+                            <p>Choose <strong>Perfect</strong> if you saw no problems or <strong>Playable</strong> for minor issues. Use <strong>Has problems</strong> for crashes or major issues and <strong>Won’t start</strong> if you couldn’t reach gameplay.</p>
                         </div>
                         <div class="theme-step">
                             <h3>Where to find things</h3>
@@ -189,7 +184,7 @@
                     </div>
 
                     <p class="themes-note">
-                        Don't post personal info. CISO files aren't supported: convert to ISO or RVZ in Dolphin first. Without a GitHub account, a Discord route is coming.
+                        Don't post personal info. CISO files aren't supported: convert to ISO or RVZ in Dolphin first.
                     </p>
                 </article>
             </div>
@@ -208,7 +203,7 @@
         </div>
     </footer>
 
-    <script src="java/script.js?v=20261227-6"></script>
+    <script src="java/script.js?v=20261227-8"></script>
 <script src="java/lightbox.js?v=20261021-6"></script>
 </body>
 </html>
