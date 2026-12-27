@@ -8,8 +8,8 @@
     <title>RiftWii: all-in-one Wii and GameCube gaming</title>
     <meta name="description" content="Play your Wii and GameCube games from a USB drive or SD card, and Wii games from the disc, with mods, cheats, themes and homebrew apps built in. Free, for the Wii and Wii U.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261128-10">
-    <link rel="stylesheet" href="css/home.css?v=20261223-1">
+    <link rel="stylesheet" href="css/style.css?v=20261227-3">
+    <link rel="stylesheet" href="css/home.css?v=20261227-3">
 
     <meta property="og:title" content="RiftWii: all-in-one Wii and GameCube gaming">
     <meta property="og:description" content="Play your Wii and GameCube games from a USB drive or SD card, and Wii games from the disc, with mods, cheats, themes and homebrew apps built in. Free, for the Wii and Wii U.">
@@ -28,33 +28,7 @@
     href="resources/img/servericon.png?v=20261128"
 >
 </head>
-<body class="page-locked">
-    <script>
-        // The title intro plays once per visit (per browser tab session). Any
-        // later load of this page starts in the loaded state, before the first
-        // paint, so the splash never flashes. The flag is set as soon as the
-        // intro starts, so skipping it or leaving early still counts.
-        (function () {
-            var seen = false;
-            try {
-                seen = window.sessionStorage.getItem("riftwiiIntroShown") === "1";
-                if (!seen) {
-                    window.sessionStorage.setItem("riftwiiIntroShown", "1");
-                }
-            } catch (error) {
-                // Storage is blocked: a visitor who came from another page of
-                // this site has already seen the intro.
-                try {
-                    seen = document.referrer.indexOf(window.location.origin + "/") === 0;
-                } catch (referrerError) {
-                    seen = false;
-                }
-            }
-            if (seen) {
-                document.body.className = "loaded";
-            }
-        })();
-    </script>
+<body class="loaded">
     <div class="background">
         <div class="haze-main"></div>
         <div class="mist haze-1"></div>
@@ -115,24 +89,22 @@
         <section class="hero" id="home">
             <div class="hero-stack">
                 <div class="title-wrap">
-                    <div class="welcome delayed-ui">Welcome to</div>
                     <h1 class="riftwii">RiftWii</h1>
-                    <p class="mod-loader">ALL-IN-ONE GAMING</p>
                 </div>
 
-                <div class="hero-intro hero-pitch reveal-box">
-                    <h2>Everything your Wii can play, in one place</h2>
+                <div class="hero-intro hero-pitch">
+                    <h2>Play Wii and GameCube games with mods</h2>
                     <p>
-                        Your Wii and GameCube games, mods, channels, cheats, themes and homebrew apps, all in one menu that feels at home on a Wii.
+                        Start a game from disc, SD card or USB drive. Pick your mods before you play, or open a channel or homebrew app from the same menu.
                     </p>
                     <div class="hero-actions">
                         <a class="download-button hero-primary" href="https://github.com/KakarottoCake/Riftwii/releases/latest" target="_blank" rel="noopener noreferrer">Download RiftWii</a>
-                        <a class="download-button" href="#features">See what it does</a>
+                        <a class="download-button" href="#features">Browse features</a>
                     </div>
                     <p class="hero-note">Free and open source, for the Wii and the Wii U's Wii mode</p>
                 </div>
 
-                <figure class="hero-screen reveal-box">
+                <figure class="hero-screen">
                     <img src="resources/img/home/home.webp" width="854" height="480" alt="RiftWii's Home: two rows of game covers, the time and the buttons for settings, search and the Rift Store">
                 </figure>
             </div>
@@ -177,7 +149,7 @@
             <div class="content-shell">
                 <article class="content-box section-box reveal-box">
                     <span class="box-kicker">DOWNLOAD</span>
-                    <h2>Playing in four steps</h2>
+                    <h2>Set up RiftWii</h2>
                     <ol class="steps">
                         <li><h3>Copy</h3><p>Unzip the download and copy what's in its <b>sd-card</b> folder to a FAT32 SD card.</p></li>
                         <li><h3>Add your games</h3><p>On the SD card or a USB drive: Wii games in the <b>wbfs</b> folder, each GameCube game in its own folder inside <b>games</b>. Playing a Wii game from its disc? Skip this.</p></li>
@@ -211,7 +183,7 @@
                 <article class="content-box section-box reveal-box side-box">
                     <div class="side-text">
                         <span class="box-kicker">THEMES</span>
-                        <h2>Make it yours</h2>
+                        <h2>Choose a menu theme</h2>
                         <p>Change the colors, pictures and music, or turn Home into a bookshelf. Get more themes inside RiftWii, or build one with the theme kit.</p>
                         <a class="download-button" href="themes.html">Browse themes</a>
                     </div>
@@ -270,7 +242,7 @@
                         <img src="resources/img/home/homemenu.webp" width="854" height="480" loading="lazy" alt="The HOME Menu">
                     </div>
 
-                    <h2 class="all-features">Everything it does</h2>
+                    <h2 class="all-features">All features</h2>
 
                     <div
                         id="featuresGrid"
@@ -283,7 +255,7 @@
                     </div>
 
                     <button
-                        id="featuresToggle"
+                        id="featuresToggle" aria-controls="featuresGrid" aria-expanded="false"
                         class="features-toggle"
                         type="button"
                         hidden
@@ -301,7 +273,7 @@
             <div class="content-shell">
                 <article class="content-box section-box reveal-box">
                     <span class="box-kicker">TUTORIALS</span>
-                    <h2>All the information you could need on using RiftWii</h2>
+                    <h2>RiftWii tutorials</h2>
                     <p>
                         Having trouble getting something to work? These tutorials written by our testers are here to help:
                     </p>
@@ -311,7 +283,7 @@
                             <label class="tutorial-search-wrap">
                                 <span class="sr-only">Search tutorials</span>
                                 <input
-                                    id="tutorialSearch"
+                                    id="tutorialSearch" aria-label="Search tutorials"
                                     class="tutorial-search"
                                     type="search"
                                     placeholder="Search tutorials..."
@@ -319,7 +291,7 @@
                                 >
                             </label>
 
-                            <div class="tutorial-sort-wrap tutorial-sort-hidden">
+                            <div class="tutorial-sort-wrap tutorial-sort-hidden" inert>
                                 <button
                                     id="tutorialSortButton"
                                     class="tutorial-sort-button"
@@ -334,11 +306,11 @@
                                 <div
                                     id="tutorialSortMenu"
                                     class="tutorial-sort-menu"
-                                    role="menu"
+                                    role="group" aria-label="Sort tutorials" inert
                                 >
                                     <div class="tutorial-sort-menu-inner">
-                                        <button type="button" data-sort="az" role="menuitem">A–Z</button>
-                                        <button type="button" data-sort="za" role="menuitem">Z–A</button>
+                                        <button type="button" data-sort="az">A–Z</button>
+                                        <button type="button" data-sort="za">Z–A</button>
                                     </div>
                                 </div>
                             </div>
@@ -355,7 +327,7 @@
                         </div>
 
                         <button
-                            id="tutorialToggle"
+                            id="tutorialToggle" aria-controls="tutorialList" aria-expanded="false"
                             class="tutorial-toggle"
                             type="button"
                             hidden
@@ -483,7 +455,7 @@
             </div>
 
             <button
-                id="creditsToggle"
+                id="creditsToggle" aria-controls="creditsGrid" aria-expanded="false"
                 class="credits-toggle"
                 type="button"
                 hidden
@@ -527,6 +499,6 @@
     </div>
 </footer>
 
-    <script src="java/script.js?v=20261223-1"></script><script src="java/lightbox.js?v=20261021-6"></script>
+    <script src="java/script.js?v=20261227-4"></script><script src="java/lightbox.js?v=20261021-6"></script>
 </body>
 </html>

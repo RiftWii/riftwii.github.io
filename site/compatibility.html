@@ -8,7 +8,7 @@
     <title>Compatibility - RiftWii</title>
     <meta name="description" content="Which games run in RiftWii, as reported by players.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261128-10">
+    <link rel="stylesheet" href="css/style.css?v=20261227-3">
 
     <meta property="og:title" content="RiftWii Compatibility">
     <meta
@@ -37,7 +37,7 @@
     >
 </head>
 <!-- "loaded" from the start: this page has no title intro, so the navigation bar and the panels are there at once. -->
-<body class="loaded compatibility-page">
+<body class="loaded catalogue compatibility-page">
     <div class="background">
         <div class="haze-main"></div>
         <div class="mist haze-1"></div>
@@ -97,12 +97,9 @@
     <main class="page-content">
         <section class="page-section compatibility-top" id="top">
             <div class="content-shell">
-                <article class="content-box intro-box section-box reveal-box">
-                    <span class="box-kicker">RIFTWII</span>
+                <article class="content-box intro-box section-box">
                     <h1>Game compatibility</h1>
-                    <p>
-                        Players report how each game runs in RiftWii. Results from Dolphin are kept apart from results on real consoles.
-                    </p>
+                    <p>Check player reports for your console. Dolphin emulator results appear separately.</p>
                     <div class="themes-actions">
                         <a class="download-button" href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml" target="_blank" rel="noopener noreferrer">Report a game</a>
                         <a class="download-button" href="#list">Browse the list</a>
@@ -113,16 +110,15 @@
 
         <section class="page-section" id="list">
             <div class="content-shell">
-                <article class="content-box section-box reveal-box">
-                    <span class="box-kicker">GAMES</span>
-                    <h2>How games run</h2>
+                <article class="content-box section-box box-visible">
+                    <h2>Find a game</h2>
                     <p id="compatCount">Loading the list…</p>
 
                     <div class="tutorial-browser">
                         <div class="tutorial-search-wrap">
                             <input
                                 class="tutorial-search"
-                                id="compatSearch"
+                                id="compatSearch" disabled
                                 type="search"
                                 placeholder="Search by name or Game ID"
                                 aria-label="Search games"
@@ -132,7 +128,7 @@
                         <div class="compat-filters" role="group" aria-label="Filters">
                             <div class="compat-filter">
                                 <label for="compatStatus">Status</label>
-                                <select id="compatStatus" aria-label="Filter by status">
+                                <select disabled id="compatStatus" aria-label="Filter by status">
                                     <option value="all">All</option>
                                     <option value="Perfect">Perfect</option>
                                     <option value="Playable">Playable</option>
@@ -143,7 +139,7 @@
                             </div>
                             <div class="compat-filter">
                                 <label for="compatType">Game type</label>
-                                <select id="compatType" aria-label="Filter by game type">
+                                <select disabled id="compatType" aria-label="Filter by game type">
                                     <option value="all">All</option>
                                     <option value="Wii">Wii</option>
                                     <option value="GameCube">GameCube</option>
@@ -152,7 +148,7 @@
                             </div>
                             <div class="compat-filter">
                                 <label for="compatConsole">Console</label>
-                                <select id="compatConsole" aria-label="Filter by console">
+                                <select disabled id="compatConsole" aria-label="Filter by console">
                                     <option value="all">All</option>
                                     <option value="Wii">Wii</option>
                                     <option value="Wii mini">Wii mini</option>
@@ -212,7 +208,7 @@
         </div>
     </footer>
 
-    <script src="java/script.js?v=20261223-1"></script>
+    <script src="java/script.js?v=20261227-4"></script>
 <script src="java/lightbox.js?v=20261021-6"></script>
 </body>
 </html>
