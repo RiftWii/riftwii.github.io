@@ -8,7 +8,7 @@
     <title>Apps - RiftWii</title>
     <meta name="description" content="Homebrew apps, games and emulators for the Wii, the same lineup the Rift Store installs from inside RiftWii.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261227-6">
+    <link rel="stylesheet" href="css/style.css?v=20261227-8">
 
     <meta property="og:title" content="RiftWii Apps">
     <meta
@@ -113,7 +113,8 @@
                 <article class="content-box section-box box-visible" id="appsBox">
                     <div id="appsListView">
                         <h2>Find an app</h2>
-                        <p id="appsCount">Loading the list…</p>
+                        <p>Filter by the console and controllers the app lists. For game tests on hardware or Dolphin, see <a href="compatibility.html">game compatibility</a>.</p>
+                        <p id="appsCount" role="status">Loading the list…</p>
 
                         <div class="tutorial-browser" id="appsBrowser" hidden>
                             <div class="tutorial-search-wrap">
@@ -149,7 +150,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div id="appsList" aria-live="polite"></div>
+                        <div id="appsList"></div>
                     </div>
 
                     <div id="appsDetail" hidden></div>
@@ -165,16 +166,14 @@
                     <div class="theme-steps">
                         <div class="theme-step">
                             <h3>From your Wii</h3>
-                            <p>Open RiftWii and go to <strong>Settings &gt; Online &gt; Rift Store</strong>. Pick an app and RiftWii downloads and installs it for you.</p>
+                            <p>In <strong>Settings → Online</strong>, turn on <strong>Downloads</strong> and open <strong>Rift Store</strong>. Pick an app and RiftWii downloads and installs it for you.</p>
                         </div>
                         <div class="theme-step">
                             <h3>By hand</h3>
-                            <p>Download the app's file from its page here, check the SHA-256 if you like, and unpack it onto your SD card as the app's own instructions say.</p>
+                            <p>Follow the author’s instructions to unpack an archive. For a single DOL file, create a folder under <code>sd:/apps/</code> and save the file there as <code>boot.dol</code>.</p>
                         </div>
                     </div>
                     <p class="themes-note">
-                        The list itself is
-                        <a href="https://riftwii.com/apps/apps.json">apps.json</a>.
                         Each app belongs to its author, and its download comes from the author's own page.
                     </p>
                 </article>
@@ -194,7 +193,7 @@
         </div>
     </footer>
 
-    <script src="java/script.js?v=20261227-6"></script>
+    <script src="java/script.js?v=20261227-8"></script>
 <script src="java/lightbox.js?v=20261021-6"></script>
 </body>
 </html>

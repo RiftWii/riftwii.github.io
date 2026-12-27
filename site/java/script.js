@@ -1660,6 +1660,7 @@ function addClearButton(count, search, clearFilters) {
     const list = document.getElementById("themeList");
     const count = document.getElementById("count");
     const search = document.getElementById("themeSearch");
+    const music = document.getElementById("themeMusic");
 
     if (!list || !count || !search) {
         return;
@@ -1738,13 +1739,14 @@ function addClearButton(count, search, clearFilters) {
         const tags = el("div", "theme-tags");
         if (theme.license) tags.appendChild(el("span", "theme-tag", licenseLabel(theme.license)));
         if (theme.has_music) tags.appendChild(el("span", "theme-tag", "Music"));
-        if (theme.size) tags.appendChild(el("span", "theme-tag", formatSize(theme.size)));
+        if (theme.size) tags.appendChild(el("span", "theme-tag", "ZIP " + formatSize(theme.size)));
         body.appendChild(tags);
 
         const zipUrl = ownUrl(theme.zip);
         if (zipUrl) {
             const download = el("a", "download-button theme-download", "Download");
             download.href = zipUrl;
+            download.setAttribute("aria-label", "Download " + (theme.name || theme.folder) + " (ZIP)");
             download.setAttribute("download", "");
             body.appendChild(download);
         }
@@ -1774,6 +1776,7 @@ function addClearButton(count, search, clearFilters) {
         if (search.disabled) return;
         const query = search.value.trim().toLowerCase();
         const shown = themes.filter((theme) => {
+            if (music.checked && !theme.has_music) return false;
             if (!query) return true;
             return ((theme.name || "") + " " + (theme.author || "") + " " + (theme.folder || ""))
                 .toLowerCase().includes(query);
@@ -1785,9 +1788,9 @@ function addClearButton(count, search, clearFilters) {
             list.appendChild(emptyState());
             return;
         }
-        count.textContent = (query ? shown.length + " of " : "") +
+        count.textContent = (query || music.checked ? shown.length + " of " : "") +
             themes.length + (themes.length === 1 ? " theme" : " themes");
-        if (query) addClearButton(count, search);
+        if (query || music.checked) addClearButton(count, search, () => { music.checked = false; });
         if (shown.length === 0) {
             list.appendChild(el("p", "theme-status", "No theme matches \u201c" + search.value.trim() + "\u201d."));
             return;
@@ -1809,6 +1812,7 @@ function addClearButton(count, search, clearFilters) {
                 themes.sort((a, b) =>
                     (a.name || a.folder || "").localeCompare(b.name || b.folder || "")
                 );
+                music.disabled = false;
                 search.hidden = themes.length < 2;
                 search.disabled = false;
                 render();
@@ -1819,13 +1823,14 @@ function addClearButton(count, search, clearFilters) {
             });
     }
 
+    music.addEventListener("change", render);
     loadThemes();
 
     search.addEventListener("input", render);
 })();
 
 
-// The Compatibility page: fills the game list from data.json. The reports
+// The Compatibility page: loads regular reports or the release’s RiftPlay tests. The reports
 // live in their own repository (RiftWii/compatibility), which GitHub serves
 // under this same address, at /compatibility/, so the list is same-origin.
 // Every value from the file is put in with textContent or checked URLs,
@@ -1873,209 +1878,159 @@ function addClearButton(count, search, clearFilters) {
     }
 
     function pillClass(status) {
-        if (status === "Perfect") return "compat-pill compat-pill-perfect";
+        if (status === "Perfect" || status === "Stayed in sync") return "compat-pill compat-pill-perfect";
         if (status === "Playable") return "compat-pill compat-pill-playable";
-        if (status === "Has problems") return "compat-pill compat-pill-problems";
-        if (status === "Won't start") return "compat-pill compat-pill-wont-start";
+        if (["Has problems", "Sync issues", "Limited testing"].includes(status)) return "compat-pill compat-pill-problems";
+        if (status === "Won't start" || status === "Not supported") return "compat-pill compat-pill-wont-start";
         return "compat-pill";
     }
 
-    function reportsText(game) {
-        const consoleCount = typeof game.console_count === "number" ? game.console_count : 0;
-        const dolphinCount = typeof game.dolphin_count === "number" ? game.dolphin_count : 0;
-        if (consoleCount > 0 && dolphinCount > 0) {
-            return consoleCount + (consoleCount === 1 ? " report" : " reports") + " + " + dolphinCount + " Dolphin";
+    const regular = document.getElementById("regularMode");
+    const play = document.getElementById("playMode");
+    const hardware = ["Wii", "Wii mini", "Wii U (vWii)"];
+    const filters = { status: statusFilter, type: typeFilter, setup: consoleFilter };
+    let multiplayer = false;
+    let request = 0;
+
+    function setup(report) {
+        if (multiplayer) {
+            return report.tested_on || (report.status === "Not supported" ? "" : "Setup unspecified");
         }
-        if (consoleCount > 0) {
-            return consoleCount + (consoleCount === 1 ? " report" : " reports");
-        }
-        if (dolphinCount > 0) {
-            return dolphinCount + " Dolphin";
-        }
-        return "No reports yet";
+        if (hardware.includes(report.console)) return "Real hardware · " + report.console;
+        if (/^Dolphin\b/i.test(report.console)) return "Dolphin";
+        return "Setup unspecified";
     }
 
-    // A search can be shared with #q=..., next to the #list anchor.
-    function getQueryFromHash() {
-        const hash = location.hash;
-        if (hash.startsWith("#list?")) return new URLSearchParams(hash.slice(6)).get("q") || "";
-        if (hash.startsWith("#q=")) return new URLSearchParams(hash.slice(1)).get("q") || "";
-        return "";
+    function matches(report) {
+        if (statusFilter.value !== "all" && report.status !== statusFilter.value) return false;
+        const selected = consoleFilter.value;
+        if (selected === "Real hardware") return hardware.includes(report.console);
+        return selected === "all" || selected === setup(report) || selected === report.console;
     }
 
-    // Keep the #list anchor working: a search next to it stays as
-    // #list?q=..., otherwise it stays as #q=....
-    function writeQueryToHash(query, hasList = (location.hash || "").startsWith("#list")) {
-        if (!query) {
-            // Leave a plain #list anchor alone; only clear a #q= hash.
-            if ((location.hash || "").includes("q=")) {
-                history.replaceState(null, "", hasList ? "#list" : location.pathname + location.search);
-            }
-            return;
-        }
-        const next = hasList ? "#list?q=" + encodeURIComponent(query) : "#q=" + encodeURIComponent(query);
-        if (location.hash !== next) history.replaceState(null, "", next);
-    }
-
-    function card(game) {
+    function card(game, reports) {
         const article = el("article", "compat-card");
-
-        article.appendChild(el("h3", null, game.game_name || game.game_id || "Unknown game"));
-        if (game.game_id) article.appendChild(el("p", "compat-id", game.game_id));
-
-        const meta = el("div", "compat-meta");
-        const type = shortType(game.platform);
-        if (type) meta.appendChild(el("span", "compat-type", type));
-        if (game.status) meta.appendChild(el("span", pillClass(game.status), game.status));
-        if (game.dolphin_only) meta.appendChild(el("span", "compat-dolphin-only", "Dolphin only"));
-        article.appendChild(meta);
-
-        article.appendChild(el("p", "compat-reports", reportsText(game)));
-        if (game.newest_version) {
-            article.appendChild(el("p", "compat-version", "Newest version " + game.newest_version));
+        article.appendChild(el("h3", null, game.game_name || game.game_id));
+        article.appendChild(el("div", "compat-id", [shortType(game.platform), game.game_id].filter(Boolean).join(" · ")));
+        for (const report of reports) {
+            const row = el("div", "compat-meta");
+            row.appendChild(el("span", pillClass(report.status), report.status));
+            const environment = setup(report);
+            if (environment) row.appendChild(el("span", "compat-setup", environment));
+            if (report.version) row.appendChild(el("span", "compat-version", "RiftWii " + report.version));
+            const url = reportUrl(report.url);
+            if (url) {
+                const link = el("a", null, "Read report");
+                link.href = url;
+                row.appendChild(link);
+            }
+            article.appendChild(row);
         }
-
-        const reports = Array.isArray(game.reports) ? game.reports : [];
-        if (reports.length > 0) {
-            const details = el("details", "compat-details");
-            details.appendChild(el("summary", null, "Reports"));
-            const items = el("ul", "compat-report-list");
-            reports.forEach((report) => {
-                const parts = [];
-                if (report.status) parts.push(report.status);
-                if (report.version) parts.push(report.version);
-                if (report.console) parts.push(report.console);
-                const label = parts.join(" \u00b7 ") || "Report";
-                const item = el("li");
-                const link = reportUrl(report.url);
-                if (link) {
-                    const anchor = el("a", null, label);
-                    anchor.href = link;
-                    anchor.target = "_blank";
-                    anchor.rel = "noopener noreferrer";
-                    item.appendChild(anchor);
-                } else {
-                    item.appendChild(el("span", null, label));
-                }
-                items.appendChild(item);
-            });
-            details.appendChild(items);
-            article.appendChild(details);
-        }
-
+        if (game.note) article.appendChild(el("p", "compat-note", game.note));
         return article;
     }
 
-    function emptyState() {
-        const box = el("div", "compat-empty");
-        box.appendChild(el("h3", null, "No reports yet."));
-        box.appendChild(el("p", null, "Be the first to report a game in RiftWii."));
-        const report = el("a", "download-button", "Report a game");
-        report.href = "https://github.com/RiftWii/compatibility/issues/new?template=report.yml";
-        report.target = "_blank";
-        report.rel = "noopener noreferrer";
-        box.appendChild(report);
-        return box;
-    }
-
     function render() {
-        if (search.disabled) return;
-        const query = search.value.trim().toLowerCase();
-        const statusValue = statusFilter.value;
-        const typeValue = typeFilter.value;
-        const consoleValue = consoleFilter.value;
-
-        const shown = games.filter((game) => {
-            if (query) {
-                const hay = ((game.game_name || "") + " " + (game.game_id || "")).toLowerCase();
-                if (!hay.includes(query)) return false;
-            }
-            if (statusValue === "dolphin-only") {
-                if (!game.dolphin_only) return false;
-            } else if (statusValue !== "all") {
-                if (game.status !== statusValue) return false;
-            }
-            if (typeValue !== "all" && game.platform !== typeValue) return false;
-            if (consoleValue !== "all") {
-                const consoles = Array.isArray(game.consoles) ? game.consoles : [];
-                if (!consoles.includes(consoleValue)) return false;
-            }
-            return true;
-        });
-
-        list.textContent = "";
-        if (games.length === 0) {
-            count.textContent = "No games have been reported yet.";
-            list.appendChild(emptyState());
-            return;
-        }
-        const filters = [statusFilter, typeFilter, consoleFilter];
-        count.textContent = "Showing " + shown.length + " of " + games.length +
-            (games.length === 1 ? " game" : " games");
-        if (query || filters.some((filter) => filter.value !== "all")) {
-            addClearButton(count, search, () => {
-                filters.forEach((filter) => { filter.value = "all"; });
-            });
-        }
-        if (!shown.length) {
-            list.appendChild(el("p", "compat-status", "No games match these filters."));
-            return;
+        const query = search.value.trim();
+        const params = new URLSearchParams();
+        if (query) params.set("q", query);
+        regular.href = "#list" + (query ? "?" + params : "");
+        play.href = "#riftplay" + (query ? "?" + params : "");
+        for (const [key, filter] of Object.entries(filters)) {
+            if (filter.value !== "all") params.set(key, filter.value);
         }
         const grid = el("div", "compat-grid");
-        shown.forEach((game) => grid.appendChild(card(game)));
-        list.appendChild(grid);
-    }
-
-    search.value = getQueryFromHash();
-
-    function loadGames() {
-        fetch(dataJsonUrl, { cache: "no-cache" })
-            .then((response) => {
-                if (!response.ok) throw new Error(response.status);
-                return response.json();
-            })
-            .then((data) => {
-                if (!Array.isArray(data)) throw new Error("Invalid list");
-                games = data.slice();
-                games.sort((a, b) =>
-                    (a.game_name || "").localeCompare(b.game_name || "")
-                );
-                search.hidden = games.length < 2 && !search.value;
-                for (const control of [search, statusFilter, typeFilter, consoleFilter]) {
-                    control.disabled = false;
-                }
-                render();
-                if (location.hash.startsWith("#list?")) {
-                    const target = document.getElementById("list");
-                    if (target) target.scrollIntoView();
-                }
-            })
-            .catch(() => {
-                count.textContent = "";
-                showListError(list, "The compatibility list didn't load.", loadGames);
-            });
-    }
-
-    loadGames();
-
-    search.addEventListener("input", () => {
-        writeQueryToHash(search.value.trim());
-        render();
-    });
-    statusFilter.addEventListener("change", render);
-    typeFilter.addEventListener("change", render);
-    consoleFilter.addEventListener("change", render);
-    window.addEventListener("hashchange", () => {
-        if (location.hash.startsWith("#list?")) {
-            document.getElementById("list").scrollIntoView();
+        for (const game of games) {
+            if (typeFilter.value !== "all" && game.platform !== typeFilter.value) continue;
+            const name = [game.game_name, game.game_id].join(" ").toLowerCase();
+            if (!name.includes(query.toLowerCase())) continue;
+            // Match both filters on one report. A Wii rating cannot stand in for a Dolphin result.
+            const reports = (multiplayer ? [game] : game.reports).filter(matches);
+            if (reports.length) grid.appendChild(card(game, reports));
         }
-        const fromHash = getQueryFromHash();
-        if (fromHash !== search.value) {
-            search.value = fromHash;
+        const total = grid.childElementCount;
+        const label = multiplayer ? " RiftPlay " : " regular game ";
+        count.textContent = (params.size ? total + " of " : "") + games.length + label +
+            (games.length === 1 ? "entry" : "entries");
+        if (!params.size && !multiplayer) {
+            const reports = games.flatMap(game => game.reports);
+            const real = reports.filter(report => hardware.includes(report.console)).length;
+            const dolphin = reports.filter(report => setup(report) === "Dolphin").length;
+            count.textContent += " · Real hardware (" + real + ") · Dolphin (" + dolphin + ")";
+        }
+        if (params.size) addClearButton(count, search, () => {
+            for (const filter of Object.values(filters)) filter.value = "all";
+        });
+        const message = multiplayer ? "No matching RiftPlay test. An unlisted game may still work."
+            : "No matching regular play report. A missing result doesn’t mean the game failed.";
+        list.replaceChildren(total ? grid : el("p", "compat-note", message));
+        return params;
+    }
+
+    function update() {
+        if (search.disabled) return;
+        const params = render();
+        const hash = multiplayer ? "#riftplay" : "#list";
+        history.replaceState(null, "", hash + (params.size ? "?" + params : ""));
+    }
+
+    function options(select, labels) {
+        select.replaceChildren(new Option("All", "all"), ...labels.map(label => new Option(label, label)));
+    }
+
+    async function loadGames() {
+        const hash = location.hash.slice(1);
+        const [mode, query] = hash.split("?");
+        const current = ++request;
+        multiplayer = mode === "riftplay";
+        const params = new URLSearchParams(mode.startsWith("q=") ? hash : query);
+        document.getElementById("regularInfo").hidden = multiplayer;
+        document.getElementById("playInfo").hidden = !multiplayer;
+        (multiplayer ? regular : play).removeAttribute("aria-current");
+        (multiplayer ? play : regular).setAttribute("aria-current", "page");
+        search.placeholder = multiplayer ? "Search by game name" : "Search by name or game ID";
+        search.value = params.get("q") || "";
+        options(statusFilter, multiplayer
+            ? ["Stayed in sync", "Limited testing", "Sync issues", "Unconfirmed", "Not supported"]
+            : ["Perfect", "Playable", "Has problems", "Won't start"]);
+        options(consoleFilter, multiplayer
+            ? ["Hardware included", "Dolphin only", "Setup unspecified"]
+            : ["Real hardware", ...hardware, "Dolphin"]);
+        options(typeFilter, multiplayer ? ["Wii", "GameCube"] : ["Wii", "GameCube", "Channel / WiiWare / VC"]);
+        for (const [key, filter] of Object.entries(filters)) {
+            filter.value = params.get(key) || "all";
+            if (!filter.value) filter.value = "all";
+        }
+        const controls = [search, ...Object.values(filters)];
+        for (const control of controls) control.disabled = true;
+        count.textContent = "Loading results…";
+        list.replaceChildren();
+        if (mode === "list" || multiplayer) document.getElementById("list").scrollIntoView();
+        try {
+            const response = await fetch(multiplayer ? "riftplay.json" : dataJsonUrl, { cache: "no-cache" });
+            if (!response.ok) throw new Error(response.status);
+            const data = await response.json();
+            if (current !== request) return;
+            games = multiplayer ? data.games : data;
+            if (!Array.isArray(games)) throw new Error("Invalid list");
+            games.sort((a, b) => (a.game_name || "").localeCompare(b.game_name || ""));
             render();
+            for (const control of controls) control.disabled = false;
+        } catch {
+            if (current !== request) return;
+            count.textContent = "";
+            showListError(list, "The compatibility list didn’t load.", loadGames);
         }
+    }
+
+    search.addEventListener("input", update);
+    for (const filter of Object.values(filters)) filter.addEventListener("change", update);
+    window.addEventListener("hashchange", () => {
+        if (!location.hash || /^#(list|riftplay)(\?|$)|^#q=/.test(location.hash)) loadGames();
     });
+    loadGames();
 })();
+
 
 // The Apps page: fills the app list from apps.json. The list is published by
 // the RiftWii/apps repository, which GitHub serves under this same address, at
@@ -2235,7 +2190,9 @@ function addClearButton(count, search, clearFilters) {
                 b.setAttribute("aria-pressed", String(key === category));
                 b.addEventListener("click", () => {
                     category = key;
-                    renderTabs();
+                    for (const tab of tabsEl.children) {
+                        tab.setAttribute("aria-pressed", String(tab === b));
+                    }
                     renderList();
                 });
                 tabsEl.appendChild(b);
@@ -2338,6 +2295,12 @@ function addClearButton(count, search, clearFilters) {
             actions.appendChild(a);
         }
         detailEl.appendChild(actions);
+        if (dlUrl) {
+            const tip = dl.format === "dol"
+                ? "Create a folder for this app under sd:/apps/ and save the download inside it as boot.dol."
+                : "Extract the archive using the author’s instructions. Keep the app’s folder structure intact.";
+            detailEl.appendChild(el("p", "themes-note", tip));
+        }
 
         if (dl.sha256) {
             const hash = el("div", "app-hash");

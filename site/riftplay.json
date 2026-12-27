@@ -1,0 +1,206 @@
+{
+    "version": "2612-1489",
+    "games": [
+        {
+            "game_name": "Donkey Kong Country Returns",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Dragon Ball Z: Budokai Tenkaichi 3",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Excite Truck",
+            "platform": "Wii",
+            "status": "Limited testing",
+            "note": "Only the start was tested."
+        },
+        {
+            "game_name": "F-Zero GX",
+            "platform": "GameCube",
+            "status": "Unconfirmed",
+            "note": "The guide flags problems or limited testing without a specific result."
+        },
+        {
+            "game_name": "Fortune Street",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Kirby Air Ride",
+            "platform": "GameCube",
+            "status": "Unconfirmed",
+            "note": "The guide flags problems or limited testing without a specific result."
+        },
+        {
+            "game_name": "Kirby's Epic Yarn",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Luigi's Mansion",
+            "platform": "GameCube",
+            "status": "Limited testing",
+            "note": "Started successfully. Extended play is unconfirmed."
+        },
+        {
+            "game_name": "Mario Kart Wii",
+            "platform": "Wii",
+            "status": "Not supported",
+            "note": "Use RiftWFC or another supported server."
+        },
+        {
+            "game_name": "Mario Kart: Double Dash!!",
+            "platform": "GameCube",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Mario Party 4",
+            "platform": "GameCube",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Mario Party 5",
+            "platform": "GameCube",
+            "status": "Limited testing",
+            "note": "Started successfully. Extended play is unconfirmed."
+        },
+        {
+            "game_name": "Mario Party 6",
+            "platform": "GameCube",
+            "status": "Stayed in sync",
+            "tested_on": "Hardware included",
+            "note": "One real Wii played against Dolphin."
+        },
+        {
+            "game_name": "Mario Party 7",
+            "platform": "GameCube",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Mario Party 8",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Mario Party 9",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only",
+            "note": "An earlier build lost sync during a board game."
+        },
+        {
+            "game_name": "Mario Power Tennis",
+            "platform": "GameCube",
+            "status": "Unconfirmed",
+            "note": "The guide flags problems or limited testing without a specific result."
+        },
+        {
+            "game_name": "Mario Super Sluggers",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "New Super Mario Bros. Wii",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Hardware included",
+            "note": "The team also saw a loss of sync in World 1-4."
+        },
+        {
+            "game_name": "Newer Super Mario Bros. Wii",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Hardware included"
+        },
+        {
+            "game_name": "Resident Evil 4",
+            "platform": "GameCube",
+            "status": "Limited testing",
+            "note": "Started successfully. Extended play is unconfirmed."
+        },
+        {
+            "game_name": "Soulcalibur II",
+            "platform": "GameCube",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Super Mario Galaxy 2",
+            "platform": "Wii",
+            "status": "Sync issues",
+            "note": "The two screens can drift apart."
+        },
+        {
+            "game_name": "Super Mario Strikers",
+            "platform": "GameCube",
+            "status": "Limited testing",
+            "note": "Started successfully. Extended play is unconfirmed."
+        },
+        {
+            "game_name": "Super Monkey Ball 2",
+            "platform": "GameCube",
+            "status": "Unconfirmed",
+            "note": "The guide flags problems or limited testing without a specific result."
+        },
+        {
+            "game_name": "Super Smash Bros. Brawl",
+            "platform": "Wii",
+            "status": "Not supported",
+            "note": "The guide suggests Brawl Online."
+        },
+        {
+            "game_name": "Super Smash Bros. Melee",
+            "platform": "GameCube",
+            "status": "Not supported",
+            "note": "The guide suggests Melee Unlocked."
+        },
+        {
+            "game_name": "The Legend of Zelda: The Wind Waker",
+            "platform": "GameCube",
+            "status": "Limited testing",
+            "note": "Started successfully. Extended play is unconfirmed."
+        },
+        {
+            "game_name": "Wii Party",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Wii Play",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Wii Play: Motion",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Dolphin only"
+        },
+        {
+            "game_name": "Wii Sports",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Hardware included"
+        },
+        {
+            "game_name": "Wii Sports Resort",
+            "platform": "Wii",
+            "status": "Stayed in sync",
+            "tested_on": "Hardware included"
+        }
+    ]
+}

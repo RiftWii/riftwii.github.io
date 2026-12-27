@@ -8,7 +8,7 @@
     <title>Themes - RiftWii</title>
     <meta name="description" content="Menu themes for RiftWii, the all-in-one Wii and GameCube gaming platform. Download one for your SD card, or make your own.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261227-6">
+    <link rel="stylesheet" href="css/style.css?v=20261227-8">
 
     <meta property="og:title" content="RiftWii Themes">
     <meta
@@ -112,7 +112,7 @@
             <div class="content-shell">
                 <article class="content-box section-box box-visible">
                     <h2>Pick a theme</h2>
-                    <p id="count">Loading the list…</p>
+                    <p id="count" role="status">Loading the list…</p>
 
                     <div class="tutorial-browser">
                         <div class="tutorial-search-wrap">
@@ -125,14 +125,13 @@
                                 hidden
                             >
                         </div>
-                        <div id="themeList" aria-live="polite"></div>
+                        <label class="theme-music"><input id="themeMusic" type="checkbox" disabled> With music</label>
+                        <div id="themeList"></div>
                     </div>
 
                     <p class="themes-note">
                         Something wrong with a theme?
                         <a href="https://github.com/RiftWii/themes/issues/new?template=takedown.md" target="_blank" rel="noopener noreferrer">Report it</a>.
-                        The list itself is
-                        <a href="/themes/themes.json">themes.json</a>.
                     </p>
                 </article>
             </div>
@@ -143,7 +142,9 @@
                 <article class="content-box section-box reveal-box">
                     <span class="box-kicker">INSTALL</span>
                     <h2>Installing a theme</h2>
-                    <p>You need the SD card RiftWii runs from and a computer that can open zip files.</p>
+                    <p>On your Wii, turn on <strong>Settings → Online → Downloads</strong>. Open <strong>Settings → Menu → Get more themes</strong> to install, update or remove a theme. Choose it under <strong>Menu → Theme</strong>.</p>
+                    <h3>Using a computer instead</h3>
+                    <p>Use the SD card that runs RiftWii.</p>
 
                     <div class="theme-steps">
                         <div class="theme-step">
@@ -220,7 +221,7 @@
         </div>
     </footer>
 
-    <script src="java/script.js?v=20261227-6"></script>
+    <script src="java/script.js?v=20261227-8"></script>
 <script src="java/lightbox.js?v=20261021-6"></script>
 </body>
 </html>
