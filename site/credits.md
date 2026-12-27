@@ -2,14 +2,19 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
 # Ishtar
-Creator 👑
+Creator
 ishtar.png
-mc
+main
 
 # JackW
 Developer
 jackw.png
-mc
+main
+
+# Grantendo
+Developer
+grantendo.jpg
+main
 
 # MidyGamy
 Contributor
@@ -26,11 +31,6 @@ Contributor
 dia.png
 mc
 
-# grantendo
-Contributor
-grantendo.jpg
-mc
-
 # quatric
 Contributor
 quatric.jpg
@@ -42,7 +42,7 @@ cyan.jpg
 mc
 
 
-<!-- writing mc under an entry shows it when the list is condensed -->
+<!-- main lists a main developer. Writing mc under an entry shows it when the list is condensed -->
 
 # Our Amazing Community
 Everyone who has helped support RiftWii

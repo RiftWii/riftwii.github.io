@@ -2,130 +2,64 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-<title>Updating RiftWii - RiftWii</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Updating RiftWii - RiftWii</title>
+    <meta name="description" content="Update on the console with an internet connection, or copy the current release onto your SD card using a computer.">
+    <meta property="og:title" content="Updating RiftWii - RiftWii">
+    <meta property="og:description" content="Update on the console with an internet connection, or copy the current release onto your SD card using a computer.">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../resources/img/servericon.png">
     <link rel="stylesheet" href="../css/lightbox.css?v=20261021-6">
-    <link
-        rel="stylesheet"
-        href="../css/tutorials.css?v=20261016-7"
-    >
-    <link
-    rel="icon"
-    type="image/png"
-    href="https://riftwii.com/resources/img/servericon.png"
-
-
-
-    >
-    <meta property="og:title" content="RiftWii Tutorials">
-
-<meta
-    property="og:description"
-    content="Guides and tutorials for installing and using RiftWii."
->
-
-<meta property="og:type" content="website">
-
-<meta
-    property="og:image"
-    content="https://riftwii.com/resources/img/home/social.png"
->
-
-<meta name="twitter:card" content="summary_large_image">
-
-<meta name="twitter:title" content="RiftWii Tutorials">
-
-<meta
-    name="twitter:description"
-    content="Guides and tutorials for installing and using RiftWii."
->
-
-<meta
-    name="twitter:image"
-    content="https://riftwii.com/resources/img/home/social.png"
->
+    <link rel="stylesheet" href="../css/tutorials.css?v=20261227-5">
 </head>
-
 <body>
-    <main class="tutorial-page">
-
-        <a
-            class="back-link"
-            href="../index.html#tutorials"
-        >
-            ← Back to RiftWii
-        </a>
-
-        <article class="tutorial-card">
-
-            <span class="kicker">
-                UPDATING
-            </span>
-
-            <h1>
-                Running on an Old Version?
-            </h1>
-
-            <p>
-                Here's how you can easily update RiftWii
-            </p>
-
-            <a
-                class="link-button guide-link-button"
-                href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#versions-and-updates"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Read the official Versions and updates guide
-            </a>
-
-
-            <div class="placeholder-step">
-                <strong>
-                    With RiftWii
-                </strong>
-
-                <p>
-If your Wii has an internet connection, turn on <code>Download names and cheats</code>, then go to <code>Settings &gt; Online &gt; Check for a new version</code>. With downloads on, RiftWii also checks every time it starts, and asks before it updates.
-                </p>
-                <img
-                    class="tutorial-image"
-                    src="https://github.com/KakarottoCake/Riftwii/blob/main/docs/screenshots/2610-406-settings.png?raw=true"
-                    alt="RiftWii Settings screen"
-                >
-
-            </div>
-            <div class="placeholder-step">
-                <strong>
-                    With PC
-                </strong>
-
-                <p>
-If you don't have internet, you can easily update by just following the initial install instructions right here:
-                </p>
-                            <a
-                                class="download-button release-button"
-                                id="stableReleaseLink"
-                                href="getting-started.html"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Installing RiftWii
-                            </a>
-            </div>
+    <header>
+        <a class="brand" href="../index.html">RiftWii</a>
+        <a href="../index.html#tutorials">All tutorials</a>
+    </header>
+    <main>
+        <article>
+            <h1>Updating RiftWii</h1>
+            <p class="intro">Update on the console with an internet connection, or copy the current release onto your SD card using a computer.</p>
+            <nav aria-label="On this page">
+                <strong>On this page</strong>
+                <ul>
+                    <li><a href="#before">Before updating</a></li>
+                    <li><a href="#online">Update on the console</a></li>
+                    <li><a href="#manual">Update with a computer</a></li>
+                </ul>
+            </nav>
+            <section id="before">
+                <h2>Before updating</h2>
+                <p>If you edited Bookshelf, Indigo or Midnight, save your changes in a separately named theme folder first. Updates replace the bundled themes. Your own theme folders and <code>music.ogg</code> stay in place.</p>
+            </section>
+            <section id="online">
+                <h2>Update on the console</h2>
+                <ol>
+                    <li>Open <strong>Settings → Online</strong> and turn on <strong>Downloads</strong>.</li>
+                    <li>Select <strong>Check for updates</strong>. Confirm the update if a newer version is available. With downloads on, RiftWii also checks at startup.</li>
+                    <li>Choose <strong>Restart</strong> to run the new version now, or <strong>Later</strong> to use it next time.</li>
+                </ol>
+                <p>On the first online start after an in-app update, RiftWii also updates its bundled themes and the channel installer.</p>
+            </section>
+            <section id="manual">
+                <h2>Update with a computer</h2>
+                <ol>
+                    <li>Download the versioned ZIP from the <a href="https://github.com/KakarottoCake/Riftwii/releases/latest">latest RiftWii release</a>. Use the full ZIP so the app and its plugins come from the same build.</li>
+                    <li>Extract it and copy the contents of <code>sd-card</code> to the top level of your SD card. Merge folders and replace matching release files. Keep your existing settings and saves.</li>
+                    <li>Put the card back in the console and start RiftWii. Open <strong>Settings → Help → What’s new</strong> for the changes.</li>
+                </ol>
+                <p>For the folder layout, see <a href="getting-started.html#install">Copy RiftWii to the SD card</a>.</p>
+            </section>
+            <footer>
+                <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#versions-and-updates">RiftWii guide on GitHub</a>
+                <a href="../index.html#tutorials">All tutorials</a>
+            </footer>
         </article>
-
-
-
     </main>
-<script src="../java/lightbox.js?v=20261021-6"></script>
+    <script src="../java/lightbox.js?v=20261021-6"></script>
 </body>
-
 </html>

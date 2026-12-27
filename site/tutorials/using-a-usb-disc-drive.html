@@ -2,95 +2,59 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-<title>USB Disc Drives - RiftWii</title>
-
-    <link
-        rel="stylesheet"
-        href="../css/tutorials.css?v=20261016-7"
-    >
-    <link
-    rel="icon"
-    type="image/png"
-    href="https://riftwii.com/resources/img/servericon.png"
-
-
-
-    >
-    <meta property="og:title" content="RiftWii Tutorials">
-
-<meta
-    property="og:description"
-    content="Guides and tutorials for installing and using RiftWii."
->
-
-<meta property="og:type" content="website">
-
-<meta
-    property="og:image"
-    content="https://riftwii.com/resources/img/home/social.png"
->
-
-<meta name="twitter:card" content="summary_large_image">
-
-<meta name="twitter:title" content="RiftWii Tutorials">
-
-<meta
-    name="twitter:description"
-    content="Guides and tutorials for installing and using RiftWii."
->
-
-<meta
-    name="twitter:image"
-    content="https://riftwii.com/resources/img/home/social.png"
->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Using a USB DVD drive - RiftWii</title>
+    <meta name="description" content="This experimental feature lets a Wii read a burned game DVD through an external drive. A computer DVD drive cannot read original Nintendo discs.">
+    <meta property="og:title" content="Using a USB DVD drive - RiftWii">
+    <meta property="og:description" content="This experimental feature lets a Wii read a burned game DVD through an external drive. A computer DVD drive cannot read original Nintendo discs.">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../resources/img/servericon.png">
+    <link rel="stylesheet" href="../css/lightbox.css?v=20261021-6">
+    <link rel="stylesheet" href="../css/tutorials.css?v=20261227-5">
 </head>
-
 <body>
-    <main class="tutorial-page">
-
-        <a
-            class="back-link"
-            href="../index.html#tutorials"
-        >
-            ← Back to RiftWii
-        </a>
-
-        <article class="tutorial-card">
-
-            <span class="kicker">
-                USB DISC DRIVES
-            </span>
-
-            <h1>
-                How to Use USB Disc Drives
-            </h1>
-
-            <p>
-                Coming Soon!
-            </p>
-
-            <a
-                class="link-button guide-link-button"
-                href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#usb-dvd-drives-experimental"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Read the official USB DVD drive guide
-            </a>
-
-
+    <header>
+        <a class="brand" href="../index.html">RiftWii</a>
+        <a href="../index.html#tutorials">All tutorials</a>
+    </header>
+    <main>
+        <article>
+            <h1>Using a USB DVD drive</h1>
+            <p class="intro">This experimental feature lets a Wii read a burned game DVD through an external drive. A computer DVD drive cannot read original Nintendo discs.</p>
+            <nav aria-label="On this page">
+                <strong>On this page</strong>
+                <ul>
+                    <li><a href="#prepare">Check the disc and drive</a></li>
+                    <li><a href="#connect">Connect the drive</a></li>
+                    <li><a href="#trouble">If the game is missing</a></li>
+                </ul>
+            </nav>
+            <section id="prepare">
+                <h2>Check the disc and drive</h2>
+                <p>Use a DVD-R or DVD+R burned from your own game ISO as a disc image. Copying the ISO onto a data disc will not work. For an original Wii disc, use the console’s built-in drive.</p>
+                <p>USB playback requires <a href="getting-started.html#requirements">d2x cIOS</a>. Disconnect any USB hard drive before connecting the DVD drive. d2x can use only one USB storage device at a time.</p>
+            </section>
+            <section id="connect">
+                <h2>Connect the drive</h2>
+                <ol>
+                    <li>Use a drive with its own power supply or a USB Y-cable. A single Wii USB port may not supply enough power.</li>
+                    <li>Connect the data plug to USB port 0, the port nearest the outside edge of the Wii. For a Y-cable, connect the extra power plug to the other port.</li>
+                    <li>Insert the disc and start RiftWii. Look for the title among your USB games. Open it, select any mods and choose <strong>Play</strong>.</li>
+                </ol>
+            </section>
+            <section id="trouble">
+                <h2>If the game is missing</h2>
+                <p>Check the power and data plugs. Make sure USB games are enabled in <strong>Settings → Drives</strong>, then choose <strong>Look for games again</strong>. For more help, open <strong>Settings → Help → USB drive help</strong> or <a href="send-a-problem-report.html">send a problem report</a>.</p>
+            </section>
+            <footer>
+                <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#usb-dvd-drives-experimental">RiftWii guide on GitHub</a>
+                <a href="../index.html#tutorials">All tutorials</a>
+            </footer>
         </article>
-
-
-
     </main>
+    <script src="../java/lightbox.js?v=20261021-6"></script>
 </body>
-
 </html>

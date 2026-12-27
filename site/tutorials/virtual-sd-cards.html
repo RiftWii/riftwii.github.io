@@ -1,400 +1,77 @@
 <!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-<title>
-        Virtual SD Cards - RiftWii
-    </title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Virtual SD cards - RiftWii</title>
+    <meta name="description" content="A virtual SD card is a file ending in .raw that the game reads as an SD card. Use one for Brawl builds on cards larger than 32 GB, or to keep several builds separate.">
+    <meta property="og:title" content="Virtual SD cards - RiftWii">
+    <meta property="og:description" content="A virtual SD card is a file ending in .raw that the game reads as an SD card. Use one for Brawl builds on cards larger than 32 GB, or to keep several builds separate.">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../resources/img/servericon.png">
     <link rel="stylesheet" href="../css/lightbox.css?v=20261021-6">
-    <link
-        rel="stylesheet"
-        href="../css/tutorials.css?v=20261016-7"
-    >
-
-    <link
-        rel="icon"
-        type="image/png"
-        href="https://riftwii.com/resources/img/servericon.png"
-    
-    >
-
-    <meta property="og:title" content="RiftWii Tutorials">
-
-<meta
-    property="og:description"
-    content="Guides and tutorials for installing and using RiftWii."
->
-
-<meta property="og:type" content="website">
-
-<meta
-    property="og:image"
-    content="https://riftwii.com/resources/img/home/social.png"
->
-
-<meta name="twitter:card" content="summary_large_image">
-
-<meta name="twitter:title" content="RiftWii Tutorials">
-
-<meta
-    name="twitter:description"
-    content="Guides and tutorials for installing and using RiftWii."
->
-
-<meta
-    name="twitter:image"
-    content="https://riftwii.com/resources/img/home/social.png"
->
-
+    <link rel="stylesheet" href="../css/tutorials.css?v=20261227-5">
 </head>
-
 <body>
-
-    <main class="tutorial-page">
-
-        <a
-            class="back-link"
-            href="../index.html#tutorials"
-        >
-            ← Back to RiftWii
-        </a>
-
-
-        <article class="tutorial-card">
-
-            <span class="kicker">
-                VIRTUAL SD CARD SETUP
-            </span>
-
-            <h1>
-                Using and Installing Virtual SD Cards
-            </h1>
-
-            <p>
-                You might be thinking, why on earth would I need a virtual SD Card on my very non-virtual, physical SD Card. Well, I'm glad you asked. There are tons of great reasons to doing this!
-                <br>
-                - You can use physical SD Cards with more than 32GB for Gecko Code Mods (like Project+, REX, etc.)
-                <br>
-                - Mods can be stored on USB Drives as well
-                <br>
-                - It's now easier to have multiple modpacks on your device without constantly swapping files out
-            </p>
-
-            <a
-                class="link-button guide-link-button"
-                href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#code-builds-on-a-virtual-sd-card-raw-images"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Read the official Virtual SD card guide
-            </a>
-
-
-            <br>
-            <p>Now before we start, there are multiple ways to do this, either with SD RAWR, or with RiftWii, so I'll just give you a table to compare them yourself:</p>
-
-            <div class="tutorial-table-wrap">
-
-    <table class="tutorial-table">
-
-        <thead>
-            <tr>
-                <th>SD RAWR</th>
-                <th>RiftWii</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            <tr>
-                <td>Requires ImDisk and Windows to use</td>
-                <td>Drag and drop, all done on your Wii</td>
-            </tr>
-
-            <tr>
-                <td>More functionality and options to manage, edit, and create Virtual SD Cards</td>
-                <td>Only builds the Virtual SD Card</td>
-            </tr>
-
-            <tr>
-                <td>Fast at creating virtual SD Cards (depending on your PC specs)</td>
-                <td>Quite slow and can take a very long time at larger mods</td>
-            </tr>
-        </tbody>
-
-    </table>
-
-</div>
-
-            <a
-                class="link-button"
-                href="#sdrawr"
-            >
-                Use SD RAWR
-            </a>
-
-            <br>
-
-            <a
-                class="link-button"
-                href="#rift"
-            >
-                Use RiftWii
-            </a>
-
-        </article>
-<br>
-<br>
-
-        <article
-            class="tutorial-card"
-            id="sdrawr"
-        >
-
-            <span class="kicker">
-                SD RAWR
-            </span>
-
-            <h1>
-                Using SD RAWR
-            </h1>
-
-            <p>
-                This section teaches you how to install Virtual SD Cards with SD RAWR
-            </p>
-
-            <div class="placeholder-step">
-
-                <strong>
-                    Step 1
-                </strong>
-
-                <p>
-                    Download SD RAWR:
-
-                </p>
-<a class="link-button" href="https://github.com/jannycraig/SD-RAWR/releases">
-    Download SD RAWR
-</a>
-            </div>
-
-            <div class="placeholder-step">
-
-                <strong>
-                    Step 2
-                </strong>
-
-                <p>
-                    Next, put all the contents you want into a parent folder by itself:
-                    <br>For example:
-                    <br><code>Project M SD Card</code>
-                    <br><code>/codes</code>
-                    <br><code>- RSBE01.GCT</code>
-                    <br><code>projectm</code>
-                </p>
-
-            <div class="placeholder-step">
-
-                <strong>
-                    Step 2
-                </strong>
-
-                <p>
-                    Open SD RAWR and under "Create Virtual SD", choose the directory of your parent folder, in my example, its <code>Project M SD Card</code>.
-                </p>
-                                <img
-                    class="tutorial-image"
-                    src="https://github.com/jannycraig/SD-RAWR/raw/main/SHOWCASE.png"
-                    alt="sd rawr"
-                >
-            </div>
-                        <div class="placeholder-step">
-
-                <strong>
-                    Step 3
-                </strong>
-
-                <p>
-                    Choose a name, size, and output folder for your Virtual SD Card.
-                    <br>Note: If your drive is formatted to FAT32, select split final RAW into 4000MiB, otherwise your Virtual SD Card might be too big for your device.
-                </p>
-
-            </div>
-
-
-                                    <div class="placeholder-step">
-
-                <strong>
-                    Step 4
-                </strong>
-
-                <p>
-                    Copy your output <code>.raw</code> file into the <code>/riftwii</code> folder on the same device you have your <code>wbfs</code> files. It should look like:
-                </p>
-
-                <pre class="file-tree"><code>USB Drive or SD Card
-├── wbfs/
-└── riftwii/
-    └── projectm.raw</code></pre>
-
-                <p>
-                    If SD RAWR split your virtual SD card, copy all the <code>.raw.001</code>, <code>.raw.002</code>, etc. files in the same way. It should look like:
-                </p>
-
-                <pre class="file-tree"><code>USB Drive or SD Card
-├── wbfs/
-└── riftwii/
-    ├── projectm.raw.001
-    ├── projectm.raw.002
-    └── ...</code></pre>
-
-            </div>
-
-
-                        </div>
-                        <div class="placeholder-step">
-
-                <strong>
-                    Step 5
-                </strong>
-
-                <p>
-                    Launch RiftWii and go to your mods, and turn on the mod you created in the Virtual SD Card
-                </p>
-
-                                <img
-                    class="tutorial-image"
-                    src="resources/praw.png"
-                    alt="mods"
-                >
-            </div>
-
-
-                        <div class="placeholder-step">
-
-                <strong>
-                    Step 6 - Launch and Play
-                </strong>
-
-                <p>
-                    Go back and start the game. Enjoy!
-                </p>
-                                <img
-                    class="tutorial-image"
-                    src="resources/pp.png"
-                    alt="projectplus"
-                >
-            </div>
-        </article>
-
-<br>
-<br>
-        <article
-            class="tutorial-card"
-            id="rift"
-        >
-
-            <span class="kicker">
-                RIFTWII
-            </span>
-
-            <h1>
-                Using RIFTWII
-            </h1>
-
-            <p>
-                This section teaches you how to install Virtual SD Cards with RiftWii
-            </p>
-
-
-
-            <div class="placeholder-step">
-
-                <strong>
-                    Step 1
-                </strong>
-
-                <p>
-                    Put your mod files onto the root of your SD Card. It should look like:
-                </p>
-
-                <pre class="file-tree"><code>SD Card
-├── apps/
-├── codes/
-└── [MOD NAME FOLDER]/</code></pre>
-
-                <p>
-                    Note: It has to be on the SD Card or your mod will not work.
-                </p>
-
-            </div>
-                        <div class="placeholder-step">
-
-                <strong>
-                    Step 2
-                </strong>
-
-                <p>
-                    Launch RiftWii, and choose mods. Then select <code>Make an SD image...</code>. When it finishes scanning, click Make.(Be patient as it can take over 30 minutes depending on your mod!)
-                </p>
-                               <img
-                    class="tutorial-image"
-                    src="resources/makeimg.png"
-                    alt="mods"
-                >
-            </div>
-
-
-
-
-                        </div>
-                        <div class="placeholder-step">
-
-                <strong>
-                    Step 3
-                </strong>
-
-                <p>
-                    Launch RiftWii and go to your mods, and turn on the mod you created in the Virtual SD Card
-                </p>
-
-                                <img
-                    class="tutorial-image"
-                    src="resources/praw.png"
-                    alt="mods"
-                >
-            </div>
-
-
-                        <div class="placeholder-step">
-
-                <strong>
-                    Step 4 - Launch and Play
-                </strong>
-
-                <p>
-                    Go back and start the game. Enjoy!
-                </p>
-                                <img
-                    class="tutorial-image"
-                    src="resources/pp.png"
-                    alt="projectplus"
-                >
-            </div>
+    <header>
+        <a class="brand" href="../index.html">RiftWii</a>
+        <a href="../index.html#tutorials">All tutorials</a>
+    </header>
+    <main>
+        <article>
+            <h1>Virtual SD cards</h1>
+            <p class="intro">A virtual SD card is a file ending in .raw that the game reads as an SD card. Use one for Brawl builds on cards larger than 32 GB, or to keep several builds separate.</p>
+            <nav aria-label="On this page">
+                <strong>On this page</strong>
+                <ul>
+                    <li><a href="#location">Choose where to store the image</a></li>
+                    <li><a href="#rift">Make an image in RiftWii</a></li>
+                    <li><a href="#sdrawr">Make an image on Windows</a></li>
+                    <li><a href="#play">Start the build</a></li>
+                </ul>
+            </nav>
+            <section id="location">
+                <h2>Choose where to store the image</h2>
+                <p><strong>On SD</strong>, put the image in <code>sd:/riftwii/</code>. The game can run from disc, SD or USB.</p>
+                <p><strong>On USB</strong>, put it in <code>usb:/riftwii/</code>. The game must also run from USB. If the two drives have images with the same name, RiftWii uses the SD copy.</p>
+                <p>Already have a FAT32 <code>sd.raw</code> from Dolphin? Copy it to the folder above and skip to <a href="#play">Start the build</a>.</p>
+            </section>
+            <section id="rift">
+                <h2>Make an image in RiftWii</h2>
+                <p>The built-in image maker is experimental. Start with the <a href="installing-mods.html#gecko-code-builds">build files on the physical SD card</a>. Leave room for another copy plus 128–512 MB for the game.</p>
+                <ol>
+                    <li>Open the game’s <strong>Mods</strong> page. Under the build, choose <strong>Make an SD image...</strong></li>
+                    <li>Check the space required and choose <strong>Make it</strong>. Large builds can take several minutes. Choosing <strong>Stop</strong> removes the partial copy.</li>
+                    <li>RiftWii saves the image in <code>sd:/riftwii/</code>, splits large files automatically and enables the copy in the image.</li>
+                </ol>
+                <img class="tutorial-image" src="resources/makeimg.png" width="1071" height="610" alt="Space and build options for making an SD image in RiftWii" loading="lazy">
+            </section>
+            <section id="sdrawr">
+                <h2>Make an image on Windows</h2>
+                <p>Use <a href="https://github.com/jannycraig/SD-RAWR/releases">SD RAWR</a> to build an image from a folder. ImDisk is required to mount an image in Windows.</p>
+                <ol>
+                    <li>Create a folder on your PC containing everything that belongs at the top of the virtual card. For example, put <code>Project+</code> inside it alongside any other folders the build requires.</li>
+                    <li>In <strong>Create Virtual SD</strong>, choose that parent folder. SD RAWR copies its contents to the root of the image. Choose a name, output folder and a FAT32 image size large enough for the build.</li>
+                    <li>For a FAT32 destination, split images of 4 GB or more into 4000 MiB parts. Copy the single <code>.raw</code> file or all numbered parts into the same <code>riftwii</code> folder. Keep their names unchanged.</li>
+                </ol>
+                <pre><code>sd:/riftwii/rex.raw.001
+sd:/riftwii/rex.raw.002</code></pre>
+            </section>
+            <section id="play">
+                <h2>Start the build</h2>
+                <p>Open <strong>Mods</strong> on the game page. Turn on the entry with the image name, such as <strong>Project+ (in pm.raw)</strong>. Return to the game page and choose <strong>Play</strong>. Replays and settings written to the virtual card stay inside the image.</p>
+                <img class="tutorial-image" src="resources/praw.png" width="1076" height="633" alt="A build listed with its virtual SD image in Mods" loading="lazy">
+                <p>If the build is missing, choose <strong>Settings → Drives → Look for games again</strong>. Use one image at a time. You cannot combine it with a Riivolution pack or a build on another card.</p>
+            </section>
+            <footer>
+                <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#code-builds-on-a-virtual-sd-card-raw-images">RiftWii guide on GitHub</a>
+                <a href="../index.html#tutorials">All tutorials</a>
+            </footer>
         </article>
     </main>
-<script src="../java/lightbox.js?v=20261021-6"></script>
+    <script src="../java/lightbox.js?v=20261021-6"></script>
 </body>
-
 </html>

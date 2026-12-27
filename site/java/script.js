@@ -501,6 +501,7 @@ const TUTORIAL_FALLBACK_FILES = [
     "send-a-problem-report.html",
     "updating-riftwii.html",
     "virtual-sd-cards.html",
+    "using-a-usb-disc-drive.html",
     "developers.html"
 ];
 
@@ -529,6 +530,9 @@ function tutorialDisplayName(filename) {
         "themes": "Themes",
         "harness": "Dolphin Test Harness (Advanced)",
         "bluetooth": "Bluetooth (Advanced)",
+        "using-a-usb-disc-drive": "Using a USB Disc Drive",
+        "virtual-sd-cards": "Virtual SD Cards",
+        "updating-riftwii": "Updating RiftWii",
         "developers": "For Developers"
     };
 
@@ -549,7 +553,7 @@ function tutorialRelativeUrl(filename) {
 }
 
 async function scanTutorialJson() {
-    const response = await fetch("tutorials.json?v=20261016-6", {
+    const response = await fetch("tutorials.json?v=20261227-5", {
         cache: "no-store"
     });
 
@@ -1213,6 +1217,7 @@ function parseCreditsMarkdown(
 
                     image: "",
 
+                    main: false,
                     mc: false
                 };
 
@@ -1225,6 +1230,11 @@ function parseCreditsMarkdown(
                 return;
             }
 
+
+            if (line.toLowerCase() === "main") {
+                current.main = true;
+                return;
+            }
 
             if (
                 line.toLowerCase()
@@ -1583,7 +1593,7 @@ async function loadCreditsMarkdown() {
 
         const response =
             await fetch(
-                "credits.md",
+                "credits.md?v=20261227-5",
                 {
                     cache:
                         "no-store"
@@ -1602,20 +1612,14 @@ async function loadCreditsMarkdown() {
             await response.text();
 
 
-        creditors =
-            parseCreditsMarkdown(
-                markdown
-            );
+        const entries = parseCreditsMarkdown(markdown);
+        if (!entries.length) throw new Error("No credits found");
 
-
-        if (
-            !creditors.length
-        ) {
-            throw new Error(
-                "No credits found"
-            );
-        }
-
+        const developers = entries.filter((entry) => entry.main);
+        const developerGrid = document.getElementById("developerGrid");
+        developerGrid.replaceChildren(...developers.map(createCreditCard));
+        document.getElementById("mainDevelopers").hidden = !developers.length;
+        creditors = entries.filter((entry) => !entry.main);
 
         renderCredits(
             false
