@@ -924,33 +924,8 @@ body.loaded .delayed-content {
     padding: 30px;
     border: 1px solid rgba(135, 181, 255, 0.18);
     border-radius: 24px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(12, 27, 75, 0.64),
-            rgba(38, 15, 83, 0.48)
-        );
-    box-shadow:
-        0 18px 50px rgba(0, 0, 30, 0.20),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(16px);
+    background: rgba(8, 19, 50, 0.94);
     overflow: hidden;
-}
-
-.content-box::before {
-    content: "";
-    position: absolute;
-    left: 12%;
-    right: 12%;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(91, 223, 255, 0.65),
-        rgba(183, 91, 255, 0.48),
-        transparent
-    );
 }
 
 .intro-box {
@@ -1636,36 +1611,20 @@ body.loaded #download .content-shell {
     width: 100%;
     min-height: 50px;
     padding: 0 17px;
-    border: 1px solid rgba(116, 211, 255, 0.26);
+    border: 1px solid #57769a;
     border-radius: 14px;
-    outline: none;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(29, 68, 131, 0.30),
-            rgba(74, 38, 135, 0.26)
-        );
+    background: #071530;
     color: #eefaff;
     font-family: "Rounded", sans-serif;
-    font-size: 0.98rem;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.05),
-        0 0 22px rgba(73, 203, 255, 0.04);
-    transition:
-        border-color 0.25s ease,
-        box-shadow 0.25s ease,
-        background 0.25s ease;
+    font-size: 1rem;
 }
 
 .tutorial-search::placeholder {
-    color: rgba(202, 220, 255, 0.58);
+    color: #b7c9e5;
 }
 
 .tutorial-search:focus {
-    border-color: rgba(116, 226, 255, 0.62);
-    box-shadow:
-        0 0 0 3px rgba(75, 207, 255, 0.08),
-        0 0 22px rgba(73, 203, 255, 0.09);
+    border-color: #8feaff;
 }
 
 .tutorial-list {
@@ -3977,25 +3936,6 @@ html body .page-content {
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    border: 1px solid rgba(126, 195, 255, 0.2);
-    border-radius: 18px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(25, 57, 118, 0.34),
-            rgba(73, 31, 132, 0.28)
-        );
-    box-shadow:
-        0 10px 28px rgba(0, 0, 30, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    transition:
-        border-color 0.25s ease,
-        transform 0.25s ease;
-}
-
-.theme-card:hover {
-    border-color: rgba(126, 229, 255, 0.55);
-    transform: translateY(-3px);
 }
 
 .theme-preview {
@@ -4249,25 +4189,6 @@ html body .page-content {
 .compatibility-page .compat-card {
     min-width: 0;
     padding: 14px 16px 16px;
-    border: 1px solid rgba(126, 195, 255, 0.2);
-    border-radius: 18px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(25, 57, 118, 0.34),
-            rgba(73, 31, 132, 0.28)
-        );
-    box-shadow:
-        0 10px 28px rgba(0, 0, 30, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    transition:
-        border-color 0.25s ease,
-        transform 0.25s ease;
-}
-
-.compatibility-page .compat-card:hover {
-    border-color: rgba(126, 229, 255, 0.55);
-    transform: translateY(-3px);
 }
 
 .compatibility-page .compat-card h3 {
@@ -4846,19 +4767,8 @@ html body .page-content {
     padding: 14px;
     color: inherit;
     text-decoration: none;
-    border: 1px solid rgba(126, 195, 255, 0.2);
-    border-radius: 18px;
-    background: linear-gradient(145deg, rgba(25, 57, 118, 0.34), rgba(73, 31, 132, 0.28));
-    box-shadow: 0 10px 28px rgba(0, 0, 30, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    transition: border-color 0.25s ease, transform 0.25s ease;
     content-visibility: auto;
     contain-intrinsic-size: auto 150px;
-}
-
-.apps-page .content-box a.app-card:hover,
-.apps-page .content-box a.app-card:focus-visible {
-    border-color: rgba(126, 229, 255, 0.55);
-    transform: translateY(-3px);
 }
 
 .apps-page .app-icon {
@@ -5182,10 +5092,6 @@ html body .page-content {
 .rooms-page .room-card {
     min-width: 0;
     padding: 14px 16px 16px;
-    border: 1px solid rgba(126, 195, 255, 0.2);
-    border-radius: 18px;
-    background: linear-gradient(145deg, rgba(25, 57, 118, 0.34), rgba(73, 31, 132, 0.28));
-    box-shadow: 0 10px 28px rgba(0, 0, 30, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .rooms-page .room-meta {
@@ -5250,4 +5156,149 @@ html body .page-content {
 
 .rooms-page .room-copy:hover {
     background: rgba(59, 211, 255, 0.3);
+}
+
+/* Keep the catalogue tools close to the page title, even on small screens. */
+body.catalogue #top .content-shell {
+    padding: 32px 0 0;
+}
+
+body.catalogue #top .intro-box {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 12px 4px;
+    background: transparent;
+    border: 0;
+    text-align: left;
+}
+
+body.catalogue #top h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    text-shadow: none;
+}
+
+body.catalogue #top p {
+    margin: 0;
+    max-width: 58ch;
+    color: #ebf4ff;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+body.catalogue #top .themes-actions {
+    grid-area: 1 / 2 / 3 / 3;
+    flex-direction: column;
+    margin: 0;
+    gap: 0;
+}
+
+body.catalogue #top a.download-button,
+.catalogue-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 10px;
+    margin: 0;
+    font: inherit;
+    font-size: 1rem;
+    background: none;
+    color: #9deaff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    transform: none;
+}
+
+body.catalogue .content-box :is(.theme-card, .compat-card, a.app-card, .room-card) {
+    background: #11264a;
+    border: 1px solid #314b70;
+    border-radius: 12px;
+    box-shadow: none;
+    transform: none;
+}
+
+body.catalogue .content-box a.app-card:is(:hover, :focus-visible) {
+    background: #19365c;
+    border-color: #8feaff;
+}
+
+body.catalogue :is(#appsCount, #count, #compatCount) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    min-height: 44px;
+    margin: 0;
+}
+
+body.loaded :is(a, button, input, select, summary):focus-visible {
+    outline: 2px solid #bdf1ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    body.catalogue #top .content-shell {
+        padding-top: 16px;
+    }
+
+    body.catalogue #top .intro-box {
+        display: block;
+    }
+
+    body.catalogue #top p {
+        margin-top: 8px;
+    }
+
+    body.catalogue #top .themes-actions {
+        flex-direction: row;
+        justify-content: flex-start;
+        margin-left: -10px;
+    }
+}
+
+
+/* Keep the sky behind the page, with solid surfaces for reading and typing. */
+body.loaded .tbar {
+    background: #0b1738;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+body.loaded .tbar-links a.active {
+    color: #fff;
+    background: #17375e;
+    border-color: #39678f;
+    box-shadow: none;
+}
+
+body.catalogue .compat-filter select {
+    min-height: 44px;
+    font-size: 1rem;
+    color-scheme: dark;
+}
+
+body.catalogue .compat-filter label {
+    color: #cbdcf6;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .compatibility-page .compat-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .compatibility-page .compat-filter {
+        max-width: none;
+    }
+
+    .compatibility-page .compat-filter:first-child {
+        grid-column: 1 / -1;
+    }
 }

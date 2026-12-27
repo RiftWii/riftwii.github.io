@@ -1769,6 +1769,33 @@ if (motionToggle) {
 }
 
 
+function showListError(container, message, retry) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "catalogue-action";
+    button.textContent = "Try again";
+    button.addEventListener("click", () => {
+        container.textContent = "Loading…";
+        retry();
+    });
+    container.replaceChildren(message + " ", button);
+}
+
+function addClearButton(count, search, clearFilters) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "catalogue-action";
+    button.textContent = clearFilters ? "Clear filters" : "Clear search";
+    button.addEventListener("click", () => {
+        search.value = "";
+        if (clearFilters) clearFilters();
+        search.dispatchEvent(new Event("input"));
+        if (!search.hidden) search.focus();
+    });
+    count.append(" ", button);
+}
+
+
 // The Themes page: fills the theme list from themes.json. The themes live in
 // their own repository (RiftWii/themes), which GitHub serves under this same
 // address, at /themes/, so the list and every picture and zip in it are
@@ -1891,6 +1918,7 @@ if (motionToggle) {
     }
 
     function render() {
+        if (search.disabled) return;
         const query = search.value.trim().toLowerCase();
         const shown = themes.filter((theme) => {
             if (!query) return true;
@@ -1904,7 +1932,9 @@ if (motionToggle) {
             list.appendChild(emptyState());
             return;
         }
-        count.textContent = themes.length === 1 ? "1 theme to choose from." : themes.length + " themes to choose from.";
+        count.textContent = (query ? shown.length + " of " : "") +
+            themes.length + (themes.length === 1 ? " theme" : " themes");
+        if (query) addClearButton(count, search);
         if (shown.length === 0) {
             list.appendChild(el("p", "theme-status", "No theme matches \u201c" + search.value.trim() + "\u201d."));
             return;
@@ -1914,28 +1944,29 @@ if (motionToggle) {
         list.appendChild(grid);
     }
 
-    fetch(themesJsonUrl, { cache: "no-cache" })
-        .then((response) => {
-            if (!response.ok) throw new Error(response.status);
-            return response.json();
-        })
-        .then((index) => {
-            themes = Array.isArray(index.themes) ? index.themes.slice() : [];
-            themes.sort((a, b) =>
-                (a.name || a.folder || "").localeCompare(b.name || b.folder || "")
-            );
-            search.hidden = themes.length < 2;
-            render();
-        })
-        .catch(() => {
-            count.textContent = "";
-            list.textContent = "";
-            const message = el("p", "theme-status", "The theme list didn't load. ");
-            const link = el("a", null, "Open themes.json");
-            link.href = themesJsonUrl;
-            message.appendChild(link);
-            list.appendChild(message);
-        });
+    function loadThemes() {
+        fetch(themesJsonUrl, { cache: "no-cache" })
+            .then((response) => {
+                if (!response.ok) throw new Error(response.status);
+                return response.json();
+            })
+            .then((index) => {
+                if (!Array.isArray(index.themes)) throw new Error("Invalid list");
+                themes = index.themes.slice();
+                themes.sort((a, b) =>
+                    (a.name || a.folder || "").localeCompare(b.name || b.folder || "")
+                );
+                search.hidden = themes.length < 2;
+                search.disabled = false;
+                render();
+            })
+            .catch(() => {
+                count.textContent = "";
+                showListError(list, "The theme list didn't load.", loadThemes);
+            });
+    }
+
+    loadThemes();
 
     search.addEventListener("input", render);
 })();
@@ -2101,6 +2132,7 @@ if (motionToggle) {
     }
 
     function render() {
+        if (search.disabled) return;
         const query = search.value.trim().toLowerCase();
         const statusValue = statusFilter.value;
         const typeValue = typeFilter.value;
@@ -2130,16 +2162,18 @@ if (motionToggle) {
             list.appendChild(emptyState());
             return;
         }
-        if (shown.length === 0) {
-            count.textContent = "No games match these filters.";
-            if (query) {
-                list.appendChild(el("p", "compat-status", "No game matches \u201c" + search.value.trim() + "\u201d."));
-            } else {
-                list.appendChild(el("p", "compat-status", "No games match these filters."));
-            }
+        const filters = [statusFilter, typeFilter, consoleFilter];
+        count.textContent = "Showing " + shown.length + " of " + games.length +
+            (games.length === 1 ? " game" : " games");
+        if (query || filters.some((filter) => filter.value !== "all")) {
+            addClearButton(count, search, () => {
+                filters.forEach((filter) => { filter.value = "all"; });
+            });
+        }
+        if (!shown.length) {
+            list.appendChild(el("p", "compat-status", "No games match these filters."));
             return;
         }
-        count.textContent = "Showing " + shown.length + " of " + games.length + " " + (games.length === 1 ? "game" : "games");
         const grid = el("div", "compat-grid");
         shown.forEach((game) => grid.appendChild(card(game)));
         list.appendChild(grid);
@@ -2155,32 +2189,35 @@ if (motionToggle) {
         // Keep the empty search box when the hash can't be read.
     }
 
-    fetch(dataJsonUrl, { cache: "no-cache" })
-        .then((response) => {
-            if (!response.ok) throw new Error(response.status);
-            return response.json();
-        })
-        .then((data) => {
-            games = Array.isArray(data) ? data.slice() : [];
-            games.sort((a, b) =>
-                (a.game_name || "").localeCompare(b.game_name || "")
-            );
-            search.hidden = games.length < 2;
-            render();
-            if ((location.hash || requestedHash).startsWith("#list")) {
-                const target = document.getElementById("list");
-                if (target) target.scrollIntoView();
-            }
-        })
-        .catch(() => {
-            count.textContent = "";
-            list.textContent = "";
-            const message = el("p", "compat-status", "The compatibility list didn't load. ");
-            const link = el("a", null, "Open data.json");
-            link.href = dataJsonUrl;
-            message.appendChild(link);
-            list.appendChild(message);
-        });
+    function loadGames() {
+        fetch(dataJsonUrl, { cache: "no-cache" })
+            .then((response) => {
+                if (!response.ok) throw new Error(response.status);
+                return response.json();
+            })
+            .then((data) => {
+                if (!Array.isArray(data)) throw new Error("Invalid list");
+                games = data.slice();
+                games.sort((a, b) =>
+                    (a.game_name || "").localeCompare(b.game_name || "")
+                );
+                search.hidden = games.length < 2 && !search.value;
+                for (const control of [search, statusFilter, typeFilter, consoleFilter]) {
+                    control.disabled = false;
+                }
+                render();
+                if ((location.hash || requestedHash).startsWith("#list")) {
+                    const target = document.getElementById("list");
+                    if (target) target.scrollIntoView();
+                }
+            })
+            .catch(() => {
+                count.textContent = "";
+                showListError(list, "The compatibility list didn't load.", loadGames);
+            });
+    }
+
+    loadGames();
 
     search.addEventListener("input", () => {
         writeQueryToHash(search.value.trim());
@@ -2373,8 +2410,17 @@ if (motionToggle) {
 
         listEl.textContent = "";
         countEl.textContent = found.length === apps.length
-            ? apps.length + " apps"
+            ? apps.length + (apps.length === 1 ? " app" : " apps")
             : found.length + " of " + apps.length + " apps";
+
+        if (searchEl.value || category !== "all" || platformEl.value !== "all" || controlsEl.value !== "all") {
+            addClearButton(countEl, searchEl, () => {
+                category = "all";
+                platformEl.value = "all";
+                controlsEl.value = "all";
+                renderTabs();
+            });
+        }
 
         if (!found.length) {
             const empty = el("p", "compat-empty", "No app matches that. Try a different search or clear a filter.");
@@ -2500,13 +2546,7 @@ if (motionToggle) {
 
     function failed() {
         countEl.textContent = "";
-        const message = el("p", "compat-status", "The app list didn't load. Check your connection and reload the page, or ");
-        const link = el("a", null, "open apps.json");
-        link.href = appsJsonUrl;
-        message.appendChild(link);
-        message.appendChild(document.createTextNode(" yourself."));
-        listEl.textContent = "";
-        listEl.appendChild(message);
+        showListError(listEl, "The app list didn't load.", load);
         // An app link still opens something sensible if the list is down.
         loadedOk = false;
     }
