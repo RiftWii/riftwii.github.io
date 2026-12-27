@@ -1,36 +1,9 @@
 // SPDX-FileCopyrightText: 2026 RiftWii contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
-if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-}
 
-// A link from another page (the Themes page's "Features", say) arrives as
-// index.html#features. The page always starts at the top for its intro, so
-// the section is remembered here and scrolled to once the intro is over.
-// A search shared with it (#list?q=..., the Compatibility page) isn't part of
-// the section's name.
-const requestedSectionId = decodeURIComponent(window.location.hash.slice(1).split("?")[0]);
-// The Compatibility page reads its shared search from the raw hash as it arrived.
-const requestedHash = window.location.hash;
-
-if (window.location.hash) {
-    history.replaceState(
-        null,
-        "",
-        window.location.pathname + window.location.search
-    );
-}
-
-window.scrollTo(0, 0);
-
-window.addEventListener("pageshow", (event) => {
-    // A page restored from the back/forward cache stays as it was, already
-    // loaded. A fresh load starts at the top for its intro, but not once the
-    // intro is over: a skipped intro has already scrolled to its #section.
-    if (!event.persisted && !introFinished) {
-        window.scrollTo(0, 0);
-    }
-});
+// Leave section links and Back/Forward scroll restoration to the browser.
+const initialHash = location.hash;
+let updateOrbitMotion;
 
 const starsContainer = document.getElementById("stars");
 
@@ -253,10 +226,18 @@ if (riftwii) {
             trace.setAttribute("stroke-dashoffset", currentOffset);
         });
 
-        requestAnimationFrame(animateOrbit);
+        frame = requestAnimationFrame(animateOrbit);
     }
 
-    requestAnimationFrame(animateOrbit);
+    let frame = null;
+    updateOrbitMotion = () => {
+        if (document.body.classList.contains("reduced-motion")) {
+            cancelAnimationFrame(frame);
+            frame = null;
+        } else if (frame === null) {
+            frame = requestAnimationFrame(animateOrbit);
+        }
+    };
 }
 
 
@@ -285,6 +266,7 @@ function setActiveSection(sectionId) {
 if (tbarToggle) {
     tbarToggle.addEventListener("click", () => {
         const collapsed = document.body.classList.toggle("tbar-collapsed");
+        updateNavAccess();
 
         tbarToggle.setAttribute(
             "aria-expanded",
@@ -310,8 +292,18 @@ function isNavOpen() {
     return document.body.classList.contains("nav-open");
 }
 
+function updateNavAccess() {
+    if (!navPanel) return;
+    navPanel.inert = compactNavQuery.matches
+        ? !isNavOpen()
+        : document.body.classList.contains("tbar-collapsed");
+}
+
+updateNavAccess();
+
 function setNavOpen(open, { returnFocus = false } = {}) {
     document.body.classList.toggle("nav-open", open);
+    updateNavAccess();
 
     if (navMenuButton) {
         navMenuButton.setAttribute("aria-expanded", String(open));
@@ -343,8 +335,8 @@ if (navMenuButton) {
     });
 
     compactNavQuery.addEventListener("change", (event) => {
+        setNavOpen(false);
         if (!event.matches) {
-            setNavOpen(false);
             document.body.classList.remove("nav-hidden");
         }
     });
@@ -383,64 +375,20 @@ function updateNavVisibility() {
 window.addEventListener("scroll", updateNavVisibility, { passive: true });
 
 navLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-        setNavOpen(false);
-
-        const sectionId = link.dataset.section;
-        const section = document.getElementById(sectionId);
-
-        if (!section) {
-            return;
-        }
-
-        event.preventDefault();
-        setActiveSection(sectionId);
-
-        section.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    });
+    link.addEventListener("click", () => setNavOpen(false));
 });
 
 function updateScrollSpy() {
-    if (!sections.length) {
-        return;
-    }
+    if (!navLinks.length) return;
 
-    if (!document.body.classList.contains("loaded")) {
-        setActiveSection("home");
-        return;
-    }
-
+    // A tall section can fill the screen while its center is still far below it.
     const targetY = window.innerHeight * 0.34;
-    let closestSection = "home";
-    let closestDistance = Infinity;
-
-    sections.forEach((section) => {
-        let targetBox;
-
-        if (section.id === "home") {
-            targetBox = section.querySelector(".hero-intro");
-        } else {
-            targetBox = section.querySelector(".content-box");
-        }
-
-        if (!targetBox) {
-            targetBox = section;
-        }
-
-        const rect = targetBox.getBoundingClientRect();
-        const boxCenter = rect.top + rect.height / 2;
-        const distance = Math.abs(boxCenter - targetY);
-
-        if (distance < closestDistance) {
-            closestDistance = distance;
-            closestSection = section.id;
-        }
-    });
-
-    setActiveSection(closestSection);
+    let current = "home";
+    for (const section of sections) {
+        if (section.getBoundingClientRect().top > targetY) break;
+        current = section.id;
+    }
+    setActiveSection(current);
 }
 
 window.addEventListener("scroll", updateScrollSpy, {
@@ -448,8 +396,6 @@ window.addEventListener("scroll", updateScrollSpy, {
 });
 
 window.addEventListener("resize", updateScrollSpy);
-
-window.scrollTo(0, 0);
 
 
 const revealBoxes = [...document.querySelectorAll(".reveal-box")];
@@ -683,11 +629,16 @@ function makeTutorialItem(tutorial) {
     return link;
 }
 
+let tutorialRender = 0;
+
 function renderTutorials({ animate = true } = {}) {
     if (!tutorialList) {
         return;
     }
 
+    // A search can arrive while an earlier expand or sort is fading out.
+    const render = ++tutorialRender;
+    animate = animate && !prefersReducedMotion();
     const searchValue = tutorialSearch
         ? tutorialSearch.value.trim().toLowerCase()
         : "";
@@ -746,15 +697,18 @@ function renderTutorials({ animate = true } = {}) {
         });
 
         setTimeout(() => {
+            if (render !== tutorialRender) return;
             replaceItems();
 
             const newHeight = tutorialList.scrollHeight;
 
             requestAnimationFrame(() => {
+                if (render !== tutorialRender) return;
                 tutorialList.style.maxHeight = `${newHeight}px`;
             });
 
             setTimeout(() => {
+                if (render !== tutorialRender) return;
                 tutorialList.style.maxHeight = "none";
             }, 540);
         }, 230);
@@ -763,6 +717,7 @@ function renderTutorials({ animate = true } = {}) {
     if (tutorialToggle) {
         const collapsedCount = getCollapsedTutorials(tutorialFiles).length;
 
+        tutorialToggle.setAttribute("aria-expanded", String(tutorialExpanded));
         tutorialToggle.hidden =
             searching || tutorialFiles.length <= collapsedCount;
 
@@ -774,6 +729,7 @@ function renderTutorials({ animate = true } = {}) {
     }
 
     if (tutorialSortWrap) {
+        tutorialSortWrap.inert = !tutorialExpanded || searching;
         tutorialSortWrap.classList.toggle(
             "tutorial-sort-hidden",
             !tutorialExpanded || searching
@@ -823,12 +779,14 @@ function closeTutorialSort() {
     }
 
     tutorialSortWrap.classList.remove("open");
+    tutorialSortMenu.inert = true;
     tutorialSortButton.setAttribute("aria-expanded", "false");
 }
 
 if (tutorialSearch) {
     tutorialSearch.addEventListener("input", () => {
-        renderTutorials({ animate: true });
+        closeTutorialSort();
+        renderTutorials({ animate: false });
     });
 }
 
@@ -844,13 +802,24 @@ if (tutorialToggle) {
     });
 }
 
-if (tutorialSortButton && tutorialSortWrap) {
+if (tutorialSortButton && tutorialSortWrap && tutorialSortMenu) {
+    tutorialSortWrap.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && tutorialSortWrap.classList.contains("open")) {
+            closeTutorialSort();
+            tutorialSortButton.focus();
+        }
+    });
+    tutorialSortWrap.addEventListener("focusout", (event) => {
+        if (!tutorialSortWrap.contains(event.relatedTarget)) closeTutorialSort();
+    });
+
     tutorialSortButton.addEventListener("click", () => {
         if (!tutorialExpanded) {
             return;
         }
 
         const isOpen = tutorialSortWrap.classList.toggle("open");
+        tutorialSortMenu.inert = !isOpen;
         tutorialSortButton.setAttribute("aria-expanded", String(isOpen));
     });
 }
@@ -884,6 +853,7 @@ if (tutorialSortMenu) {
                 );
             });
 
+        tutorialSortButton.focus();
         closeTutorialSort();
         renderTutorials({ animate: true });
     });
@@ -898,7 +868,7 @@ document.addEventListener("click", (event) => {
     }
 });
 
-scanTutorials();
+const tutorialsReady = scanTutorials();
 
 
 
@@ -1071,6 +1041,7 @@ function renderFeatures(animate = true) {
     }
 
     if (featuresToggle) {
+        featuresToggle.setAttribute("aria-expanded", String(featuresExpanded));
         featuresToggle.hidden =
             featureSections.length <= 2;
 
@@ -1137,53 +1108,9 @@ if (featuresToggle) {
     );
 }
 
-loadFeaturesMarkdown();
-
-// The title intro lasts about a second and a half. Any tap, key press, click
-// or scroll attempt skips the rest of it, and it is skipped altogether when
-// the device asks for reduced motion, so nobody waits to start reading.
-const INTRO_MS = 1500;
-let introFinished = false;
-
-function finishIntro() {
-    if (introFinished) {
-        return;
-    }
-
-    introFinished = true;
-    document.body.classList.add("loaded");
-    document.body.classList.remove("page-locked");
-    startBoxReveals();
-    updateScrollSpy();
-
-    const requestedSection = requestedSectionId
-        ? document.getElementById(requestedSectionId)
-        : null;
-
-    if (requestedSection) {
-        requestedSection.scrollIntoView({ behavior: "instant", block: "start" });
-    }
-}
-
-// A page that is already "loaded" in its HTML (the Themes page) has no title
-// intro to wait for.
-const introTimer = setTimeout(
-    finishIntro,
-    reducedMotionQuery.matches || document.body.classList.contains("loaded") ? 0 : INTRO_MS
-);
-
-["pointerdown", "keydown", "wheel", "touchstart"].forEach((eventName) => {
-    window.addEventListener(
-        eventName,
-        () => {
-            clearTimeout(introTimer);
-            finishIntro();
-        },
-        { once: true, passive: true }
-    );
-});
-
-
+const featuresReady = loadFeaturesMarkdown();
+startBoxReveals();
+updateScrollSpy();
 
 document.addEventListener("mousedown", () => {
     document.body.classList.add("mouse-down");
@@ -1628,6 +1555,7 @@ function renderCredits(
             ).length;
 
 
+        creditsToggle.setAttribute("aria-expanded", String(creditsExpanded));
         creditsToggle.hidden =
             hiddenCount === 0;
 
@@ -1723,7 +1651,22 @@ if (creditsToggle) {
 }
 
 
-loadCreditsMarkdown();
+const creditsReady = loadCreditsMarkdown();
+
+// Content above a deep link can grow after the browser has positioned it.
+// Never pull the reader back after they start navigating.
+if (["#tutorials", "#socials", "#credits"].includes(initialHash)) {
+    const input = new AbortController();
+    for (const event of ["pointerdown", "wheel", "touchstart", "keydown", "hashchange"]) {
+        window.addEventListener(event, () => input.abort(), { signal: input.signal, passive: true });
+    }
+    Promise.all([featuresReady, tutorialsReady, creditsReady]).then(() => {
+        if (!input.signal.aborted && location.hash === initialHash) {
+            document.getElementById(initialHash.slice(1))?.scrollIntoView({ behavior: "instant" });
+        }
+        input.abort();
+    });
+}
 
 const motionToggle = document.getElementById("motionToggle");
 
@@ -1741,7 +1684,7 @@ function updateMotionToggle() {
 
     motionToggle.setAttribute(
         "aria-pressed",
-        reduced ? "true" : "false"
+        String(!reduced)
     );
 }
 
@@ -1751,13 +1694,14 @@ function setReducedMotion(enabled) {
         enabled
     );
 
+    if (updateOrbitMotion) updateOrbitMotion();
     updateMotionToggle();
 }
 
 // Start with animations off when the device asks for less motion; the button
 // in the menu can still turn them on.
-document.body.classList.toggle("reduced-motion", reducedMotionQuery.matches);
-updateMotionToggle();
+setReducedMotion(reducedMotionQuery.matches);
+reducedMotionQuery.addEventListener("change", (event) => setReducedMotion(event.matches));
 
 if (motionToggle) {
     motionToggle.addEventListener("click", () => {
@@ -2043,17 +1987,11 @@ function addClearButton(count, search, clearFilters) {
     }
 
     // A search can be shared with #q=..., next to the #list anchor.
-    function getQueryFromHash(hash = location.hash || "") {
-        const at = hash.indexOf("q=");
-        if (at === -1) return "";
-        let raw = hash.slice(at + 2);
-        const amp = raw.indexOf("&");
-        if (amp !== -1) raw = raw.slice(0, amp);
-        try {
-            return decodeURIComponent(raw.replace(/\+/g, " "));
-        } catch (e) {
-            return "";
-        }
+    function getQueryFromHash() {
+        const hash = location.hash;
+        if (hash.startsWith("#list?")) return new URLSearchParams(hash.slice(6)).get("q") || "";
+        if (hash.startsWith("#q=")) return new URLSearchParams(hash.slice(1)).get("q") || "";
+        return "";
     }
 
     // Keep the #list anchor working: a search next to it stays as
@@ -2179,15 +2117,7 @@ function addClearButton(count, search, clearFilters) {
         list.appendChild(grid);
     }
 
-    try {
-        const initial = getQueryFromHash(location.hash || requestedHash);
-        if (initial) {
-            search.value = initial;
-            writeQueryToHash(initial, requestedHash.startsWith("#list"));
-        }
-    } catch (e) {
-        // Keep the empty search box when the hash can't be read.
-    }
+    search.value = getQueryFromHash();
 
     function loadGames() {
         fetch(dataJsonUrl, { cache: "no-cache" })
@@ -2206,7 +2136,7 @@ function addClearButton(count, search, clearFilters) {
                     control.disabled = false;
                 }
                 render();
-                if ((location.hash || requestedHash).startsWith("#list")) {
+                if (location.hash.startsWith("#list?")) {
                     const target = document.getElementById("list");
                     if (target) target.scrollIntoView();
                 }
@@ -2227,7 +2157,9 @@ function addClearButton(count, search, clearFilters) {
     typeFilter.addEventListener("change", render);
     consoleFilter.addEventListener("change", render);
     window.addEventListener("hashchange", () => {
-        if (!(location.hash || "").includes("q=")) return;
+        if (location.hash.startsWith("#list?")) {
+            document.getElementById("list").scrollIntoView();
+        }
         const fromHash = getQueryFromHash();
         if (fromHash !== search.value) {
             search.value = fromHash;
@@ -2512,14 +2444,11 @@ function addClearButton(count, search, clearFilters) {
         detailEl.appendChild(tip);
     }
 
-    let first = true;
     function route() {
         if (!loadedOk) return;
-        const fromLoad = first;
-        first = false;
         let id = "";
         try {
-            id = decodeURIComponent((location.hash || (fromLoad ? requestedHash : "")).slice(1));
+            id = decodeURIComponent(location.hash.slice(1));
         } catch (e) {
             id = "";
         }
@@ -2528,15 +2457,8 @@ function addClearButton(count, search, clearFilters) {
             renderDetail(id);
             listView.hidden = true;
             detailEl.hidden = false;
-            // The page reads the hash at load, then clears it; put the app's link back
-            // in the address so it can be copied and shared.
-            if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#" + encodeURIComponent(id));
-            // "instant": the page's smooth scrolling would otherwise still be moving
-            // (and can stop short) when the app page is already showing.
-            window.scrollTo({
-                top: Math.max(0, document.getElementById("appsBox").getBoundingClientRect().top + window.scrollY - 24),
-                behavior: "instant"
-            });
+            // Use the section's scroll margin so the phone menu clears the back link.
+            document.getElementById("apps").scrollIntoView({ behavior: "instant" });
         } else {
             document.title = "Apps - RiftWii";
             detailEl.hidden = true;

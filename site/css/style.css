@@ -16,7 +16,7 @@ img {
     box-sizing: border-box;
 }
 
-html {
+html:not(:has(body.reduced-motion)) {
     scroll-behavior: smooth;
 }
 
@@ -3692,8 +3692,9 @@ body.reduced-motion .tutorial-list {
         padding-top: 52px !important;
     }
 
+    /* The root already reserves space for the fixed menu. */
     html body .page-section {
-        scroll-margin-top: 64px;
+        scroll-margin-top: 0;
     }
 }
 
