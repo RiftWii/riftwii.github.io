@@ -38,11 +38,14 @@ if (riftwii) {
     const leftText = fullText.slice(0, 4);
     const rightText = fullText.slice(4);
 
+    // The glow duplicates each letter. Expose the original title only once.
+    riftwii.setAttribute("aria-label", fullText);
     riftwii.textContent = "";
 
     function makeLetter(letter, index, groupClass) {
         const letterWrapper = document.createElement("span");
         letterWrapper.classList.add("rift-letter", groupClass);
+        letterWrapper.setAttribute("aria-hidden", "true");
 
         const displayLetter = letter === " " ? "\u00A0" : letter;
 
@@ -71,7 +74,7 @@ if (riftwii) {
     const riftImg = document.createElement("img");
     riftImg.className = "rift-image";
     riftImg.src = "resources/img/rift.png";
-    riftImg.alt = "Rift divider";
+    riftImg.alt = "";
 
     const emberWrap = document.createElement("span");
     emberWrap.className = "rift-embers";
@@ -99,6 +102,7 @@ if (riftwii) {
 
     const orbit = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     orbit.setAttribute("viewBox", "0 0 560 220");
+    orbit.setAttribute("aria-hidden", "true");
     orbit.classList.add("rift-orbit");
     riftwii.appendChild(orbit);
 
