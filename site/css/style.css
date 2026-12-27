@@ -2125,116 +2125,6 @@ body.loaded:not(.tbar-collapsed) .page-content {
 
 
 
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    width: 100%;
-    margin-top: 26px;
-    overflow: hidden;
-    /* Rows keep their content's height while the grid's height is pinned for
-       the open/close animation, instead of stretching to fill it. */
-    align-content: start;
-    transition: height 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.feature-group {
-    width: 100%;
-    min-width: 0;
-    padding: 22px;
-    border: 1px solid rgba(126, 195, 255, 0.16);
-    border-radius: 18px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(25, 57, 118, 0.34),
-            rgba(73, 31, 132, 0.28)
-        );
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.04),
-        0 10px 28px rgba(0, 0, 30, 0.10);
-    opacity: 1;
-    transform: translateY(0);
-    transition:
-        opacity 0.28s ease,
-        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.feature-group.feature-fade-in {
-    opacity: 0;
-    transform: translateY(12px);
-}
-
-.feature-group.feature-fade-out {
-    opacity: 0;
-    transform: translateY(-8px);
-}
-
-.feature-group h3 {
-    margin: 0 0 14px;
-    color: #f4fbff;
-    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
-}
-
-.feature-group ul {
-    margin: 0;
-    padding-left: 1.2rem;
-}
-
-.feature-group li {
-    margin: 8px 0;
-    color: rgba(219, 231, 255, 0.82);
-    font-family: Arial, sans-serif;
-    line-height: 1.5;
-}
-
-.features-status {
-    grid-column: 1 / -1;
-    padding: 14px 4px;
-    color: rgba(210, 225, 255, 0.68);
-    font-family: Arial, sans-serif;
-}
-
-.features-toggle {
-    width: 100%;
-    min-height: 48px;
-    margin-top: 16px;
-    border: 1px solid rgba(126, 210, 255, 0.24);
-    border-radius: 13px;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(56, 177, 229, 0.13),
-            rgba(142, 71, 255, 0.15)
-        );
-    color: #e7f7ff;
-    font-family: "Rounded", sans-serif;
-    font-size: 0.92rem;
-    cursor: pointer;
-    overflow: hidden;
-    transition:
-        transform 0.24s ease,
-        border-color 0.24s ease,
-        box-shadow 0.24s ease;
-}
-
-.features-toggle:hover,
-.features-toggle:focus-visible {
-    transform: translateY(-2px);
-    border-color: rgba(126, 225, 255, 0.48);
-    box-shadow:
-        0 0 18px rgba(73, 207, 255, 0.08);
-    outline: none;
-}
-
-@media (max-width: 700px) {
-    .features-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-
 /* The custom cursor rules return with the new cursor art. Until then they
    would request images that are gone (a 404 on every load) and, because of
    the !important on *, override cursor: pointer on the buttons.
@@ -2923,9 +2813,6 @@ body.reduced-motion.loaded.tbar-collapsed .tbar {
     transform: translate(calc(-100% - 22px), -50%) scale(1) !important;
 }
 
-body.reduced-motion .feature-group,
-body.reduced-motion .feature-group.feature-fade-in,
-body.reduced-motion .feature-group.feature-fade-out,
 body.reduced-motion .credit-card,
 body.reduced-motion .credit-card.credit-entering,
 body.reduced-motion .credit-card.credit-leaving,
@@ -2937,7 +2824,6 @@ body.reduced-motion .tutorial-item.tutorial-fading-out {
     transform: none !important;
 }
 
-body.reduced-motion .features-grid,
 body.reduced-motion .credits-grid,
 body.reduced-motion .tutorial-list {
     transition: none !important;
@@ -3793,27 +3679,6 @@ html body .page-content {
     html body .hero,
     html body.loaded .hero {
         padding-bottom: 6px !important;
-    }
-
-    html body .features-grid {
-        gap: 12px;
-        margin-top: 16px;
-    }
-
-    html body .feature-group {
-        padding: 14px;
-        border-radius: 14px;
-    }
-
-    html body .feature-group h3 {
-        margin-bottom: 8px;
-        font-size: 1rem;
-    }
-
-    html body .feature-group li {
-        margin: 5px 0;
-        font-size: 0.92rem;
-        line-height: 1.45;
     }
 
     html body .placeholder-image {

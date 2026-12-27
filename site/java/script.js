@@ -880,7 +880,7 @@ const tutorialsReady = scanTutorials();
 
 
 
-// The Features and Credits grids animate their height by pinning it to
+// The Credits grid animates its height by pinning it to
 // pixels. A grid with a pinned height stretches its rows to fill it, so the
 // boxes that stay after a collapse used to grow tall (and scrollHeight, read
 // while they were stretched, returned the old height, so the section never
@@ -908,8 +908,23 @@ function naturalHeight(element, pinnedHeight) {
 const featuresGrid = document.getElementById("featuresGrid");
 const featuresToggle = document.getElementById("featuresToggle");
 
-let featureSections = [];
-let featuresExpanded = false;
+const playSteps = document.querySelectorAll(".play-steps button");
+
+playSteps.forEach((step) => {
+    // On narrow screens the instruction moves below the selected screenshot.
+    const figure = document.getElementById(step.getAttribute("aria-controls"));
+    const instruction = step.querySelector("span").cloneNode(true);
+    instruction.className = "play-instruction";
+    figure.appendChild(instruction);
+
+    step.addEventListener("click", () => {
+        for (const button of playSteps) {
+            const screen = document.getElementById(button.getAttribute("aria-controls"));
+            button.setAttribute("aria-pressed", String(button === step));
+            screen.hidden = button !== step;
+        }
+    });
+});
 
 function parseFeaturesMarkdown(markdown) {
     const lines = markdown.split(/\r?\n/);
@@ -957,163 +972,49 @@ function parseFeaturesMarkdown(markdown) {
     );
 }
 
+function updateFeatureToggle() {
+    const allOpen = !featuresGrid.querySelector("details:not([open])");
+    featuresToggle.textContent = allOpen ? "Collapse all" : "Expand all";
+}
+
 function makeFeatureGroup(section) {
-    const group = document.createElement("section");
+    const group = document.createElement("details");
     group.className = "feature-group";
-
-    const heading = document.createElement("h3");
+    const heading = document.createElement("summary");
     heading.textContent = section.title;
-
     const list = document.createElement("ul");
-
-    section.items.forEach((text) => {
+    for (const text of section.items) {
         const item = document.createElement("li");
         item.textContent = text;
         list.appendChild(item);
-    });
-
-    group.appendChild(heading);
-    group.appendChild(list);
-
+    }
+    group.append(heading, list);
+    group.addEventListener("toggle", updateFeatureToggle);
     return group;
 }
 
-function drawFeatureGroups(sections, animateIn) {
-    featuresGrid.innerHTML = "";
-
-    sections.forEach((section, index) => {
-        const group = makeFeatureGroup(section);
-
-        if (animateIn) {
-            group.classList.add("feature-fade-in");
-        }
-
-        featuresGrid.appendChild(group);
-
-        if (animateIn) {
-            requestAnimationFrame(() => {
-                setTimeout(() => {
-                    group.classList.remove("feature-fade-in");
-                }, index * 45);
-            });
-        }
-    });
-}
-
-function renderFeatures(animate = true) {
-    if (!featuresGrid) {
-        return;
-    }
-
-    const visibleSections = featuresExpanded
-        ? featureSections
-        : featureSections.slice(0, 2);
-
-    if (prefersReducedMotion()) {
-        animate = false;
-    }
-
-    if (!animate) {
-        drawFeatureGroups(visibleSections, false);
-        featuresGrid.style.height = "auto";
-    } else {
-        const oldHeight =
-            featuresGrid.getBoundingClientRect().height;
-
-        featuresGrid.style.height =
-            `${oldHeight}px`;
-
-        [...featuresGrid.children].forEach(
-            (group, index) => {
-                group.classList.add("feature-fade-out");
-                group.style.transitionDelay =
-                    `${index * 18}ms`;
-            }
-        );
-
-        setTimeout(() => {
-            drawFeatureGroups(visibleSections, true);
-
-            const newHeight =
-                naturalHeight(featuresGrid, oldHeight);
-
-            requestAnimationFrame(() => {
-                featuresGrid.style.height =
-                    `${newHeight}px`;
-            });
-
-            setTimeout(() => {
-                featuresGrid.style.height = "auto";
-            }, 560);
-        }, 220);
-    }
-
-    if (featuresToggle) {
-        featuresToggle.setAttribute("aria-expanded", String(featuresExpanded));
-        featuresToggle.hidden =
-            featureSections.length <= 2;
-
-        featuresToggle.textContent =
-            featuresExpanded
-                ? "Show less ▲"
-                : `Show more ▼`;
-    }
-}
-
 async function loadFeaturesMarkdown() {
-    if (!featuresGrid) {
-        return;
-    }
-
+    if (!featuresGrid || !featuresToggle) return;
     try {
-        const response = await fetch(
-            "features.md",
-            {
-                cache: "no-store"
-            }
-        );
-
-        if (!response.ok) {
-            throw new Error(
-                "features.md could not be loaded"
-            );
-        }
-
-        const markdown =
-            await response.text();
-
-        featureSections =
-            parseFeaturesMarkdown(markdown);
-
-        if (!featureSections.length) {
-            throw new Error(
-                "No feature sections found"
-            );
-        }
-
-        renderFeatures(false);
+        const response = await fetch("features.md?v=20261227-6", { cache: "no-store" });
+        if (!response.ok) throw new Error("Features unavailable");
+        const sections = parseFeaturesMarkdown(await response.text());
+        if (!sections.length) throw new Error("Empty feature list");
+        featuresGrid.replaceChildren(...sections.map(makeFeatureGroup));
+        featuresToggle.hidden = false;
     } catch (error) {
-        featuresGrid.innerHTML =
-            '<div class="features-status">' +
-            'Could not load features.md.' +
-            '</div>';
-
-        if (featuresToggle) {
-            featuresToggle.hidden = true;
-        }
+        showListError(featuresGrid, "The feature list didn’t load.", loadFeaturesMarkdown);
     }
 }
 
-if (featuresToggle) {
-    featuresToggle.addEventListener(
-        "click",
-        () => {
-            featuresExpanded =
-                !featuresExpanded;
-
-            renderFeatures(true);
+if (featuresToggle && featuresGrid) {
+    featuresToggle.addEventListener("click", () => {
+        const expand = Boolean(featuresGrid.querySelector("details:not([open])"));
+        for (const group of featuresGrid.querySelectorAll("details")) {
+            group.open = expand;
         }
-    );
+        updateFeatureToggle();
+    });
 }
 
 const featuresReady = loadFeaturesMarkdown();

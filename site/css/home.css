@@ -275,17 +275,217 @@
 
 /* ---- Features ---- */
 
-.grid-image img {
+#riftplay {
+    scroll-margin-top: 1rem;
+    background: #0b2143;
+    border-color: #367896;
+}
+
+#riftplay h2 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    color: #8feaff;
+}
+
+#riftplay .play-lead {
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+    line-height: 1.3;
+    text-wrap: balance;
+    color: white;
+}
+
+#riftplay p + p,
+.play-help p {
+    margin-top: 12px;
+}
+
+#features p,
+.feature-group li {
+    max-width: 78ch;
+    color: #d5e5fa;
+    line-height: 1.55;
+}
+
+.hero-pitch a:not(.download-button),
+#features a,
+.features-toggle {
+    color: #90eaff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.play-tour {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 24px;
+    margin: 26px 0;
+}
+
+.play-steps {
+    display: grid;
+    gap: 6px;
+}
+
+.play-steps button {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: left;
+    color: #c6dcf6;
+    cursor: pointer;
+    font: 0.95rem/1.45 system-ui, sans-serif;
+}
+
+.play-steps strong {
+    display: block;
+    font: 1.15rem "Rounded", sans-serif;
+    color: #9beaff;
+}
+
+.play-steps button:is(:hover, :focus-visible) {
+    border-color: #89d8ff;
+}
+
+.play-steps button[aria-pressed="true"] {
+    background: #103858;
+    border-color: #8feaff;
+    color: white;
+}
+
+#features .play-screens {
+    display: block;
     margin: 0;
 }
 
-.all-features {
-    padding-top: 14px;
+.play-screens figure,
+#features .grid-image img {
+    margin: 0;
+    box-shadow: none;
 }
 
-.content-box .features-note {
-    margin-top: 26px;
-    text-align: center;
+.play-screens figcaption,
+.play-instruction {
+    padding-top: 10px;
+    font: 0.95rem/1.5 system-ui, sans-serif;
+    color: #d5e5fa;
+}
+
+.play-instruction {
+    display: none;
+}
+
+#features h3 {
+    font-size: 1.4rem;
+    margin: 26px 0 12px;
+}
+
+.play-links,
+.feature-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.play-links a,
+.feature-tools a,
+.features-toggle {
+    padding: 12px 0;
+}
+
+.feature-browser {
+    margin-top: 24px;
+}
+
+.feature-tools {
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.features-toggle {
+    font: inherit;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.play-help {
+    margin: 16px 0 4px;
+}
+
+.play-help,
+.feature-group {
+    border-top: 1px solid #375171;
+}
+
+.play-help[open],
+.feature-group[open] {
+    padding-bottom: 16px;
+}
+
+#features summary {
+    cursor: pointer;
+    color: #f0f7ff;
+    font: 1.12rem/1.45 "Rounded", sans-serif;
+    padding: 14px 4px;
+}
+
+#features summary::marker,
+#features summary:hover,
+#features details[open] summary {
+    color: #8feaff;
+}
+
+.feature-group ul {
+    padding-left: 1.5rem;
+    margin: 0;
+}
+
+.feature-group li + li {
+    margin-top: 10px;
+}
+
+#features .feature-browser .grid-image {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 0;
+}
+
+@media (max-width: 1180px) {
+    .play-tour {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .play-steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .play-steps button {
+        min-height: 44px;
+        padding: 6px 0;
+        text-align: center;
+    }
+
+    .play-steps strong {
+        font-size: 1rem;
+    }
+
+    .play-steps span,
+    .play-screens figcaption {
+        display: none;
+    }
+
+    .play-instruction {
+        display: block;
+    }
+}
+
+@media (max-width: 600px) {
+    #features .feature-browser .grid-image {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* ---- Smaller screens ---- */
