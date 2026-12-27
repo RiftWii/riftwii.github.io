@@ -5,15 +5,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rooms - RiftWii</title>
-    <meta name="description" content="Public GameCube online rooms hosted from RiftWii, with the room code to join each one.">
+    <title>RiftPlay and GameCube LAN rooms - RiftWii</title>
+    <meta name="description" content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261227-6">
+    <link rel="stylesheet" href="css/style.css?v=20261227-7">
 
-    <meta property="og:title" content="RiftWii Rooms">
+    <meta property="og:title" content="RiftPlay and GameCube LAN rooms">
     <meta
         property="og:description"
-        content="Public GameCube online rooms hosted from RiftWii, with the room code to join each one."
+        content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console."
     >
     <meta property="og:type" content="website">
     <meta
@@ -21,10 +21,10 @@
         content="https://riftwii.com/resources/img/home/social.png"
     >
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RiftWii Rooms">
+    <meta name="twitter:title" content="RiftPlay and GameCube LAN rooms">
     <meta
         name="twitter:description"
-        content="Public GameCube online rooms hosted from RiftWii, with the room code to join each one."
+        content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console."
     >
     <meta
         name="twitter:image"
@@ -98,11 +98,43 @@
         <section class="page-section rooms-top" id="top">
             <div class="content-shell">
                 <article class="content-box intro-box section-box">
-                    <h1>Online GameCube rooms</h1>
-                    <p>To join a public game, enter its room code in RiftWii on your Wii.</p>
+                    <h1>Online rooms</h1>
+                    <p>Ask the host which mode they chose. A room code only works in the mode that created it.</p>
                     <div class="themes-actions">
-                        <a class="download-button" href="#rooms">See the rooms</a>
+                        <a class="download-button" href="#rooms">Browse public rooms</a>
                     </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="how" aria-label="Choose a way to play">
+            <div class="content-shell room-modes">
+                <article class="content-box" id="riftplay">
+                    <h2>RiftPlay</h2>
+                    <p>Play local multiplayer online in supported <strong>Wii and GameCube</strong> games. Up to four consoles can play, and friends can watch.</p>
+                    <h3>Join a friend</h3>
+                    <p>Open the game and choose <strong>RiftPlay → Join a room → Room code</strong>. On the same home network, pick the room directly.</p>
+                    <p>RiftPlay rooms are unlisted. Get the code from the host.</p>
+                    <details>
+                        <summary>Host or watch a game</summary>
+                        <p>Use the same RiftWii version, game region, disc revision, mods and options. Update every console to 2612-1489 or newer to avoid a hosting bug.</p>
+                        <p>Choose <strong>RiftPlay → Host a room</strong>. Share the code with friends, check the controller assignments and choose <strong>Start game</strong>.</p>
+                        <p>To spectate, choose <strong>Watch</strong> instead of joining as a player. The host must allow watchers.</p>
+                        <a href="index.html#riftplay">See the RiftPlay walkthrough</a>
+                    </details>
+                </article>
+
+                <article class="content-box" id="lan">
+                    <h2>GameCube LAN</h2>
+                    <p>Use a <strong>GameCube game’s own LAN mode</strong> to connect consoles, as in Mario Kart: Double Dash!! or Kirby Air Ride.</p>
+                    <h3>Join a room</h3>
+                    <p>Open <strong>Options → LAN play → Join over the internet</strong>. Pick a public room or choose <strong>Type a code or address</strong>.</p>
+                    <p>Match the game and disc revision. On your home network, use <strong>This network</strong>.</p>
+                    <details>
+                        <summary>Host a public or unlisted room</summary>
+                        <p>Choose <strong>Options → LAN play → Host over the internet</strong>. Set <strong>Room</strong> to <strong>Public</strong> to list it here, or <strong>Unlisted</strong> to share the code yourself.</p>
+                        <p>Start the game, then select its LAN mode. For internet hosting, follow the router instructions in the <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#gamecube-games">GameCube guide</a>.</p>
+                    </details>
                 </article>
             </div>
         </section>
@@ -110,8 +142,13 @@
         <section class="page-section" id="rooms">
             <div class="content-shell">
                 <article class="content-box section-box box-visible">
-                    <h2>Open rooms</h2>
-                    <p class="rooms-stats" id="roomsStats" aria-live="polite">Loading the rooms…</p>
+                    <div class="rooms-heading">
+                        <h2>Public rooms</h2>
+                        <button id="roomsRefresh" type="button">Refresh</button>
+                    </div>
+                    <p class="rooms-stats" id="roomsStats" aria-live="polite">Checking the room service…</p>
+                    <p class="rooms-updated" id="roomsUpdated"></p>
+                    <p id="roomsError" class="rooms-status rooms-error" role="status" hidden></p>
 
                     <div class="rooms-filter" id="roomsFilterWrap" hidden>
                         <label for="roomsFilter">Game</label>
@@ -125,33 +162,12 @@
                             aria-label="Filter rooms by game"
                         >
                         <datalist id="roomsGames"></datalist>
+                        <button id="roomsClear" type="button" hidden>Clear search</button>
                     </div>
 
-                    <div id="roomsList" aria-live="polite"></div>
-                    <p class="rooms-updated" id="roomsUpdated"></p>
-                </article>
-            </div>
-        </section>
-
-        <section class="page-section" id="how">
-            <div class="content-shell">
-                <article class="content-box section-box reveal-box">
-                    <span class="box-kicker">HOW IT WORKS</span>
-                    <h2>How rooms work</h2>
-                    <div class="theme-steps">
-                        <div class="theme-step">
-                            <h3>Made in RiftWii</h3>
-                            <p>Rooms are created from inside RiftWii. Host one and choose <strong>Public</strong> to have it listed here.</p>
-                        </div>
-                        <div class="theme-step">
-                            <h3>Private rooms stay private</h3>
-                            <p>Private rooms are never listed. They only count in the totals above, as numbers.</p>
-                        </div>
-                        <div class="theme-step">
-                            <h3>Straight to each other</h3>
-                            <p>Consoles connect directly to each other, so nothing you play goes through our server. The server only lists the rooms.</p>
-                        </div>
-                    </div>
+                    <div id="roomsList"></div>
+                    <p class="rooms-note">The console’s GameCube LAN list shows matching rooms with space when <strong>Settings → Online → Downloads</strong> is on. You can enter a code with downloads off.</p>
+                    <p class="rooms-note">Public LAN connections are direct. The host and guests can see each other’s internet addresses.</p>
                 </article>
             </div>
         </section>
@@ -170,7 +186,7 @@
     </footer>
 
     <script src="java/script.js?v=20261227-6"></script>
-    <script src="java/rooms.js?v=20261219-1"></script>
+    <script src="java/rooms.js?v=20261227-7"></script>
 <script src="java/lightbox.js?v=20261021-6"></script>
 </body>
 </html>

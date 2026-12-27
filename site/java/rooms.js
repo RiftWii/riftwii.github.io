@@ -15,12 +15,16 @@
     const gamesEl = document.getElementById("roomsGames");
     const updatedEl = document.getElementById("roomsUpdated");
 
-    if (!listEl || !statsEl || !filterEl || !gamesEl) {
+    const refreshEl = document.getElementById("roomsRefresh");
+    const clearEl = document.getElementById("roomsClear");
+    const errorEl = document.getElementById("roomsError");
+
+    if (!listEl || !statsEl || !filterEl || !gamesEl || !filterWrap ||
+        !updatedEl || !refreshEl || !clearEl || !errorEl) {
         return;
     }
 
-    // The server allows the browser to read it from riftwii.github.io only. A
-    // local copy of the site can point at a test server with ?api=http://...
+    // A local copy of the site can point at a test server with ?api=http://...
     // (honoured on localhost only, so a link can't send visitors elsewhere).
     const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
     let apiBase = "https://rooms.riftwii.com";
@@ -52,8 +56,9 @@
     let inFlight = false;
     let controller = null;
     let lastFetch = 0;
+    let lastUpdate = "";
     let copiedCode = "";
-    let hasError = false;
+    let copyTimer = null;
     let hideAbort = false;
 
     function el(tag, className, text) {
@@ -98,7 +103,7 @@
                 out.push(room);
             }
         }
-        return out;
+        return data.rooms.length && !out.length ? null : out;
     }
 
     function cleanStats(data) {
@@ -133,22 +138,13 @@
     }
 
     function renderStats() {
-        statsEl.textContent = "";
+        // The service totals include unlisted codes. Only /rooms supplies joinable listings.
+        let summary = plural(rooms.length, "public listing", "public listings");
         if (stats) {
-            statsEl.appendChild(document.createTextNode(
-                plural(stats.rooms_open, "room", "rooms") + " open, " + plural(stats.players, "player", "players") + " online"
-            ));
-            if (stats.rooms_private > 0) {
-                statsEl.appendChild(el("span", "rooms-stats-note",
-                    " (" + stats.rooms_public + " public, " + stats.rooms_private + " private)"));
-            }
-        } else if (loaded) {
-            const players = rooms.reduce((sum, room) => sum + room.players, 0);
-            statsEl.textContent = plural(rooms.length, "public room", "public rooms") + " open, " +
-                plural(players, "player", "players") + " in them";
-        } else {
-            statsEl.textContent = "Loading the rooms…";
+            summary += " · " + plural(stats.rooms_private, "unlisted room", "unlisted rooms") +
+                " · " + plural(stats.players, "player", "players") + " reported by the service";
         }
+        if (summary !== statsEl.textContent) statsEl.textContent = summary;
     }
 
     function copyText(text) {
@@ -179,10 +175,14 @@
         card.appendChild(el("h3", "room-game", gameTitle(room.game)));
         const meta = el("div", "room-meta");
         if (gameTitle(room.game) !== room.game) meta.appendChild(el("span", "room-id", room.game));
-        meta.appendChild(el("span", "room-pill room-pill-" + room.mode, room.mode === "lan" ? "LAN play" : "Netplay"));
-        meta.appendChild(el("span", "room-players", room.players + "/" + room.max + " players"));
+        meta.appendChild(el("span", "room-pill room-pill-" + room.mode, room.mode === "lan" ? "GameCube LAN" : "RiftPlay"));
+        meta.appendChild(el("span", "room-revision", "Disc revision " + room.rev));
+        const full = room.players >= room.max;
+        meta.appendChild(el("span", "room-players", full ? "Full" : room.players + "/" + room.max + " players"));
         meta.appendChild(el("span", "room-open", room.openSeconds < 60 ? "Just opened" : "Open " + openText(room.openSeconds)));
         card.appendChild(meta);
+
+        if (full) return card;
 
         const codeRow = el("div", "room-code-row");
         const code = el("span", "room-code", room.code);
@@ -192,14 +192,15 @@
         button.setAttribute("aria-label", "Copy room code " + room.code);
         button.addEventListener("click", () => {
             copyText(room.code).then(() => {
+                clearTimeout(copyTimer);
                 copiedCode = room.code;
-                button.textContent = "Copied";
-                setTimeout(() => {
-                    if (copiedCode === room.code) copiedCode = "";
-                    button.textContent = "Copy";
+                updateCopyButtons();
+                copyTimer = setTimeout(() => {
+                    copiedCode = "";
+                    updateCopyButtons();
                 }, 2000);
             }, () => {
-                button.textContent = "Press Ctrl+C";
+                button.textContent = "Copy manually";
                 const range = document.createRange();
                 range.selectNodeContents(code);
                 const selection = window.getSelection();
@@ -211,7 +212,17 @@
         codeRow.appendChild(button);
         button.dataset.code = room.code;
         card.appendChild(codeRow);
+        const join = el("a", "room-join", room.mode === "lan" ? "How to join GameCube LAN" : "How to join RiftPlay");
+        join.href = room.mode === "lan" ? "#lan" : "#riftplay";
+        join.dataset.code = room.code;
+        card.appendChild(join);
         return card;
+    }
+
+    function updateCopyButtons() {
+        for (const button of listEl.querySelectorAll(".room-copy")) {
+            button.textContent = button.dataset.code === copiedCode ? "Copied" : "Copy";
+        }
     }
 
     function renderFilterOptions() {
@@ -236,20 +247,18 @@
     }
 
     function renderList() {
-        // A rebuild would drop keyboard focus from a Copy button, so note which
-        // room's button has it and give it back to the same room's new button.
+        // Keep focus on the same room control across automatic refreshes.
         const focused = document.activeElement;
         const focusCode = focused && listEl.contains(focused) && focused.dataset ? focused.dataset.code : "";
         listEl.textContent = "";
-        if (hasError) {
-            // Stays until a refresh succeeds, whatever else re-renders the list.
-            listEl.appendChild(el("p", "rooms-status rooms-error",
-                "Can\u2019t reach the rooms server right now. Your game isn\u2019t affected. Trying again shortly\u2026"));
-        }
+        if (focusCode && !rooms.length) refreshEl.focus({ preventScroll: true });
+        clearEl.hidden = !filterEl.value;
         if (!loaded) return;
         if (!rooms.length) {
-            listEl.appendChild(el("p", "rooms-status",
-                "No public rooms right now. Host one from RiftWii and choose Public."));
+            if (errorEl.hidden) {
+                listEl.appendChild(el("p", "rooms-status",
+                    "No public rooms right now. You can still join a friend with their code."));
+            }
             return;
         }
         const query = filterEl.value.trim();
@@ -264,8 +273,9 @@
         shown.forEach((room) => grid.appendChild(buildCard(room)));
         listEl.appendChild(grid);
         if (focusCode) {
-            const again = [...grid.querySelectorAll(".room-copy")].find((b) => b.dataset.code === focusCode);
-            if (again) again.focus();
+            const selector = focused.matches("a") ? ".room-join" : ".room-copy";
+            const again = [...grid.querySelectorAll(selector)].find((item) => item.dataset.code === focusCode);
+            (again || refreshEl).focus({ preventScroll: true });
         }
     }
 
@@ -289,6 +299,8 @@
         timer = null;
         if (inFlight || document.hidden) return;
         inFlight = true;
+        refreshEl.setAttribute("aria-disabled", "true");
+        refreshEl.textContent = "Checking…";
         lastFetch = Date.now();
         controller = new AbortController();
         const abortTimer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -303,24 +315,28 @@
             stats = statsData;
             loaded = true;
             failures = 0;
-            hasError = false;
+            errorEl.hidden = true;
             renderStats();
             renderFilterOptions();
             renderList();
-            updatedEl.textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) +
-                ". Refreshes every 15 seconds while this page is open.";
+            lastUpdate = "Updated " + new Date().toLocaleTimeString();
+            updatedEl.textContent = lastUpdate + ". Refreshes every 15 seconds while this page is open.";
         }).catch(() => {
             // Stop the other request too (the stats one may still be pending).
             if (controller) controller.abort();
             // Leaving the tab aborts the request on purpose: not a failure.
             if (hideAbort) return;
             failures += 1;
-            hasError = true;
-            if (!loaded) statsEl.textContent = "The rooms list didn\u2019t load.";
+            errorEl.hidden = false;
+            errorEl.textContent = "Couldn’t refresh the public list. Refresh to try again, or wait for the automatic retry.";
+            statsEl.textContent = loaded && rooms.length ? "Last known rooms · Codes may have expired" : "Room counts unavailable";
+            updatedEl.textContent = lastUpdate;
             renderList();
         }).finally(() => {
             clearTimeout(abortTimer);
             inFlight = false;
+            refreshEl.removeAttribute("aria-disabled");
+            refreshEl.textContent = "Refresh";
             controller = null;
             if (hideAbort) {
                 hideAbort = false;
@@ -351,6 +367,12 @@
         }).catch(() => {});
     }
 
+    refreshEl.addEventListener("click", refresh);
+    clearEl.addEventListener("click", () => {
+        filterEl.value = "";
+        filterEl.focus();
+        renderList();
+    });
     filterEl.addEventListener("input", renderList);
 
     document.addEventListener("visibilitychange", () => {
