@@ -2,280 +2,81 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-<title>Getting Started - RiftWii</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Getting started - RiftWii</title>
+    <meta name="description" content="Install RiftWii on an SD card, add your games and start playing on a Wii or a Wii U in Wii mode.">
+    <meta property="og:title" content="Getting started - RiftWii">
+    <meta property="og:description" content="Install RiftWii on an SD card, add your games and start playing on a Wii or a Wii U in Wii mode.">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../resources/img/servericon.png">
     <link rel="stylesheet" href="../css/lightbox.css?v=20261021-6">
-    <link
-        rel="stylesheet"
-        href="../css/tutorials.css?v=20261016-7"
-    >
-    <link
-    rel="icon"
-    type="image/png"
-    href="https://riftwii.com/resources/img/servericon.png"
-
-
-
-    >
-    <meta property="og:title" content="RiftWii Tutorials">
-
-<meta
-    property="og:description"
-    content="Guides and tutorials for installing and using RiftWii."
->
-
-<meta property="og:type" content="website">
-
-<meta
-    property="og:image"
-    content="https://riftwii.com/resources/img/home/social.png"
->
-
-<meta name="twitter:card" content="summary_large_image">
-
-<meta name="twitter:title" content="RiftWii Tutorials">
-
-<meta
-    name="twitter:description"
-    content="Guides and tutorials for installing and using RiftWii."
->
-
-<meta
-    name="twitter:image"
-    content="https://riftwii.com/resources/img/home/social.png"
->
+    <link rel="stylesheet" href="../css/tutorials.css?v=20261227-5">
 </head>
-
 <body>
-    <main class="tutorial-page">
-
-        <a
-            class="back-link"
-            href="../index.html#tutorials"
-        >
-            ← Back to RiftWii
-        </a>
-
-        <article class="tutorial-card">
-
-            <span class="kicker">
-                RIFTWII TUTORIAL
-            </span>
-
-            <h1>
-                Getting Started
-            </h1>
-
-            <p>
-                A simple introduction to installing
-                and opening RiftWii.
-            </p>
-
-            <a
-                class="link-button guide-link-button"
-                href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#what-you-need"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Read the official Getting Started guide
-            </a>
-
-
-            <div class="placeholder-step">
-                <strong>
-                    Requirements
-                </strong>
-
-                <p>
-                    - A Wii, or a Wii U in Wii mode, with
-                    the Homebrew Channel
-                    <br>
-                    - An SD Card that is formatted
-                    to FAT32
-                    <br>
-                    - A USB Drive formatted to FAT32, NTFS,
-                    or as a WBFS drive by a WBFS manager (Optional)
-                    <br>
-                    - A computer or device to
-                    download RiftWii
-                    <br>
-                    - To play games from the SD Card or a USB Drive
-                    (<code>.wbfs</code>, <code>.iso</code> or <code>.rvz</code>), a
-                    d2x cIOS, v11 beta3 or newer, installed in slot 249, 250 or 251
-                    (<a href="https://wii.hacks.guide/cios" target="_blank" rel="noopener noreferrer">wii.hacks.guide/cios</a>).
-                    Discs need nothing.
-                </p>
-
-            </div>
-
-            <div class="placeholder-step">
-                <strong>
-                    Step 1
-                </strong>
-
-                <p>
-                    Download the zip file from the Github.
-                </p>
-
-                            <a
-                                class="download-button release-button"
-                                id="stableReleaseLink"
-                                href="https://github.com/KakarottoCake/Riftwii/releases/latest"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Latest Version of RiftWii
-                            </a>
-                            <br>
-                
-
-            </div>
-
-            <div class="placeholder-step">
-                <strong>
-                    Step 2
-                </strong>
-
-                <p>
-                    Copy the contents of the
-                    <code>sd-card</code>
-                    folder onto the root of your
-                    SD Card. It should look like:
-                </p>
-
-                <pre class="file-tree"><code>SD Card
-├── apps/
-│   ├── riftwii/
-│   └── riftwii_channel/
-├── games/
-├── riftwii/
-│   └── themes/
-├── riivolution/
-└── wbfs/</code></pre>
-
-                <p>
-                    If you have a USB Drive, also copy
-                    the contents of
-                    <code>usb-drive</code>
-                    onto your USB Drive. It should look like:
-                </p>
-
-                <pre class="file-tree"><code>USB Drive
-├── games/
-└── wbfs/</code></pre>
-            </div>
-
-
-
-
-
-
-            <div class="placeholder-step">
-                <strong>
-                    GameCube Games
-                </strong>
-
-                <p>
-                    RiftWii plays GameCube games too. Put each game in a folder of its own in
-                    <code>sd:/games</code> or <code>usb:/games</code>, for example:
-                </p>
-
-                <pre class="file-tree"><code>sd:/games/Super Mario Sunshine [GMSE01]/game.iso</code></pre>
-
-                <p>
-                    A GameCube image left loose in <code>games</code>, or put in
-                    <code>wbfs</code>, is not listed. <code>.ciso</code> images are not
-                    supported: convert them to ISO or RVZ in Dolphin first.
-                </p>
-
-                <a
-                    class="link-button guide-link-button"
-                    href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#gamecube-games"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Read the official GameCube games guide
-                </a>
-            </div>
-
-            <div class="placeholder-step">
-                <strong>
-                    Installing Mods
-                </strong>
-
-                <p>
-                    Now that RiftWii is all setup, you're ready to install mods!
-                </p>
-                <br>
-
-
-<a class="link-button" href="installing-mods.html#riivolution-format">
-    Install Riivolution-format Mods
-</a>
-<br>
-<a class="link-button" href="installing-mods.html#gecko-code-builds">
-    Install Code Mods (Project+, REX, etc.)
-</a>
-<br>
-<a class="link-button" href="installing-mods.html#cheat-codes">
-    Install Cheats
-</a>
-            </div>
-            <div class="placeholder-step">
-                <strong>
-                    Launching RiftWii
-                </strong>
-
-                <p>
-                    RiftWii is all setup now! You can now launch it via the Homebrew Channel!
-                </p>
-
-                <img
-                    class="tutorial-image"
-                    src="resources/lfhbc.png"
-                    alt="hbc rift"
-                >
-
-
-</a>
-
-                
-            </div>
-            <div class="placeholder-step">
-                <strong>
-                    Load RiftWii from the Wii Menu
-                </strong>
-
-                <p>
-                    Simply open the RiftWii Channel Installer, and press A to install!
-                </p>
-                
-                <img
-                    class="tutorial-image"
-                    src="resources/channelinstaller.png"
-                    alt="hbc rift"
-                >
-                <p>All Done!</p>
-                <img
-                    class="tutorial-image"
-                    src="https://github.com/KakarottoCake/Riftwii/blob/main/docs/screenshots/2610-406-channels.png?raw=true"
-                    alt="RiftWii current widescreen home screen"
-                >
-                
-
-            </div>
-
-
+    <header>
+        <a class="brand" href="../index.html">RiftWii</a>
+        <a href="../index.html#tutorials">All tutorials</a>
+    </header>
+    <main>
+        <article>
+            <h1>Getting started</h1>
+            <p class="intro">Install RiftWii on an SD card, add your games and start playing on a Wii or a Wii U in Wii mode.</p>
+            <nav aria-label="On this page">
+                <strong>On this page</strong>
+                <ul>
+                    <li><a href="#requirements">What you need</a></li>
+                    <li><a href="#install">Copy RiftWii to the SD card</a></li>
+                    <li><a href="#games">Add your games</a></li>
+                    <li><a href="#launch">Start RiftWii</a></li>
+                    <li><a href="#channel">Optional Wii Menu channel</a></li>
+                </ul>
+            </nav>
+            <section id="requirements">
+                <h2>What you need</h2>
+                <p>Start with a FAT32 SD card, a computer and the <a href="https://wii.hacks.guide/">Homebrew Channel</a> on your console. You can play an original Wii disc or a GameCube game on SD without installing d2x.</p>
+                <p>For Wii game files on SD, any games on USB or the optional Wii Menu channel, install <a href="https://wii.hacks.guide/cios">d2x cIOS</a> v11 or newer. Version 11 beta3 or later is recommended. Typical slots are 249, 250 and 251.</p>
+            </section>
+            <section id="install">
+                <h2>Copy RiftWii to the SD card</h2>
+                <ol>
+                    <li>Open the <a href="https://github.com/KakarottoCake/Riftwii/releases/latest">latest RiftWii release</a> and download <code>riftwii-vYYMM-N.zip</code>. YYMM is the year and month, and N is the release number.</li>
+                    <li>Extract the ZIP. Open <code>sd-card</code> and copy <strong>everything inside it</strong> to the top level of the SD card. Merge folders when asked.</li>
+                    <li>Check that <code>sd:/apps/riftwii/boot.dol</code> exists. If you see <code>sd:/sd-card/apps/</code>, move the contents of <code>sd-card</code> up one level.</li>
+                </ol>
+            </section>
+            <section id="games">
+                <h2>Add your games</h2>
+                <p>Playing from an original Wii disc? Skip to <a href="#launch">Start RiftWii</a>. For a FAT32 or NTFS USB drive, copy the folders inside <code>usb-drive</code> to the drive first. Use the same layout on SD.</p>
+                <p>Put Wii <code>.wbfs</code> files in <code>wbfs</code>. Keep split parts together. Put Wii ISO or RVZ files in <code>games</code>. Each GameCube game needs its own folder under <code>games</code>.</p>
+                <pre><code>wbfs/RMCE01.wbfs
+games/Mario Kart Wii.rvz
+games/Super Mario Sunshine [GMSE01]/game.iso</code></pre>
+                <p>GameCube images can be ISO, GCM or RVZ. Convert CISO files to ISO or RVZ in Dolphin first. See <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#gamecube-games">GameCube setup</a> or the <a href="using-a-usb-disc-drive.html">USB DVD drive guide</a>.</p>
+            </section>
+            <section id="launch">
+                <h2>Start RiftWii</h2>
+                <ol>
+                    <li>Insert the SD card and connect your USB drive if you use one. Open the <strong>Homebrew Channel</strong>, select <strong>RiftWii</strong> and load it.</li>
+                    <li>After the first tour, press <strong>A</strong>. If you only see games with mods, press <strong>1</strong> or use <strong>Show</strong> to see all games.</li>
+                    <li>Select a game with <strong>A</strong> and choose <strong>Play</strong>. If it is missing, try <strong>Settings → Drives → Look for games again</strong>.</li>
+                </ol>
+                <img class="tutorial-image" src="resources/lfhbc.png" width="1613" height="931" alt="RiftWii in the Homebrew Channel" loading="lazy">
+                <p>To change a game before starting it, see <a href="installing-mods.html#riivolution-format">Riivolution packs</a>, <a href="installing-mods.html#gecko-code-builds">Gecko builds</a> or <a href="installing-mods.html#cheat-codes">cheat codes</a>.</p>
+            </section>
+            <section id="channel">
+                <h2>Optional Wii Menu channel</h2>
+                <p>With d2x installed, open <strong>RiftWii Channel Installer</strong> in the Homebrew Channel. Press <strong>A</strong> to install or update the channel. When it finishes, press <strong>HOME</strong> to exit. Keep the SD card in the console.</p>
+                <img class="tutorial-image" src="resources/channelinstaller.png" width="1432" height="878" alt="RiftWii Channel Installer" loading="lazy">
+            </section>
+            <footer>
+                <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#start-here">RiftWii guide on GitHub</a>
+                <a href="../index.html#tutorials">All tutorials</a>
+            </footer>
         </article>
     </main>
-<script src="../java/lightbox.js?v=20261021-6"></script>
+    <script src="../java/lightbox.js?v=20261021-6"></script>
 </body>
-
 </html>

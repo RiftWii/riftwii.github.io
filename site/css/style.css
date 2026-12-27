@@ -5303,3 +5303,40 @@ body.catalogue .compat-filter label {
         grid-column: 1 / -1;
     }
 }
+
+#mainDevelopers {
+    margin-bottom: 32px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #354568;
+}
+
+#mainDevelopers h2,
+#developerGrid .credit-name {
+    color: #ffda83;
+    text-shadow: none;
+}
+
+#developerGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+
+#developerGrid .credit-card {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+    background: #292236;
+    border-color: #b9914b;
+    box-shadow: none;
+}
+
+#developerGrid .credit-avatar {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #ffda83;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+#developerGrid .credit-subtitle {
+    color: #fff0ce !important;
+}
