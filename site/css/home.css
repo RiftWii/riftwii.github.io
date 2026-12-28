@@ -106,7 +106,7 @@
     box-shadow: 0 16px 36px rgba(0, 0, 20, 0.4);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1000px) {
     .hero-stack {
         display: grid;
         grid-template-columns: 2fr 3fr;

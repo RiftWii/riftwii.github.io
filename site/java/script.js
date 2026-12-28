@@ -245,163 +245,6 @@ if (riftwii) {
 }
 
 
-const tbar = document.getElementById("tbar");
-const tbarToggle = document.getElementById("tbarToggle");
-const navLinks = [...document.querySelectorAll(".tbar-links a[data-section]")];
-// The home page's blocks that have a link in the menu, in the page's order.
-const sections = [...document.querySelectorAll("main > section[id]")]
-    .filter((section) => navLinks.some((link) => link.dataset.section === section.id));
-
-function setActiveSection(sectionId) {
-    // The Themes page has no sections (its links go to the home page), and
-    // its own link is marked in the HTML, so there is nothing to highlight.
-    if (!sections.length) {
-        return;
-    }
-
-    navLinks.forEach((link) => {
-        link.classList.toggle(
-            "active",
-            link.dataset.section === sectionId
-        );
-    });
-}
-
-if (tbarToggle) {
-    tbarToggle.addEventListener("click", () => {
-        const collapsed = document.body.classList.toggle("tbar-collapsed");
-        updateNavAccess();
-
-        tbarToggle.setAttribute(
-            "aria-expanded",
-            String(!collapsed)
-        );
-
-        tbarToggle.setAttribute(
-            "aria-label",
-            collapsed ? "Show navigation" : "Hide navigation"
-        );
-    });
-}
-
-// Phone and tablet menu (below 900px): the links sit in a panel under a slim
-// bar. It closes on a link, on a tap outside, on Escape and when the window
-// grows to the desktop layout, where the side bar shows the links itself.
-const navMenuButton = document.getElementById("navMenuButton");
-const navPanel = document.getElementById("navPanel");
-const compactNavQuery = window.matchMedia("(max-width: 900px)");
-const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-function isNavOpen() {
-    return document.body.classList.contains("nav-open");
-}
-
-function updateNavAccess() {
-    if (!navPanel) return;
-    navPanel.inert = compactNavQuery.matches
-        ? !isNavOpen()
-        : document.body.classList.contains("tbar-collapsed");
-}
-
-updateNavAccess();
-
-function setNavOpen(open, { returnFocus = false } = {}) {
-    document.body.classList.toggle("nav-open", open);
-    updateNavAccess();
-
-    if (navMenuButton) {
-        navMenuButton.setAttribute("aria-expanded", String(open));
-    }
-
-    if (open) {
-        // An open menu has to be visible, whatever the scroll hid.
-        document.body.classList.remove("nav-hidden");
-    } else if (returnFocus && navMenuButton) {
-        navMenuButton.focus();
-    }
-}
-
-if (navMenuButton) {
-    navMenuButton.addEventListener("click", () => {
-        setNavOpen(!isNavOpen());
-    });
-
-    document.addEventListener("click", (event) => {
-        if (isNavOpen() && !tbar.contains(event.target)) {
-            setNavOpen(false);
-        }
-    });
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && isNavOpen()) {
-            setNavOpen(false, { returnFocus: true });
-        }
-    });
-
-    compactNavQuery.addEventListener("change", (event) => {
-        setNavOpen(false);
-        if (!event.matches) {
-            document.body.classList.remove("nav-hidden");
-        }
-    });
-}
-
-// The slim bar slides away while reading down the page and comes back on the
-// first scroll up, so it never covers the content for long. Not done for
-// reduced motion, or while the menu or a link in the bar has focus.
-let lastScrollY = window.scrollY;
-
-function updateNavVisibility() {
-    const currentY = window.scrollY;
-    const delta = currentY - lastScrollY;
-    const barHasFocus = tbar && tbar.contains(document.activeElement);
-
-    if (
-        !compactNavQuery.matches ||
-        reducedMotionQuery.matches ||
-        document.body.classList.contains("reduced-motion") ||
-        isNavOpen() ||
-        barHasFocus ||
-        currentY < 80
-    ) {
-        document.body.classList.remove("nav-hidden");
-    } else if (delta > 6) {
-        document.body.classList.add("nav-hidden");
-    } else if (delta < -6) {
-        document.body.classList.remove("nav-hidden");
-    }
-
-    if (Math.abs(delta) > 6) {
-        lastScrollY = currentY;
-    }
-}
-
-window.addEventListener("scroll", updateNavVisibility, { passive: true });
-
-navLinks.forEach((link) => {
-    link.addEventListener("click", () => setNavOpen(false));
-});
-
-function updateScrollSpy() {
-    if (!navLinks.length) return;
-
-    // A tall section can fill the screen while its center is still far below it.
-    const targetY = window.innerHeight * 0.34;
-    let current = "home";
-    for (const section of sections) {
-        if (section.getBoundingClientRect().top > targetY) break;
-        current = section.id;
-    }
-    setActiveSection(current);
-}
-
-window.addEventListener("scroll", updateScrollSpy, {
-    passive: true
-});
-
-window.addEventListener("resize", updateScrollSpy);
-
-
 const revealBoxes = [...document.querySelectorAll(".reveal-box")];
 
 const revealObserver = new IntersectionObserver(
@@ -1019,7 +862,6 @@ if (featuresToggle && featuresGrid) {
 
 const featuresReady = loadFeaturesMarkdown();
 startBoxReveals();
-updateScrollSpy();
 
 document.addEventListener("mousedown", () => {
     document.body.classList.add("mouse-down");
@@ -1608,7 +1450,7 @@ function setReducedMotion(enabled) {
 }
 
 // Start with animations off when the device asks for less motion; the button
-// in the menu can still turn them on.
+// in the footer can still turn them on.
 setReducedMotion(reducedMotionQuery.matches);
 reducedMotionQuery.addEventListener("change", (event) => setReducedMotion(event.matches));
 
@@ -2380,58 +2222,4 @@ function addClearButton(count, search, clearFilters) {
     sortEl.addEventListener("change", renderList);
     window.addEventListener("hashchange", route);
     load();
-})();
-
-// The side bar stops at the footer (above 900px wide). The bar is fixed and
-// centred in the window, so at the bottom of a page it sat on top of the
-// footer. While the footer is coming into view the bar is moved up with the page
-// so its bottom edge stays a small gap above the footer's top edge, like a
-// sticky sidebar at the end of a page; it keeps its size, and returns to its
-// normal fixed place when the page scrolls back up. It only sets one CSS
-// variable on the bar, --tbar-shift (its upward offset), and clears it when the
-// footer is out of the way. It runs from the scroll event, which the browser
-// already fires once per frame, so the bar never lags behind the page.
-(function () {
-    "use strict";
-
-    const bar = document.getElementById("tbar");
-    const footer = document.querySelector(".site-footer");
-    const desktop = window.matchMedia("(min-width: 901px)");
-
-    if (!bar || !footer) {
-        return;
-    }
-
-    const GAP = 14;
-
-    function fit() {
-        if (!desktop.matches || document.body.classList.contains("tbar-collapsed")) {
-            bar.style.removeProperty("--tbar-shift");
-            return;
-        }
-
-        // The bar's height is not affected by the shift, and its fixed position
-        // centres it, so its bottom edge without the shift is known.
-        const viewport = window.innerHeight;
-        const naturalBottom = (viewport + bar.offsetHeight) / 2;
-        const limit = footer.getBoundingClientRect().top - GAP;
-        const shift = Math.min(0, limit - naturalBottom);
-
-        if (shift < 0) {
-            bar.style.setProperty("--tbar-shift", shift + "px");
-        } else {
-            bar.style.removeProperty("--tbar-shift");
-        }
-    }
-
-    window.addEventListener("scroll", fit, { passive: true });
-    window.addEventListener("resize", fit);
-    window.addEventListener("load", fit);
-    desktop.addEventListener("change", fit);
-    // The footer also moves when the page above it changes height (a long list
-    // drawing its rows) without any scrolling.
-    if ("ResizeObserver" in window) {
-        new ResizeObserver(fit).observe(document.body);
-    }
-    fit();
 })();

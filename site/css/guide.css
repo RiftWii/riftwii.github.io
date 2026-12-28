@@ -44,8 +44,6 @@
     --good-line: #2f7c68;
     --shadow: 0 18px 44px rgba(0, 0, 20, 0.45);
     --folder: #ffd27a;
-    --brand-a: #7ee8ff;
-    --brand-b: #b98bff;
 }
 
 :root[data-theme="light"] {
@@ -81,8 +79,6 @@
     --good-line: #82c5a8;
     --shadow: 0 12px 30px rgba(52, 84, 126, 0.18);
     --folder: #e3a62c;
-    --brand-a: #0a7aab;
-    --brand-b: #6a35b5;
 }
 
 *,
@@ -95,9 +91,12 @@
     display: none !important;
 }
 
+html[data-theme] {
+    scroll-padding-top: 1.5rem;
+}
+
 html {
     background: var(--page);
-    scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -173,8 +172,6 @@ main:focus {
 h1,
 h2,
 h3,
-.brand,
-.top-title,
 .button,
 .tool-button,
 .place,
@@ -272,111 +269,18 @@ code {
     font-size: 0.95rem;
 }
 
-/* ---- Top bar ---- */
+/* ---- The site's bar ---- */
 
-.top,
-.layout {
-    width: min(78rem, 100% - 3rem);
-    margin-inline: auto;
-}
-
-.top {
-    position: relative;
-    z-index: 25;
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-    padding: 1.1rem 0;
-}
-
-.brand {
-    font-size: 1.75rem;
-    letter-spacing: 0.02em;
-    color: var(--bright);
-    text-decoration: none;
-}
-
-.brand span {
-    color: transparent;
-    background: linear-gradient(100deg, var(--brand-a), var(--brand-b));
-    background-clip: text;
-    -webkit-background-clip: text;
-}
-
-.top-title {
-    padding-left: 1.1rem;
-    border-left: 1px solid var(--line-strong);
-    color: var(--soft);
-    text-decoration: none;
-    font-size: 1.05rem;
-}
-
-.top-title:hover {
-    color: var(--bright);
-}
-
-.top-tools {
-    display: flex;
-    gap: 0.6rem;
-    margin-left: auto;
-}
-
-.site-menu {
+/* It scrolls away here: the progress strip and the Next button already keep
+   their places on a phone's screen. */
+body .site-header {
     position: relative;
 }
 
-.site-menu summary {
-    list-style: none;
-}
-
-.site-menu summary::-webkit-details-marker {
-    display: none;
-}
-
-.site-menu nav {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 0.5rem);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    width: min(24rem, 100vw - 1.25rem);
-    max-height: calc(100vh - 6rem);
-    overflow: auto;
-    padding: 0.8rem 0.5rem 0.5rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 18px;
-    background: var(--panel);
-    box-shadow: var(--shadow);
-}
-
-.site-menu nav > div + div {
-    padding-left: 0.5rem;
-    border-left: 1px solid var(--line);
-}
-
-.site-menu nav span {
-    display: block;
-    padding: 0 0.8rem 0.3rem;
-    color: var(--link);
-    font-family: "Rounded", system-ui, sans-serif;
-    font-size: 0.9rem;
-}
-
-.site-menu nav a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0.4rem 0.8rem;
-    border-radius: 10px;
-    color: var(--text);
-    text-decoration: none;
-}
-
-.site-menu nav a:hover,
-.site-menu nav a[aria-current] {
-    background: var(--panel-raised);
-    color: var(--bright);
+@media (max-width: 1180px) {
+    body .site-download {
+        display: none;
+    }
 }
 
 /* ---- Progress and step list, in one panel beside the step ---- */
@@ -384,9 +288,11 @@ code {
 .layout {
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
+    width: min(78rem, 100% - 3rem);
+    margin-inline: auto;
     align-items: start;
     gap: 1.5rem;
-    padding: 0.4rem 0 4rem;
+    padding: 1.6rem 0 1rem;
 }
 
 .rail {
@@ -1855,11 +1761,10 @@ details.help > summary::before {
 /* ---- Tablets and phones ---- */
 
 @media (max-width: 62rem) {
-    html {
+    html[data-theme] {
         scroll-padding-top: 7rem;
     }
 
-    .top,
     .layout {
         width: min(52rem, 100% - 2rem);
     }
@@ -1929,22 +1834,8 @@ details.help > summary::before {
 }
 
 @media (max-width: 40rem) {
-    .top,
     .layout {
         width: calc(100% - 1.25rem);
-    }
-
-    .top {
-        gap: 0.6rem;
-        padding: 0.6rem 0.2rem;
-    }
-
-    .brand {
-        font-size: 1.45rem;
-    }
-
-    .top-title {
-        display: none;
     }
 
     .progress {

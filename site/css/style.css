@@ -189,12 +189,7 @@ body {
     position: relative;
     z-index: 10;
     min-height: 100vh;
-    padding: 0 60px 90px;
-    transition: padding-left 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-body.loaded .page-content {
-    padding-left: 270px;
+    padding: 0 clamp(12px, 3vw, 40px) 20px;
 }
 
 .hero {
@@ -772,17 +767,14 @@ body.loaded .welcome {
 
 
 @media (max-width: 760px) {
-
     .social-embed-grid {
         grid-template-columns:
             1fr;
     }
-
 }
 
 
 @media (max-width: 650px) {
-
     .discord-invite,
     .github-invite {
         padding:
@@ -800,93 +792,8 @@ body.loaded .welcome {
         width: 44px;
         height: 44px;
     }
-
-}
-.tbar {
-    position: fixed;
-    left: 22px;
-    top: 50%;
-    z-index: 1000;
-    width: 210px;
-    padding: 24px 18px;
-    border: 1px solid rgba(151, 115, 255, 0.26);
-    border-radius: 22px;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(14, 19, 64, 0.88),
-            rgba(19, 9, 55, 0.86)
-        );
-    box-shadow:
-        0 0 32px rgba(61, 178, 255, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(18px);
-    opacity: 0;
-    transform:
-        translate(-135%, -50%)
-        scale(0.72);
-    transform-origin: left center;
-    transition:
-        opacity 0.85s ease,
-        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body.loaded .tbar {
-    opacity: 1;
-    transform:
-        translate(0, -50%)
-        scale(1);
-}
-
-.tbar-brand {
-    margin: 0 8px 22px;
-    font-size: 1.5rem;
-    letter-spacing: 0.28em;
-    color: #9feaff;
-    text-shadow:
-        0 0 10px rgba(88, 221, 255, 0.35),
-        0 0 22px rgba(158, 80, 255, 0.20);
-}
-
-.tbar-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.tbar-links a {
-    display: block;
-    padding: 12px 14px;
-    border: 1px solid transparent;
-    border-radius: 13px;
-    color: #c9dbff;
-    text-decoration: none;
-    font-size: 0.95rem;
-    letter-spacing: 0.06em;
-    transition:
-        color 0.25s ease,
-        border-color 0.25s ease,
-        background 0.25s ease,
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.tbar-links a:hover,
-.tbar-links a:focus-visible,
-.tbar-links a.active {
-    color: white;
-    border-color: rgba(113, 218, 255, 0.26);
-    background:
-        linear-gradient(
-            90deg,
-            rgba(66, 211, 255, 0.13),
-            rgba(155, 80, 255, 0.12)
-        );
-    box-shadow:
-        0 0 18px rgba(72, 210, 255, 0.07);
-    transform: translateX(4px);
-    outline: none;
-}
 
 .delayed-content {
     opacity: 0;
@@ -936,8 +843,8 @@ body.loaded .delayed-content {
     display: inline-block;
     margin-bottom: 10px;
     color: #8feaff;
-    font-size: 1.5rem;
-    letter-spacing: 0.28em;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
 }
 
 .content-box h2 {
@@ -991,58 +898,12 @@ body.loaded .delayed-content {
 }
 
 @media (max-width: 900px) {
-    body.loaded .page-content {
-        padding-left: 220px;
-    }
-
-    .tbar {
-        left: 14px;
-        width: 175px;
-        padding: 18px 13px;
-    }
-
     .content-grid {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 680px) {
-    .page-content,
-    body.loaded .page-content {
-        padding-left: 22px;
-        padding-right: 22px;
-    }
-
-    .tbar {
-        left: 12px;
-        right: 12px;
-        top: 12px;
-        width: auto;
-        padding: 10px 12px;
-        border-radius: 16px;
-        transform: translateY(-140%) scale(0.92);
-    }
-
-    body.loaded .tbar {
-        transform: translateY(0) scale(1);
-    }
-
-    .tbar-brand {
-        display: none;
-        font-size: 1.5em;
-    }
-
-    .tbar-links {
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 4px;
-    }
-
-    .tbar-links a {
-        padding: 9px 8px;
-        font-size: 0.78rem;
-    }
-
     .hero {
         min-height: 92vh;
     }
@@ -1135,151 +996,17 @@ body.loaded .delayed-content {
     width: 100%;
 }
 
-.tbar {
-    overflow: visible;
-}
-
-.tbar-toggle {
-    position: absolute;
-    right: -43px;
-    top: 50%;
-    width: 43px;
-    height: 62px;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(126, 210, 255, 0.28);
-    border-left: 0;
-    border-radius: 0 15px 15px 0;
-    background: rgba(15, 15, 55, 0.90);
-    color: #c6f4ff;
-    cursor: pointer;
-    box-shadow: 8px 0 22px rgba(66, 187, 255, 0.08);
-    transition:
-        background 0.25s ease,
-        color 0.25s ease;
-}
-
-.tbar-arrow {
-    display: block;
-    font-family: Arial, sans-serif;
-    font-size: 2rem;
-    line-height: 1;
-    transition: transform 0.35s ease;
-}
-
-body.tbar-collapsed .tbar-arrow {
-    transform: rotate(180deg);
-}
-
-body.loaded.tbar-collapsed .tbar {
-    transform: translate(calc(-100% - 22px), -50%) scale(1);
-}
-
-.tbar-toggle:hover,
-.tbar-toggle:focus-visible {
-    color: white;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(39, 126, 199, 0.36),
-            rgba(92, 43, 170, 0.34)
-        );
-    outline: none;
-}
-
-.tbar-links a {
-    position: relative;
-}
-
-.tbar-links a::before {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 50%;
-    width: 3px;
-    height: 0;
-    border-radius: 999px;
-    background: linear-gradient(#6fe7ff, #b263ff);
-    transform: translateY(-50%);
-    transition:
-        height 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.tbar-links a.active::before {
-    height: 55%;
-    box-shadow:
-        0 0 8px rgba(92, 225, 255, 0.60),
-        0 0 12px rgba(174, 93, 255, 0.34);
-}
-
-.tbar-links a.active {
-    color: white;
-    border-color: rgba(113, 218, 255, 0.30);
-    background:
-        linear-gradient(
-            90deg,
-            rgba(66, 211, 255, 0.16),
-            rgba(155, 80, 255, 0.14)
-        );
-    box-shadow:
-        0 0 18px rgba(72, 210, 255, 0.10),
-        inset 0 0 18px rgba(133, 75, 255, 0.04);
-    transform: translateX(4px);
-}
-
-body.loaded:not(.tbar-collapsed) .page-content {
-    padding-left: 270px;
-}
-
-body.loaded.tbar-collapsed .page-content {
-    padding-left: 60px;
-}
-
-@media (max-width: 900px) {
-    body.loaded:not(.tbar-collapsed) .page-content {
-        padding-left: 220px;
-    }
-}
-
-@media (max-width: 680px) {
-    body.loaded:not(.tbar-collapsed) .page-content,
-    body.loaded.tbar-collapsed .page-content {
-        padding-left: 22px;
-    }
-
-    .tbar-toggle {
-        right: 8px;
-        top: calc(100% + 26px);
-        width: 44px;
-        height: 44px;
-        border-left: 1px solid rgba(126, 210, 255, 0.28);
-        border-radius: 50%;
-    }
-
-    body.loaded.tbar-collapsed .tbar {
-        transform: translateY(calc(-100% - 70px)) scale(1);
-    }
-
-    body.tbar-collapsed .tbar-arrow {
-        transform: rotate(-90deg);
-    }
-}
-
-
 
 .page-section {
     min-height: 0;
     display: block;
-    scroll-margin-top: 70px;
+    scroll-margin-top: 0;
 }
 
 .content-shell {
-    width: min(980px, 100%);
+    width: min(1120px, 100%);
     margin: 0 auto;
-    padding: 14px 0;
+    padding: 12px 0;
 }
 
 #features .content-shell {
@@ -1295,7 +1022,6 @@ body.loaded.tbar-collapsed .page-content {
     margin-top: 44px;
     margin-bottom: 14px;
 }
-
 
 
 .reveal-box {
@@ -1395,7 +1121,6 @@ body:not(.loaded) .reveal-box {
 }
 
 
-
 body.page-locked .hero {
     min-height: 100vh;
 }
@@ -1476,125 +1201,6 @@ body.loaded #download .content-shell {
             rgba(52, 20, 101, 0.54)
         );
 }
-
-
-
-
-
-.site-footer {
-    position: relative;
-    z-index: 10;
-    width: 100%;
-    margin-top: 28px;
-    padding: 0;
-    border-top: 1px solid rgba(135, 181, 255, 0.18);
-    border-bottom: 1px solid rgba(135, 181, 255, 0.18);
-    background:
-        linear-gradient(
-            145deg,
-            rgba(12, 27, 75, 0.66),
-            rgba(38, 15, 83, 0.50)
-        );
-    box-shadow:
-        0 -18px 50px rgba(0, 0, 30, 0.16),
-        0 18px 50px rgba(0, 0, 30, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(16px);
-    overflow: hidden;
-}
-
-.site-footer::before {
-    content: "";
-    position: absolute;
-    left: 8%;
-    right: 8%;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(91, 223, 255, 0.65),
-        rgba(183, 91, 255, 0.48),
-        transparent
-    );
-}
-
-.footer-inner {
-    position: relative;
-
-    width: 100%;
-    min-height: 120px;
-
-    padding: 28px 24px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: 10px;
-
-    text-align: center;
-
-    border: 1px solid rgba(135, 181, 255, 0.20);
-    border-radius: 24px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(12, 27, 75, 0.70),
-            rgba(38, 15, 83, 0.56)
-        );
-
-    box-shadow:
-        0 18px 50px rgba(0, 0, 30, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-
-    backdrop-filter: blur(16px);
-
-    overflow: hidden;
-
-    font-family: "Rounded", sans-serif;
-}
-
-.footer-main {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 0.7em;
-
-    font-size: clamp(0.8rem, 1.4vw, 1rem);
-    letter-spacing: 0.35em;
-
-    color: #9dbaf8;
-
-    text-shadow:
-        0 0 8px rgba(120, 190, 255, 0.12),
-        0 0 18px rgba(120, 190, 255, 0.05);
-}
-
-.footer-label {
-    color: #9dbaf8;
-    opacity: 0.88;
-}
-
-.footer-author {
-    color: #d8e9ff;
-    opacity: 0.96;
-
-    text-shadow:
-        0 0 8px rgba(120, 210, 255, 0.24),
-        0 0 18px rgba(166, 92, 255, 0.18);
-}
-
-.footer-year {
-    color: rgba(157, 186, 248, 0.62);
-
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-}
-
 
 
 .tutorial-browser {
@@ -1733,55 +1339,6 @@ body.loaded #download .content-shell {
     white-space: nowrap;
     border: 0;
 }
-
-
-.tbar {
-    width: 320px;
-}
-
-.tbar-links a {
-    font-size: clamp(1rem, 2vw, 1.45rem);
-    padding: 15px 18px;
-}
-
-body.loaded:not(.tbar-collapsed) .page-content {
-    padding-left: 380px;
-}
-
-@media (max-width: 1100px) {
-    .tbar {
-        width: 275px;
-    }
-
-    .tbar-links a {
-        font-size: clamp(1.15rem, 2.1vw, 1.6rem);
-    }
-
-    body.loaded:not(.tbar-collapsed) .page-content {
-        padding-left: 330px;
-    }
-}
-
-@media (max-width: 680px) {
-    .tbar {
-        width: auto;
-    }
-
-    .tbar-links a {
-        font-size: 0.78rem;
-        padding: 9px 8px;
-    }
-
-    body.loaded:not(.tbar-collapsed) .page-content {
-        padding-left: 22px;
-    }
-}
-
-
-.footer-inner {
-    font-size: clamp(0.8rem, 1.8vw, 1.4rem);
-}
-
 
 
 .tutorial-toolbar {
@@ -2100,7 +1657,6 @@ body.loaded:not(.tbar-collapsed) .page-content {
 }
 
 
-
 .split-ps {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2124,7 +1680,6 @@ body.loaded:not(.tbar-collapsed) .page-content {
 }
 
 
-
 /* The custom cursor rules return with the new cursor art. Until then they
    would request images that are gone (a 404 on every load) and, because of
    the !important on *, override cursor: pointer on the buttons.
@@ -2140,7 +1695,6 @@ body.mouse-down * {
     cursor: url("../resources/img/player1_grab.png") 40 50, auto !important;
 }
 */
-
 
 
 .social-embed-grid {
@@ -2266,7 +1820,6 @@ body.mouse-down * {
 
     object-fit: contain;
 }
-
 
 
 .discord-invite-text,
@@ -2436,17 +1989,14 @@ body.mouse-down * {
 
 
 @media (max-width: 760px) {
-
     .social-embed-grid {
         grid-template-columns:
             1fr;
     }
-
 }
 
 
 @media (max-width: 650px) {
-
     .discord-invite,
     .github-invite {
         padding:
@@ -2464,9 +2014,7 @@ body.mouse-down * {
         width: 44px;
         height: 44px;
     }
-
 }
-
 
 
 .credits-grid {
@@ -2803,15 +2351,6 @@ body.reduced-motion .reveal-box.box-visible {
     pointer-events: auto !important;
 }
 
-body.reduced-motion .tbar,
-body.reduced-motion.loaded .tbar {
-    opacity: 1 !important;
-    transform: translate(0, -50%) scale(1) !important;
-}
-
-body.reduced-motion.loaded.tbar-collapsed .tbar {
-    transform: translate(calc(-100% - 22px), -50%) scale(1) !important;
-}
 
 body.reduced-motion .credit-card,
 body.reduced-motion .credit-card.credit-entering,
@@ -2829,159 +2368,8 @@ body.reduced-motion .tutorial-list {
     transition: none !important;
 }
 
-@media (max-width: 520px) {
-    }
-
-@media (max-width: 680px) {
-    body.reduced-motion .tbar,
-    body.reduced-motion.loaded .tbar {
-        transform: translateY(0) scale(1) !important;
-    }
-
-    body.reduced-motion.loaded.tbar-collapsed .tbar {
-        transform: translateY(calc(-100% - 70px)) scale(1) !important;
-    }
-}
-
-
-.tbar-motion-toggle {
-    width: 100%;
-    padding: 15px 18px;
-    border: 1px solid transparent;
-    border-radius: 13px;
-    background: transparent;
-    color: #c9dbff;
-    font-family: "Rounded", sans-serif;
-    font-size: clamp(1rem, 2vw, 1.45rem);
-    letter-spacing: 0.06em;
-    text-align: left;
-    cursor: pointer;
-    transition:
-        color 0.25s ease,
-        border-color 0.25s ease,
-        background 0.25s ease,
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.tbar-motion-toggle:hover,
-.tbar-motion-toggle:focus-visible,
-.tbar-motion-toggle[aria-pressed="true"] {
-    color: white;
-    border-color: rgba(113, 218, 255, 0.26);
-    background:
-        linear-gradient(
-            90deg,
-            rgba(66, 211, 255, 0.13),
-            rgba(155, 80, 255, 0.12)
-        );
-    box-shadow: 0 0 18px rgba(72, 210, 255, 0.07);
-    transform: translateX(4px);
-    outline: none;
-}
-
-@media (max-width: 680px) {
-    .tbar-motion-toggle {
-        padding: 9px 8px;
-        font-size: 0.78rem;
-        text-align: center;
-    }
-}
 
 @media (max-width: 900px) {
-    .tbar {
-        /* Sticky, not fixed: the bar takes its own space in the page, so
-           the content starts below it however many rows the links wrap to. */
-        position: sticky !important;
-        top: 8px !important;
-        left: auto !important;
-        right: auto !important;
-        margin: 8px 8px 0 !important;
-        width: auto !important;
-        max-width: none !important;
-        height: auto !important;
-        max-height: none !important;
-        padding: 6px !important;
-        border-radius: 12px !important;
-        overflow: hidden !important;
-        opacity: 1 !important;
-        transform: none !important;
-    }
-
-    body.loaded .tbar,
-    body.loaded.tbar-collapsed .tbar,
-    body.reduced-motion .tbar,
-    body.reduced-motion.loaded .tbar,
-    body.reduced-motion.loaded.tbar-collapsed .tbar {
-        top: 8px !important;
-        transform: none !important;
-        opacity: 1 !important;
-    }
-
-    .tbar-toggle,
-    #tbarToggle {
-        display: none !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-    }
-
-    .tbar-brand {
-        display: none !important;
-    }
-
-    .tbar-links {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 4px !important;
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    .tbar-links a,
-    .tbar-motion-toggle {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        min-height: 28px !important;
-        padding: 5px 4px !important;
-        margin: 0 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        border-radius: 8px !important;
-        font-size: 0.68rem !important;
-        line-height: 1.08 !important;
-        letter-spacing: 0.01em !important;
-        text-align: center !important;
-        white-space: normal !important;
-        overflow: hidden !important;
-        overflow-wrap: anywhere !important;
-        word-break: break-word !important;
-        text-overflow: clip !important;
-        transform: none !important;
-    }
-
-    .tbar-links a:hover,
-    .tbar-links a:focus-visible,
-    .tbar-links a.active,
-    .tbar-motion-toggle:hover,
-    .tbar-motion-toggle:focus-visible,
-    .tbar-motion-toggle[aria-pressed="true"] {
-        transform: none !important;
-    }
-
-    .tbar-links a::before {
-        display: none !important;
-    }
-
-    .page-content,
-    body.loaded .page-content,
-    body.loaded:not(.tbar-collapsed) .page-content,
-    body.loaded.tbar-collapsed .page-content {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-    }
-
     .hero {
         padding-top: 18px !important;
     }
@@ -2991,150 +2379,8 @@ body.reduced-motion .tutorial-list {
     }
 }
 
-@media (max-width: 520px) {
-    .tbar-links {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-
-    .tbar-links a,
-    .tbar-motion-toggle {
-        min-height: 25px !important;
-        padding: 4px 3px !important;
-        font-size: 0.58rem !important;
-        line-height: 1.05 !important;
-    }
-}
 
 @media (max-width: 900px) {
-    .tbar {
-        /* Sticky, not fixed: the bar takes its own space in the page, so
-           the content starts below it however many rows the links wrap to. */
-        position: sticky !important;
-        top: 8px !important;
-        left: auto !important;
-        right: auto !important;
-        margin: 8px 8px 0 !important;
-        width: auto !important;
-        max-width: none !important;
-        height: auto !important;
-        max-height: none !important;
-        padding: 6px !important;
-        border-radius: 12px !important;
-        overflow: visible !important;
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-        transition:
-            transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
-
-    body.loaded .tbar,
-    body.reduced-motion .tbar,
-    body.reduced-motion.loaded .tbar {
-        top: 8px !important;
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-    }
-
-    body.loaded.tbar-collapsed .tbar,
-    body.reduced-motion.loaded.tbar-collapsed .tbar {
-        transform: translateY(calc(-100% + 8px)) !important;
-    }
-
-    .tbar-toggle,
-    #tbarToggle {
-        display: flex !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-        position: absolute !important;
-        left: 50% !important;
-        right: auto !important;
-        top: 100% !important;
-        width: 42px !important;
-        height: 30px !important;
-        transform: translateX(-50%) !important;
-        align-items: center !important;
-        justify-content: center !important;
-        border: 1px solid rgba(126, 210, 255, 0.28) !important;
-        border-top: 0 !important;
-        border-radius: 0 0 12px 12px !important;
-        background: rgba(15, 15, 55, 0.94) !important;
-        color: #c6f4ff !important;
-        box-shadow: 0 8px 18px rgba(66, 187, 255, 0.08) !important;
-    }
-
-    .tbar-arrow {
-        font-size: 1.35rem !important;
-        line-height: 1 !important;
-        transform: rotate(90deg) !important;
-        transition:
-            transform 0.28s ease !important;
-    }
-
-    body.tbar-collapsed .tbar-arrow {
-        transform: rotate(-90deg) !important;
-    }
-
-    .tbar-brand {
-        display: none !important;
-    }
-
-    .tbar-links {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 4px !important;
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    .tbar-links a,
-    .tbar-motion-toggle {
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        min-height: 28px !important;
-        padding: 5px 4px !important;
-        margin: 0 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        border-radius: 8px !important;
-        font-size: 0.64rem !important;
-        line-height: 1.08 !important;
-        letter-spacing: 0.01em !important;
-        text-align: center !important;
-        white-space: normal !important;
-        overflow: hidden !important;
-        overflow-wrap: anywhere !important;
-        word-break: break-word !important;
-        text-overflow: clip !important;
-        transform: none !important;
-    }
-
-    .tbar-links a:hover,
-    .tbar-links a:focus-visible,
-    .tbar-links a.active,
-    .tbar-motion-toggle:hover,
-    .tbar-motion-toggle:focus-visible,
-    .tbar-motion-toggle[aria-pressed="true"] {
-        transform: none !important;
-    }
-
-    .tbar-links a::before {
-        display: none !important;
-    }
-
-    .page-content,
-    body.loaded .page-content,
-    body.loaded:not(.tbar-collapsed) .page-content {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-    }
-
-    body.loaded.tbar-collapsed .page-content {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-    }
-
     .hero {
         padding-top: 18px !important;
     }
@@ -3144,19 +2390,6 @@ body.reduced-motion .tutorial-list {
     }
 }
 
-@media (max-width: 520px) {
-    .tbar-links {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-
-    .tbar-links a,
-    .tbar-motion-toggle {
-        min-height: 25px !important;
-        padding: 4px 3px !important;
-        font-size: 0.54rem !important;
-        line-height: 1.05 !important;
-    }
-}
 
 .credits-notice {
     width: 100%;
@@ -3345,255 +2578,6 @@ body.reduced-motion .tutorial-list {
     outline: none;
 }
 
-/* Below 900px the bar sits in the page (sticky, above): room under it for
-   the toggle tab that hangs below it, which otherwise covered the top of
-   the hero. Collapsed, the bar leaves the page's flow (fixed, slid up), so
-   the content moves up instead of keeping an empty space where the bar
-   was; the padding keeps it clear of the tab that is still showing. */
-@media (max-width: 900px) {
-    body.loaded:not(.tbar-collapsed) .tbar,
-    body.reduced-motion.loaded:not(.tbar-collapsed) .tbar {
-        margin-bottom: 36px !important;
-    }
-
-    body.loaded.tbar-collapsed .tbar,
-    body.reduced-motion.loaded.tbar-collapsed .tbar {
-        position: fixed !important;
-        left: 8px !important;
-        right: 8px !important;
-        margin: 0 !important;
-    }
-
-    body.loaded.tbar-collapsed .page-content {
-        padding-top: 52px !important;
-    }
-}
-
-/* ------------------------------------------------------------------
-   Phone and tablet navigation (900px and below)
-
-   A slim fixed bar (name and a Menu button) that opens the links as a panel.
-   This block comes last and uses "html body" selectors so it wins over the
-   older overlapping rules above, which also use !important. At 901px and
-   wider none of it applies and the side bar is untouched.
-   ------------------------------------------------------------------ */
-.tbar-menu-button,
-.nav-scrim {
-    display: none;
-}
-
-@media (max-width: 900px) {
-    html {
-        scroll-padding-top: 64px;
-    }
-
-    html body #tbar.tbar {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        width: auto !important;
-        height: 52px !important;
-        margin: 0 !important;
-        padding: 0 8px 0 16px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        border-width: 0 0 1px 0 !important;
-        border-radius: 0 !important;
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-        overflow: visible !important;
-        transition: transform 0.3s ease !important;
-    }
-
-    html body.nav-hidden #tbar.tbar {
-        transform: translateY(-100%) !important;
-    }
-
-    html body .tbar-toggle,
-    html body #tbarToggle {
-        display: none !important;
-    }
-
-    html body .tbar-brand {
-        display: block !important;
-        margin: 0 !important;
-        font-size: 1.15rem !important;
-        letter-spacing: 0.2em !important;
-    }
-
-    html body .tbar-brand-extra {
-        display: none;
-    }
-
-    html body .tbar-menu-button {
-        display: inline-flex !important;
-        align-items: center;
-        gap: 10px;
-        min-width: 44px;
-        min-height: 44px;
-        padding: 0 14px;
-        border: 1px solid rgba(126, 210, 255, 0.28);
-        border-radius: 12px;
-        background: rgba(15, 15, 55, 0.7);
-        color: #c6f4ff;
-        font: inherit;
-        font-size: 1rem;
-        cursor: pointer;
-    }
-
-    html body .tbar-menu-button:hover,
-    html body .tbar-menu-button:focus-visible,
-    html body.nav-open .tbar-menu-button {
-        color: white;
-        background: rgba(60, 90, 190, 0.45);
-    }
-
-    html body .tbar-menu-button:focus-visible,
-    html body .tbar-links a:focus-visible,
-    html body .tbar-motion-toggle:focus-visible {
-        outline: 2px solid #9feaff;
-        outline-offset: 2px;
-    }
-
-    /* Three bars that become a cross while the menu is open. */
-    .tbar-menu-icon,
-    .tbar-menu-icon::before,
-    .tbar-menu-icon::after {
-        display: block;
-        width: 18px;
-        height: 2px;
-        border-radius: 1px;
-        background: currentColor;
-        transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    .tbar-menu-icon {
-        position: relative;
-    }
-
-    .tbar-menu-icon::before,
-    .tbar-menu-icon::after {
-        content: "";
-        position: absolute;
-        left: 0;
-    }
-
-    .tbar-menu-icon::before {
-        top: -6px;
-    }
-
-    .tbar-menu-icon::after {
-        top: 6px;
-    }
-
-    body.nav-open .tbar-menu-icon {
-        background: transparent;
-    }
-
-    body.nav-open .tbar-menu-icon::before {
-        transform: translateY(6px) rotate(45deg);
-    }
-
-    body.nav-open .tbar-menu-icon::after {
-        transform: translateY(-6px) rotate(-45deg);
-    }
-
-    /* The panel: closed it is not drawn and cannot be tabbed into. */
-    html body .tbar-links {
-        position: absolute !important;
-        top: 100% !important;
-        left: 0 !important;
-        right: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 4px !important;
-        width: auto !important;
-        max-height: calc(100vh - 64px) !important;
-        max-height: calc(100dvh - 64px) !important;
-        overflow-y: auto !important;
-        padding: 8px 12px 14px !important;
-        border-bottom: 1px solid rgba(151, 115, 255, 0.26);
-        background: #0d1040 !important;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-        visibility: hidden;
-        opacity: 0;
-        transform: translateY(-8px);
-        transition:
-            opacity 0.2s ease,
-            transform 0.2s ease,
-            visibility 0s linear 0.2s !important;
-    }
-
-    html body.nav-open .tbar-links {
-        visibility: visible;
-        opacity: 1;
-        transform: translateY(0);
-        transition-delay: 0s !important;
-    }
-
-    html body .tbar-links a,
-    html body .tbar-motion-toggle {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        width: 100% !important;
-        max-width: none !important;
-        min-height: 48px !important;
-        padding: 10px 16px !important;
-        font-size: 1.05rem !important;
-        line-height: 1.2 !important;
-        letter-spacing: 0.04em !important;
-        text-align: left !important;
-        border-radius: 12px !important;
-    }
-
-    html body .tbar-motion-toggle {
-        margin-top: 6px !important;
-        border-top: 1px solid rgba(151, 115, 255, 0.22);
-    }
-
-    .nav-scrim {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 900;
-        background: rgba(3, 4, 20, 0.55);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease;
-    }
-
-    body.nav-open .nav-scrim {
-        opacity: 1;
-        pointer-events: auto;
-    }
-
-    /* Room for the fixed bar; the old collapsed-bar offsets no longer apply. */
-    html body .page-content,
-    html body.loaded .page-content,
-    html body.loaded.tbar-collapsed .page-content,
-    html body.loaded:not(.tbar-collapsed) .page-content {
-        padding-top: 52px !important;
-    }
-
-    /* The root already reserves space for the fixed menu. */
-    html body .page-section {
-        scroll-margin-top: 0;
-    }
-}
-
-@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-    html body #tbar.tbar,
-    html body .tbar-links,
-    .tbar-menu-icon,
-    .tbar-menu-icon::before,
-    .tbar-menu-icon::after,
-    .nav-scrim {
-        transition: none !important;
-    }
-}
 
 /* The tutorial toolbar's single column was "1fr", which cannot shrink below
    its widest content; the sort button's 165px minimum pushed the whole page
@@ -3695,10 +2679,6 @@ html body .page-content {
     html body .content-link,
     html body .download-button {
         margin-top: 14px;
-    }
-
-    html body .site-footer {
-        margin-top: 8px;
     }
 }
 
@@ -4231,7 +3211,6 @@ html body .page-content {
     html body #download .release-grid {
         order: 1;
     }
-
 }
 
 /* ------------------------------------------------------------------
@@ -4321,140 +3300,6 @@ html body .page-content {
     }
 }
 
-/* ------------------------------------------------------------------
-   The menu's two columns: the home page's own sections on the left, the pages
-   on the right. This block is last and uses "html body" selectors and
-   !important to win over the older rules above.
-   ------------------------------------------------------------------ */
-html body .tbar-links {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-}
-
-.tbar-groups {
-    display: grid;
-    /* "Wii Hacking Guide" needs more room than "Download". */
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 8px;
-}
-
-.tbar-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.tbar-group + .tbar-group {
-    padding-left: 8px;
-    border-left: 1px solid rgba(143, 234, 255, 0.24);
-}
-
-.tbar-heading {
-    padding: 0 10px 6px;
-    color: #8feaff;
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-}
-
-@media (min-width: 901px) {
-    html body #tbar.tbar {
-        display: flex;
-        flex-direction: column;
-        max-height: calc(100vh - 24px);
-        max-height: calc(100dvh - 24px);
-        padding: 22px 14px 16px;
-    }
-
-    html body .tbar-brand {
-        flex: none;
-        margin: 0 10px 16px;
-        font-size: 1.35rem;
-    }
-
-    /* Only a very short window has to scroll the links. */
-    html body .tbar-links {
-        min-height: 0;
-        overflow-x: hidden;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(126, 210, 255, 0.35) transparent;
-    }
-
-    html body .tbar-links a,
-    html body .tbar-motion-toggle {
-        flex: none;
-        display: flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 8px 10px 8px 14px;
-        font-size: 0.97rem;
-        line-height: 1.2;
-        letter-spacing: 0.01em;
-        /* The older rules push the lit row aside, which cuts it off here. */
-        transform: none !important;
-    }
-
-    html body .tbar-links :is(a, button):focus-visible {
-        outline: 2px solid #9feaff;
-        outline-offset: -2px;
-    }
-}
-
-/* Room to grow on a big screen. */
-@media (min-width: 1600px) {
-    html body #tbar.tbar {
-        width: 370px;
-        padding: 26px 18px 20px;
-    }
-
-    html body .tbar-links a,
-    html body .tbar-motion-toggle {
-        min-height: 50px;
-        font-size: 1.13rem;
-    }
-
-    .tbar-heading {
-        font-size: 0.95rem;
-    }
-
-    body.loaded:not(.tbar-collapsed) .page-content {
-        padding-left: 430px;
-    }
-}
-
-@media (min-width: 901px) and (max-width: 1100px) {
-    html body .tbar-links a,
-    html body .tbar-motion-toggle {
-        padding: 8px 4px 8px 11px;
-        font-size: 0.88rem;
-    }
-}
-
-@media (max-width: 900px) {
-    .tbar-groups {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        padding-top: 8px;
-    }
-
-    .tbar-group + .tbar-group {
-        padding-left: 10px;
-    }
-
-    html body .tbar-links a {
-        padding: 8px 10px !important;
-        letter-spacing: 0.01em !important;
-    }
-}
-
-@media (max-width: 400px) {
-    html body .tbar-links a {
-        font-size: 1rem !important;
-    }
-}
 
 .themes-image,
 .compat-image {
@@ -4847,14 +3692,6 @@ html body .tbar-links {
     }
 }
 
-/* The side bar stops at the footer (above 900px wide): script.js sets
-   --tbar-shift, an upward offset, only while the footer is coming into view.
-   The bar keeps its size and moves up with the page, like a sticky sidebar. */
-@media (min-width: 901px) {
-    html body #tbar.tbar {
-        margin-top: var(--tbar-shift, 0px) !important;
-    }
-}
 
 /* The Rooms page (rooms.html). It reuses the panels and the navigation bar;
    these rules are the stats line, the game filter and the room cards. */
@@ -5218,20 +4055,6 @@ body.loaded :is(a, button, input, select, summary):focus-visible {
     }
 }
 
-
-/* Keep the sky behind the page, with solid surfaces for reading and typing. */
-body.loaded .tbar {
-    background: #0b1738;
-    box-shadow: none;
-    backdrop-filter: none;
-}
-
-body.loaded .tbar-links a.active {
-    color: #fff;
-    background: #17375e;
-    border-color: #39678f;
-    box-shadow: none;
-}
 
 body.catalogue .compat-filter select {
     min-height: 44px;

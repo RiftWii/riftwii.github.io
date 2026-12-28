@@ -8,8 +8,9 @@
     <title>RiftWii: all-in-one Wii and GameCube gaming</title>
     <meta name="description" content="Play Wii and GameCube games online with friends through RiftPlay. Launch games, mods, channels and homebrew from one menu on Wii or Wii U.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261228-1">
-    <link rel="stylesheet" href="css/home.css?v=20261228-1">
+    <link rel="stylesheet" href="css/style.css?v=20261228-2">
+    <link rel="stylesheet" href="css/home.css?v=20261228-2">
+    <link rel="stylesheet" href="css/header.css?v=20261228-1">
 
     <meta property="og:title" content="RiftWii: all-in-one Wii and GameCube gaming">
     <meta property="og:description" content="Play Wii and GameCube games online with friends through RiftPlay. Launch games, mods, channels and homebrew from one menu on Wii or Wii U.">
@@ -36,63 +37,32 @@
         <div class="stars" id="stars"></div>
     </div>
 
-    <aside class="tbar delayed-ui" id="tbar" aria-label="Primary navigation">
-        <button
-            class="tbar-toggle"
-            id="tbarToggle"
-            type="button"
-            aria-label="Hide navigation"
-            aria-expanded="true"
-        >
-            <span class="tbar-arrow">‹</span>
-        </button>
-
-        <div class="tbar-brand">RIFTWII<span class="tbar-brand-extra"> NAVI</span></div>
-
-        <button
-            class="tbar-menu-button"
-            id="navMenuButton"
-            type="button"
-            aria-label="Menu"
-            aria-expanded="false"
-            aria-controls="navPanel"
-        >
-            <span class="tbar-menu-icon" aria-hidden="true"></span>
-            <span class="tbar-menu-text">Menu</span>
-        </button>
-
-        <nav class="tbar-links" id="navPanel" aria-label="Main menu">
-            <div class="tbar-groups">
-                <div class="tbar-group" role="group" aria-labelledby="navHome">
-                    <span class="tbar-heading" id="navHome">Home page</span>
-                    <a class="active" data-section="home" href="#home">Home</a>
-                    <a data-section="download" href="#download">Download</a>
-                    <a data-section="features" href="#features">Features</a>
-                    <a data-section="tutorials" href="#tutorials">Tutorials</a>
-                    <a data-section="socials" href="#socials">Socials</a>
-                    <a data-section="credits" href="#credits">Credits</a>
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="#home" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">Home page</span>
+                    <a class="only-in-menu" href="#home" aria-current="page">Home</a>
+                    <a class="only-in-menu" href="#download">Download</a>
+                    <a href="#features">Features</a>
+                    <a href="#tutorials">Tutorials</a>
+                    <a class="only-in-menu" href="#socials">Community</a>
+                    <a class="only-in-menu" href="#credits">Credits</a>
                 </div>
-                <div class="tbar-group" role="group" aria-labelledby="navPages">
-                    <span class="tbar-heading" id="navPages">Pages</span>
-                    <a data-section="guide" href="guide/">Wii Hacking Guide</a>
-                    <a data-section="themes" href="themes.html">Themes</a>
-                    <a data-section="apps" href="apps.html">Apps</a>
-                    <a data-section="compatibility" href="compatibility.html">Compatibility</a>
-                    <a data-section="rooms" href="rooms.html">Rooms</a>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="guide/">Wii Hacking Guide</a>
+                    <a href="themes.html">Themes</a>
+                    <a href="apps.html">Apps</a>
+                    <a href="compatibility.html">Compatibility</a>
+                    <a href="rooms.html">Rooms</a>
                 </div>
-            </div>
-
-            <button
-                class="tbar-motion-toggle"
-                id="motionToggle"
-                type="button"
-                aria-pressed="false"
-            >
-                Animations: On
-            </button>
-        </nav>
-    </aside>
-    <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+            </nav>
+            <a class="site-download" href="#download">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
 
     <main class="page-content">
         <section class="hero" id="home">
@@ -574,27 +544,50 @@
 </section>
     </main>
 
-
-<footer class="site-footer">
-    <div class="footer-inner">
-
-        <div class="footer-main">
-            <span class="footer-label">
-                Website by
-            </span>
-            <span class="footer-author">
-                Ｄｉａ！♪～☆
-            </span>
-            
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="#home" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="#download">Download</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#tutorials">Tutorials</a></li>
+                        <li><a href="#credits">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="guide/">Wii Hacking Guide</a></li>
+                        <li><a href="themes.html">Themes</a></li>
+                        <li><a href="apps.html">Apps</a></li>
+                        <li><a href="compatibility.html">Compatibility</a></li>
+                        <li><a href="rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
         </div>
-        <div class="footer-year">
-            RiftWii 2026
-        </div>
+    </footer>
 
-
-    </div>
-</footer>
-
-    <script src="java/script.js?v=20261228-1"></script><script src="java/lightbox.js?v=20261228-1"></script>
+    <script src="java/header.js?v=20261228-1"></script>
+    <script src="java/script.js?v=20261228-2"></script><script src="java/lightbox.js?v=20261228-1"></script>
 </body>
 </html>

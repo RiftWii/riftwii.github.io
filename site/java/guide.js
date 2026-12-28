@@ -650,17 +650,10 @@
                 "Restart", restart);
             return;
         }
-        const menu = byId("siteMenu");
-        if (menu.open && !menu.contains(event.target)) menu.open = false;
         if (event.target.closest(".map a") && location.hash === event.target.closest("a").hash) setMapOpen(false);
     });
     document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") return;
-        const menu = byId("siteMenu");
-        if (menu.open) {
-            menu.open = false;
-            menu.querySelector("summary").focus();
-        } else if (document.body.classList.contains("map-open")) {
+        if (event.key === "Escape" && document.body.classList.contains("map-open")) {
             setMapOpen(false);
             mapButton.focus();
         }
