@@ -1,0 +1,1492 @@
+/* SPDX-FileCopyrightText: 2026 RiftWii contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The Wii Hacking Guide. It has the site's font, colors and rounded panels but
+   not style.css: that file's moving sky and its pictures (4 MB) would only get
+   in the way of someone reading this on a phone next to their Wii. Every color
+   is a variable, so light mode is one block. */
+
+@font-face {
+    font-family: "Rounded";
+    src: url("../resources/fonts/rounded.ttf") format("truetype");
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --page: #07132d;
+    --glow-a: #183769;
+    --glow-b: #2c1a5e;
+    --panel: #0b1f40;
+    --panel-raised: #11284f;
+    --line: #2c4771;
+    --line-strong: #5479ae;
+    --text: #dbe7fa;
+    --soft: #b3c7e6;
+    --bright: #f5faff;
+    --link: #90e6ff;
+    --main: #8feaff;
+    --main-hover: #c4f5ff;
+    --on-main: #081936;
+    --focus: #ffdc84;
+    --wii: #8feaff;
+    --computer: #d3b8ff;
+    --optional: #b3c7e6;
+    --danger: #ff9aa5;
+    --danger-back: #3b1426;
+    --danger-line: #a34257;
+    --caution: #ffd27a;
+    --caution-back: #33290f;
+    --caution-line: #80672a;
+    --good: #82e6b0;
+    --good-back: #0e3330;
+    --good-line: #2f7c68;
+    --screen: #000;
+    --folder: #ffd27a;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --page: #edf3fc;
+    --glow-a: #cfe6fb;
+    --glow-b: #e2d9f8;
+    --panel: #ffffff;
+    --panel-raised: #f1f6fd;
+    --line: #c6d5ea;
+    --line-strong: #7d99c0;
+    --text: #22344f;
+    --soft: #4a607f;
+    --bright: #0c1f3d;
+    --link: #075f86;
+    --main: #075f86;
+    --main-hover: #0a7aab;
+    --on-main: #ffffff;
+    --focus: #b35c00;
+    --wii: #075f86;
+    --computer: #6a35b5;
+    --optional: #4a607f;
+    --danger: #96192d;
+    --danger-back: #fdecee;
+    --danger-line: #dc8c99;
+    --caution: #744f00;
+    --caution-back: #fff5da;
+    --caution-line: #dcb961;
+    --good: #0b6647;
+    --good-back: #e4f7ee;
+    --good-line: #82c5a8;
+    --folder: #e3a62c;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    background: var(--page);
+    scroll-padding-top: 8rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    overflow-x: clip;
+    min-height: 100vh;
+    color: var(--text);
+    font: 1.0625rem/1.6 system-ui, sans-serif;
+    background:
+        radial-gradient(circle at 85% 0, var(--glow-a), transparent min(42rem, 95vw)) no-repeat,
+        radial-gradient(circle at 0 35rem, var(--glow-b), transparent min(34rem, 80vw)) no-repeat;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+}
+
+b,
+strong {
+    color: var(--bright);
+}
+
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+h1:focus,
+main:focus {
+    outline: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 30;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    background: var(--main);
+    color: var(--on-main);
+}
+
+.skip-link:focus {
+    top: 0.5rem;
+}
+
+h1,
+h2,
+h3,
+.brand,
+.top-title,
+.button,
+.tool-button,
+.answer strong,
+.console-card strong,
+.next-grid strong {
+    font-family: "Rounded", system-ui, sans-serif;
+    font-weight: normal;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: var(--bright);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.6rem);
+}
+
+h2 {
+    font-size: 1.3rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+}
+
+p,
+ul,
+ol {
+    margin: 0;
+}
+
+code {
+    font-size: 0.92em;
+    color: var(--bright);
+    background: var(--panel-raised);
+    border-radius: 5px;
+    padding: 0.1em 0.35em;
+    overflow-wrap: anywhere;
+}
+
+/* ---- Buttons ---- */
+
+.button,
+.tool-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.6rem 1.15rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--panel-raised);
+    color: var(--bright);
+    font-size: 1rem;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover,
+.tool-button:hover {
+    border-color: var(--main);
+}
+
+.button-main {
+    border-color: transparent;
+    background: var(--main);
+    color: var(--on-main);
+}
+
+.button-main:hover {
+    background: var(--main-hover);
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.tool-button {
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+/* ---- Top bar and progress ---- */
+
+.top,
+.progress,
+.layout {
+    width: min(76rem, 100% - 2.5rem);
+    margin-inline: auto;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 0;
+}
+
+.brand {
+    font-size: 1.5rem;
+    color: var(--bright);
+    text-decoration: none;
+}
+
+.top-title {
+    color: var(--soft);
+    text-decoration: none;
+    font-size: 1.05rem;
+}
+
+.top-tools {
+    display: flex;
+    gap: 0.6rem;
+    margin-left: auto;
+}
+
+.site-menu {
+    position: relative;
+}
+
+.site-menu summary {
+    list-style: none;
+}
+
+.site-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.site-menu nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 25;
+    width: 15rem;
+    max-height: calc(100vh - 6rem);
+    overflow: auto;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.site-menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.site-menu nav a:hover,
+.site-menu nav a[aria-current] {
+    background: var(--panel-raised);
+    color: var(--bright);
+}
+
+.progress {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 0.6rem 0 0.8rem;
+}
+
+/* The strip's own backdrop spans the window, so text scrolls away under it. */
+.progress::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background: var(--page);
+    border-bottom: 1px solid var(--line);
+}
+
+.progress-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+}
+
+.progress-text {
+    color: var(--bright);
+    font-variant-numeric: tabular-nums;
+}
+
+.console-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+    color: var(--soft);
+    font-size: 0.95rem;
+}
+
+.map-button {
+    display: none;
+}
+
+.progress-bar {
+    display: flex;
+    gap: 4px;
+    margin-top: 0.35rem;
+}
+
+.progress-bar > span {
+    flex-basis: 0;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress-bar > span > span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--main);
+}
+
+/* ---- Step list ---- */
+
+.layout {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem;
+    padding: 1.75rem 0 4rem;
+}
+
+.map {
+    position: sticky;
+    top: 6.5rem;
+    max-height: calc(100vh - 8rem);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+    padding: 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--panel);
+}
+
+.map summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    border-radius: 10px;
+    color: var(--bright);
+    font-family: "Rounded", system-ui, sans-serif;
+    font-size: 1.02rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.map summary::-webkit-details-marker {
+    display: none;
+}
+
+.map summary:hover {
+    background: var(--panel-raised);
+}
+
+.map summary::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.3rem;
+    border: solid var(--soft);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.map details[open] > summary::after {
+    transform: rotate(225deg);
+}
+
+.map details:not([open]) > summary.is-done::after {
+    width: 0.42rem;
+    height: 0.72rem;
+    border-color: var(--good);
+}
+
+.map ol {
+    padding: 0 0 0.6rem;
+    list-style: none;
+}
+
+.map a {
+    position: relative;
+    display: block;
+    padding: 0.4rem 0.6rem 0.4rem 2rem;
+    border-radius: 10px;
+    color: var(--soft);
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.map a:hover {
+    background: var(--panel-raised);
+    color: var(--bright);
+}
+
+.map a[aria-current] {
+    background: var(--panel-raised);
+    color: var(--bright);
+}
+
+.map a[aria-current]:not(.is-done)::before {
+    border-color: var(--main);
+    background: var(--main);
+}
+
+.map a::before {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    top: 0.82rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+}
+
+.map a.is-done::before {
+    top: 0.7rem;
+    left: 0.85rem;
+    width: 0.42rem;
+    height: 0.72rem;
+    border: solid var(--good);
+    border-width: 0 2.5px 2.5px 0;
+    border-radius: 0;
+    transform: rotate(45deg);
+}
+
+.map-restart {
+    min-height: 44px;
+    margin-top: 0.8rem;
+    padding: 0 0.6rem;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+/* ---- A step ---- */
+
+main {
+    min-width: 0;
+    max-width: 46rem;
+}
+
+/* Before the first answer there is nothing to list: the question gets the page. */
+.not-started .layout {
+    display: block;
+}
+
+.not-started .map {
+    display: none;
+}
+
+.not-started main {
+    max-width: none;
+}
+
+main:not(.is-ready) > .step {
+    display: none;
+}
+
+.step > * + * {
+    margin-top: 1.25rem;
+}
+
+.step > div[data-os] > * + * {
+    margin-top: 1.25rem;
+}
+
+.step > h1 {
+    margin-top: 0.6rem;
+}
+
+.step > h1 + .lead {
+    margin-top: 0.6rem;
+}
+
+.step > h2 {
+    margin-top: 2.25rem;
+}
+
+.step > h2 + * {
+    margin-top: 0.6rem;
+}
+
+.lead {
+    color: var(--soft);
+    font-size: 1.15rem;
+    text-wrap: pretty;
+}
+
+.step-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    color: var(--soft);
+    font-size: 0.95rem;
+}
+
+.place {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.75rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    color: var(--wii);
+    font-family: "Rounded", system-ui, sans-serif;
+}
+
+.place-computer {
+    color: var(--computer);
+}
+
+.place-optional {
+    color: var(--optional);
+}
+
+.step > .review-note {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px dashed var(--caution);
+    border-radius: 10px;
+    color: var(--caution);
+    font-size: 0.95rem;
+}
+
+.sources {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+    font-size: 0.9rem;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ---- Warnings ---- */
+
+.note {
+    padding: 1rem 1.2rem;
+    border: 1px solid;
+    border-radius: 14px;
+}
+
+.note h2 {
+    font-size: 1.1rem;
+}
+
+.note h2 + * {
+    margin-top: 0.3rem;
+}
+
+.note ul {
+    padding-left: 1.2rem;
+}
+
+.note li + li {
+    margin-top: 0.4rem;
+}
+
+.note-danger {
+    border-color: var(--danger-line);
+    background: var(--danger-back);
+}
+
+.note-danger h2 {
+    color: var(--danger);
+}
+
+.note-caution {
+    border-color: var(--caution-line);
+    background: var(--caution-back);
+}
+
+.note-caution h2 {
+    color: var(--caution);
+}
+
+.note-good {
+    border-color: var(--good-line);
+    background: var(--good-back);
+}
+
+.note-good h2 {
+    color: var(--good);
+}
+
+/* ---- Tasks with ticks ---- */
+
+.tasks {
+    padding: 0;
+    list-style: none;
+    counter-reset: task;
+}
+
+.tasks > li {
+    position: relative;
+    padding: 0.9rem 0 0.9rem 3.4rem;
+    border-top: 1px solid var(--line);
+    counter-increment: task;
+}
+
+.tasks > li:first-child {
+    border-top: 0;
+}
+
+.tasks > li > p {
+    padding-top: 0.35rem;
+}
+
+.tasks label {
+    display: block;
+    cursor: pointer;
+}
+
+.tick {
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border: 2px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--bright);
+    font: 1.1rem/1 "Rounded", system-ui, sans-serif;
+    cursor: pointer;
+    appearance: none;
+}
+
+.tick::before {
+    content: counter(task);
+}
+
+.tick:hover {
+    border-color: var(--main);
+}
+
+.tick:focus-visible {
+    border-radius: 50%;
+}
+
+.tick:checked {
+    border-color: var(--good);
+    background: var(--good-back);
+}
+
+.tick:checked::before {
+    content: "";
+    width: 0.65rem;
+    height: 1.15rem;
+    margin-top: -0.25rem;
+    border: solid var(--good);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.round .tick::before {
+    content: "";
+}
+
+.tasks > li > :is(figure, table, .tree, .button) {
+    margin-top: 0.9rem;
+}
+
+.plain {
+    padding-left: 1.5rem;
+}
+
+.plain li + li {
+    margin-top: 0.5rem;
+}
+
+.plain li::marker {
+    color: var(--link);
+}
+
+/* ---- Pictures ---- */
+
+figure {
+    margin: 0;
+}
+
+.screen img {
+    display: block;
+    width: min(100%, 34rem);
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--screen);
+}
+
+.screen-small img {
+    width: min(100%, 15rem);
+}
+
+.screen figcaption {
+    margin-top: 0.5rem;
+    color: var(--soft);
+    font-size: 0.95rem;
+}
+
+/* ---- Questions ---- */
+
+.ask-note {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--caution-line);
+    border-radius: 12px;
+    background: var(--caution-back);
+}
+
+.consoles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.console-card,
+.answer {
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+    color: var(--soft);
+    font: inherit;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+}
+
+.console-card:hover,
+.answer:hover {
+    border-color: var(--line-strong);
+    background: var(--panel-raised);
+}
+
+.console-card[aria-pressed="true"],
+.answer[aria-pressed="true"] {
+    border-color: var(--main);
+    background: var(--panel-raised);
+}
+
+.console-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.7rem 0.7rem 1rem;
+}
+
+.console-card > :not(.console-photo) {
+    padding: 0 0.4rem;
+}
+
+.console-photo {
+    display: grid;
+    place-items: center;
+    height: 10.5rem;
+    margin-bottom: 0.8rem;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.console-photo img {
+    width: 86%;
+    height: 9.5rem;
+    object-fit: contain;
+}
+
+.console-card strong,
+.answer strong {
+    display: block;
+    font-size: 1.2rem;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.answer {
+    padding: 1rem 1.15rem;
+}
+
+.answer span {
+    display: block;
+}
+
+.resume {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--good-line);
+    border-radius: 16px;
+    background: var(--good-back);
+}
+
+.resume > div {
+    flex: 1 1 14rem;
+}
+
+.segments {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.segments legend {
+    float: left;
+    margin-right: 0.6rem;
+    padding: 0;
+    color: var(--soft);
+}
+
+.segments button,
+.round-tabs button {
+    min-height: 44px;
+    padding: 0.3rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--soft);
+    font: inherit;
+    cursor: pointer;
+}
+
+.segments button:hover,
+.round-tabs button:hover {
+    border-color: var(--line-strong);
+}
+
+.segments button[aria-pressed="true"] {
+    border-color: var(--main);
+    background: var(--panel-raised);
+    color: var(--bright);
+}
+
+/* ---- Downloads ---- */
+
+.download {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.25rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+.download > div {
+    flex: 1 1 16rem;
+}
+
+.download p {
+    color: var(--soft);
+}
+
+/* ---- Files and folders ---- */
+
+.tree {
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    font-size: 1rem;
+}
+
+.tree ul {
+    padding-left: 1.35rem;
+    border-left: 1px solid var(--line);
+    list-style: none;
+}
+
+.tree-root {
+    margin-bottom: 0.4rem;
+    color: var(--bright);
+    font-family: "Rounded", system-ui, sans-serif;
+}
+
+.tree li {
+    position: relative;
+    padding: 0.18rem 0 0.18rem 1.9rem;
+    color: var(--bright);
+}
+
+.tree li > ul {
+    margin: 0.2rem 0 0 -1.05rem;
+}
+
+.tree em {
+    color: var(--soft);
+    font-style: normal;
+}
+
+.tree em::before {
+    content: "\2190\00a0";
+}
+
+.tree li::before {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    top: 0.6rem;
+    width: 1.15rem;
+    height: 0.85rem;
+    border-radius: 2px 4px 4px 4px;
+    background: var(--folder);
+}
+
+.tree li.folder::after {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    top: 0.42rem;
+    width: 0.55rem;
+    height: 0.25rem;
+    border-radius: 2px 2px 0 0;
+    background: var(--folder);
+}
+
+.tree li.file::before {
+    left: 0.5rem;
+    top: 0.42rem;
+    width: 0.82rem;
+    height: 1.05rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 2px;
+    background: transparent;
+}
+
+.compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.compare > div {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--good-line);
+    border-radius: 14px;
+    background: var(--good-back);
+}
+
+.compare > .compare-bad {
+    border-color: var(--danger-line);
+    background: var(--danger-back);
+}
+
+.compare strong {
+    display: block;
+    color: var(--good);
+}
+
+.compare .compare-bad strong {
+    color: var(--danger);
+}
+
+.compare code {
+    padding: 0;
+    background: none;
+}
+
+/* ---- Tables ---- */
+
+.facts {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.facts :is(th, td) {
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.facts th {
+    color: var(--soft);
+    font-weight: normal;
+}
+
+/* ---- The four rounds ---- */
+
+.rounds {
+    scroll-margin-top: 7rem;
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.round-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+}
+
+.round-tabs button {
+    padding: 0.5rem;
+    border-radius: 12px;
+    line-height: 1.35;
+}
+
+.round-tabs button span {
+    display: block;
+    color: var(--bright);
+    font-family: "Rounded", system-ui, sans-serif;
+}
+
+.round-tabs button[aria-pressed="true"] {
+    border-color: var(--main);
+    background: var(--panel-raised);
+    box-shadow: inset 0 0 0 1px var(--main);
+}
+
+.round-tabs button.is-done {
+    border-color: var(--good-line);
+    background: var(--good-back);
+}
+
+.round-tabs button.is-done span::after {
+    content: " \2713";
+    color: var(--good);
+}
+
+.round > * + * {
+    margin-top: 1rem;
+}
+
+.values {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.values > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 1rem;
+}
+
+.values > div + div {
+    border-top: 1px solid var(--line);
+}
+
+.values dd {
+    margin: 0;
+    color: var(--bright);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The two lines that differ from round to round. */
+.values .changes {
+    background: var(--panel-raised);
+}
+
+.values .changes dd {
+    color: var(--main);
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+/* ---- Protection, next steps ---- */
+
+.kit > div {
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.kit > div:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.kit p {
+    margin-top: 0.35rem;
+}
+
+.next-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.next-grid a {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    color: var(--soft);
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+.next-grid a:hover {
+    border-color: var(--main);
+    background: var(--panel-raised);
+}
+
+.next-grid strong {
+    display: block;
+    color: var(--link);
+    font-size: 1.12rem;
+}
+
+/* ---- Folded help ---- */
+
+details.help,
+details.term,
+.thanks {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.step > details + details {
+    margin-top: 0.6rem;
+}
+
+details.help > summary,
+details.term > summary,
+.thanks > summary {
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    color: var(--bright);
+    cursor: pointer;
+}
+
+details.help > summary:hover,
+details.term > summary:hover,
+.thanks > summary:hover {
+    background: var(--panel-raised);
+}
+
+details.help > summary::marker {
+    color: var(--caution);
+}
+
+details.term > summary::marker,
+.thanks > summary::marker {
+    color: var(--link);
+}
+
+:is(details.help, details.term, .thanks) > :not(summary) {
+    margin: 0 1.1rem 0.9rem;
+}
+
+:is(details.help, details.term, .thanks) > :is(ul, ol) {
+    padding-left: 1.3rem;
+}
+
+:is(details.help, details.term, .thanks) li + li {
+    margin-top: 0.35rem;
+}
+
+.thanks {
+    margin-top: 3rem;
+    color: var(--soft);
+    font-size: 0.95rem;
+}
+
+/* ---- Previous and Next ---- */
+
+.pager {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    padding: 0.9rem 0 max(0.9rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+}
+
+/* Wider than the text, so nothing shows beside it while it covers the page. */
+.pager::before {
+    content: "";
+    position: absolute;
+    inset: 0 -1rem;
+    z-index: -1;
+    background: var(--page);
+}
+
+.pager .button {
+    min-height: 52px;
+}
+
+.pager-note {
+    flex-basis: 100%;
+    color: var(--caution);
+}
+
+.detour {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--caution-line);
+    border-radius: 14px;
+    background: var(--caution-back);
+}
+
+.detour p {
+    flex: 1 1 14rem;
+}
+
+/* ---- Restart ---- */
+
+.confirm {
+    width: min(27rem, 100% - 2rem);
+    padding: 1.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    background: var(--panel);
+    color: var(--text);
+}
+
+.confirm::backdrop {
+    background: rgba(2, 5, 28, 0.7);
+}
+
+.confirm p {
+    margin-top: 0.5rem;
+}
+
+.confirm form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+@media (min-width: 62.01rem) {
+    .not-started .consoles {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* ---- Tablets and phones ---- */
+
+@media (max-width: 62rem) {
+    .layout {
+        display: block;
+        padding-top: 1.25rem;
+    }
+
+    main {
+        margin-inline: auto;
+    }
+
+    .map-button {
+        display: inline-flex;
+    }
+
+    /* The step list drops down from the progress strip. */
+    .map {
+        display: none;
+        position: fixed;
+        inset: 6.4rem 1rem auto;
+        z-index: 18;
+        max-height: calc(100vh - 8rem);
+        max-height: calc(100dvh - 8rem);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .map-open .map {
+        display: block;
+    }
+
+    .map a {
+        padding-block: 0.7rem;
+    }
+
+    .map a::before {
+        top: 1.12rem;
+    }
+
+    .map a.is-done::before {
+        top: 1rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    .top,
+    .progress,
+    .layout {
+        width: calc(100% - 2rem);
+    }
+
+    .top {
+        gap: 0.75rem;
+        padding: 0.6rem 0;
+    }
+
+    .brand {
+        font-size: 1.3rem;
+    }
+
+    .top-title {
+        display: none;
+    }
+
+    .progress-row {
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+    }
+
+    .progress-text {
+        flex: none;
+    }
+
+    .console-chip {
+        min-width: 0;
+        font-size: 0.9rem;
+        line-height: 1.2;
+        text-align: right;
+    }
+
+    .map-button {
+        flex: none;
+    }
+
+    .consoles {
+        gap: 0.7rem;
+    }
+
+    .console-photo {
+        height: 7rem;
+    }
+
+    .console-photo img {
+        height: 6.2rem;
+    }
+
+    .console-card strong {
+        font-size: 1.05rem;
+    }
+
+    .console-card span {
+        font-size: 0.95rem;
+    }
+
+    .answers,
+    .compare,
+    .next-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .segments legend {
+        float: none;
+        flex-basis: 100%;
+        margin-bottom: 0.35rem;
+    }
+
+    .download .button,
+    .tasks-downloads .button,
+    .links .button {
+        width: 100%;
+    }
+
+    /* Pictures and boxes use the whole width, not the space beside the tick. */
+    .tasks > li > :is(figure, .tree, table) {
+        width: calc(100% + 3.4rem);
+        margin-left: -3.4rem;
+    }
+
+    .rounds {
+        padding: 0.8rem;
+    }
+
+    .round-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pager {
+        flex-wrap: wrap;
+    }
+
+    .pager .button-main {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .progress-bar > span > span {
+        transition: width 0.3s ease;
+    }
+}
