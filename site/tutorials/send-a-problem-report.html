@@ -4,6 +4,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261228-1"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Send a problem report - RiftWii</title>
     <meta name="description" content="After a crash, freeze or failed launch, restart RiftWii and collect a report while the logs still cover the problem.">
@@ -13,10 +15,17 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../resources/img/servericon.png">
     <link rel="stylesheet" href="../css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="../css/tutorials.css?v=20261228-1">
-    <link rel="stylesheet" href="../css/header.css?v=20261228-2">
+    <link rel="stylesheet" href="../css/tutorials.css?v=20261229-1">
+    <link rel="stylesheet" href="../css/header.css?v=20261229-1">
 </head>
 <body>
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
     <header class="site-header">
         <div class="site-header-bar">
             <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
@@ -114,10 +123,12 @@
             <div class="site-footer-end">
                 <span>Website by Ｄｉａ！♪～☆</span>
                 <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
             </div>
         </div>
     </footer>
     <script src="../java/lightbox.js?v=20261228-3"></script>
-    <script src="../java/header.js?v=20261228-1"></script>
+    <script src="../java/header.js?v=20261229-1"></script>
+    <i id="pageEnd" hidden></i>
 </body>
 </html>

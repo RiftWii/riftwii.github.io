@@ -642,11 +642,7 @@
 
     async function findRiftWii() {
         try {
-            const response = await fetch("https://api.github.com/repos/KakarottoCake/Riftwii/releases/latest", {
-                headers: { "Accept": "application/vnd.github+json" }
-            });
-            if (!response.ok) return;
-            const release = await response.json();
+            const release = await newestRelease();
             const file = (release.assets || []).find((asset) => /^riftwii-v[\d-]+\.zip$/.test(asset.name));
             const own = "https://github.com/KakarottoCake/Riftwii/releases/download/";
             if (!file || !file.browser_download_url.startsWith(own)) return;
