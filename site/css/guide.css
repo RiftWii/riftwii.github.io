@@ -98,6 +98,7 @@
 html {
     background: var(--page);
     scroll-padding-top: 1.5rem;
+    scroll-padding-bottom: var(--pager-space, 0px);
     -webkit-text-size-adjust: 100%;
 }
 
@@ -340,7 +341,7 @@ code {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
-    width: min(24rem, 100vw - 1.25rem);
+    width: min(24rem, 100vw - 2.75rem);
     max-height: calc(100vh - 6rem);
     overflow: auto;
     padding: 0.8rem 0.5rem 0.5rem;
@@ -863,7 +864,7 @@ main:not(.is-ready) > .step {
     cursor: pointer;
 }
 
-.tasks > li > p:first-of-type label::before {
+.tasks > li > :nth-child(1 of p:not([hidden])) label::before {
     content: counter(task) ".\00a0";
     color: var(--main);
     font-family: "Rounded", system-ui, sans-serif;
@@ -918,7 +919,7 @@ main:not(.is-ready) > .step {
     transform: rotate(45deg);
 }
 
-.round .tasks > li > p:first-of-type label::before {
+.round .tasks > li > :nth-child(1 of p:not([hidden])) label::before {
     content: none;
 }
 
@@ -1957,12 +1958,14 @@ details.help > summary::before {
     }
 
     .progress-text {
-        flex: none;
+        min-width: 0;
         font-size: 1rem;
     }
 
     .console-chip {
-        min-width: 0;
+        min-width: min-content;
+        flex: 1 1 0;
+        justify-content: flex-end;
         font-size: 0.9rem;
         line-height: 1.2;
         text-align: right;
@@ -2106,6 +2109,37 @@ details.help > summary::before {
         flex: 1;
         padding-inline: 0.8rem;
         font-size: 1rem;
+    }
+}
+
+@media (max-height: 24rem) {
+    /* Two sticky bars can leave no room to read at high zoom. */
+    html {
+        scroll-padding-bottom: 0;
+    }
+
+    .pager {
+        position: relative;
+        bottom: auto;
+    }
+}
+
+@media (width > 650px) {
+    .lightbox-stage {
+        --preview-width: min(92vw, 100vw - 9rem);
+        max-width: var(--preview-width);
+    }
+}
+
+@media (max-width: 650px) {
+    /* Leave both rows of preview controls clear of the picture and caption. */
+    .lightbox-stage {
+        max-height: calc(100dvh - 9rem);
+    }
+
+    .lightbox-image {
+        min-height: 0;
+        object-fit: contain;
     }
 }
 

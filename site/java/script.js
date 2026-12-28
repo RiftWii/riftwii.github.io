@@ -326,6 +326,11 @@ if (navMenuButton) {
         setNavOpen(!isNavOpen());
     });
 
+    document.addEventListener("focusin", (event) => {
+        if (tbar.contains(event.target)) document.body.classList.remove("nav-hidden");
+        else if (isNavOpen()) setNavOpen(false);
+    });
+
     document.addEventListener("click", (event) => {
         if (isNavOpen() && !tbar.contains(event.target)) {
             setNavOpen(false);

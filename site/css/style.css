@@ -4452,6 +4452,7 @@ html body .tbar-links {
 
 @media (max-width: 400px) {
     html body .tbar-links a {
+        padding-inline: 6px !important;
         font-size: 1rem !important;
     }
 }
