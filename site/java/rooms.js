@@ -266,6 +266,7 @@
             .filter((room) => matches(room, query))
             .sort((a, b) => a.openSeconds - b.openSeconds);
         if (!shown.length) {
+            if (focusCode) filterEl.focus();
             listEl.appendChild(el("p", "rooms-status", "No public room matches \u201c" + query + "\u201d."));
             return;
         }

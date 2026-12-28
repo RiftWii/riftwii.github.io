@@ -13,7 +13,6 @@
 html {
     color-scheme: dark;
     background: #07132d;
-    scroll-padding-top: 1.5rem;
 }
 
 body {
@@ -24,14 +23,12 @@ body {
     overflow-wrap: anywhere;
 }
 
-header,
 main {
-    width: min(68rem, 90%);
+    width: min(1200px, 100% - 3rem);
     margin: auto;
 }
 
-header,
-footer {
+article footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -55,25 +52,18 @@ a:hover {
     outline-offset: 4px;
 }
 
-.brand,
-h1,
-h2,
-nav strong {
+article :is(h1, h2),
+article nav strong {
     font-family: "Rounded", system-ui, sans-serif;
     font-weight: normal;
     color: #f5faff;
     line-height: 1.2;
 }
 
-.brand {
-    font-size: 1.75rem;
-    text-decoration: none;
-}
-
 article {
     display: grid;
-    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
-    column-gap: 6%;
+    grid-template-columns: 16rem minmax(0, 48rem);
+    column-gap: 5rem;
     padding: clamp(2rem, 5vw, 4rem) 0;
 }
 
@@ -82,7 +72,7 @@ article > * {
     min-width: 0;
 }
 
-h1 {
+article h1 {
     margin: 0;
     font-size: clamp(2.1rem, 5vw, 3.6rem);
 }
@@ -93,28 +83,28 @@ h1 {
     color: #c4daf5;
 }
 
-nav {
+article nav {
     grid-column: 1;
     grid-row: 1 / span 5;
     align-self: start;
     position: sticky;
-    top: 1.5rem;
-    max-height: calc(100vh - 3rem);
+    top: calc(var(--bar-height) + 1.5rem);
+    max-height: calc(100vh - var(--bar-height) - 3rem);
     overflow: auto;
     padding: 0.5rem;
 }
 
-nav strong {
+article nav strong {
     font-size: 1.3rem;
 }
 
-nav ul {
+article nav ul {
     list-style: none;
     padding: 0;
     margin: 0.75rem 0 0;
 }
 
-nav a {
+article nav a {
     display: block;
     padding: 0.6rem 0;
     font-size: 1rem;
@@ -122,13 +112,13 @@ nav a {
 }
 
 section,
-footer {
+article footer {
     border-top: 1px solid #354d71;
     margin-top: 2rem;
     padding-top: 2rem;
 }
 
-h2 {
+article h2 {
     margin: 0 0 1rem;
     font-size: clamp(1.45rem, 3vw, 2rem);
 }
@@ -187,16 +177,26 @@ dd {
     margin: 0.2rem 0 1.25rem;
 }
 
-footer {
+article footer {
     border-bottom: 0;
 }
 
+@media (max-width: 62rem) {
+    article {
+        column-gap: 2.5rem;
+    }
+}
+
 @media (max-width: 50rem) {
+    main {
+        width: calc(100% - 2.2rem);
+    }
+
     article {
         display: block;
     }
 
-    nav {
+    article nav {
         position: static;
         max-height: none;
         margin-top: 1.5rem;
@@ -204,7 +204,7 @@ footer {
         overflow: visible;
     }
 
-    nav ul {
+    article nav ul {
         margin-top: 0.25rem;
     }
 

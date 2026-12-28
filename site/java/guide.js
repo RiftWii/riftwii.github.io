@@ -133,6 +133,9 @@
         if (!state.answers.console) return steps.filter((step) => step.id === "console");
         const known = facts();
         const list = steps.filter((step) => matches(step, known));
+        if (state.answers.console === "wiiu" && !state.answers.hbc) {
+            return list.slice(0, list.indexOf(byId("homebrew")) + 1);
+        }
         // A stop page is the end: this guide has no safe steps past it.
         const stop = list.findIndex((step) => "stop" in step.dataset);
         return stop === -1 ? list : list.slice(0, stop + 1);
@@ -152,7 +155,23 @@
         return element;
     }
 
+    // One of the icons at the top of the page.
+    function makeIcon(name) {
+        const space = "http://www.w3.org/2000/svg";
+        const icon = document.createElementNS(space, "svg");
+        const use = document.createElementNS(space, "use");
+        use.setAttribute("href", "#icon-" + name);
+        icon.setAttribute("aria-hidden", "true");
+        icon.append(use);
+        return icon;
+    }
+
     function addHeadings(step) {
+        const heading = step.querySelector("h1");
+        heading.tabIndex = -1;
+        // The start page has its own title.
+        if (step.id === "console") return;
+
         const row = make("p", "step-meta");
         const place = step.dataset.place;
         if (place) {
@@ -160,13 +179,17 @@
         }
         if ("optional" in step.dataset) row.append(make("span", "place place-optional", "Optional"));
         row.append(make("span", "part-name", "Part " + step.dataset.part + ": " + PARTS[step.dataset.part]));
-        step.prepend(row);
 
-        const heading = step.querySelector("h1");
-        heading.tabIndex = -1;
+        const picture = make("span", "step-icon" + (place ? " step-icon-" + place : ""));
+        picture.append(makeIcon(place || step.dataset.icon || "choice"));
+        const words = make("div");
+        words.append(row, heading);
         if (step.dataset.review === "pending") {
-            heading.after(make("p", "review-note", "Draft: a person still has to check this step on a real console."));
+            words.append(make("p", "review-note", "Draft: a person still has to check this step on a real console."));
         }
+        const head = make("header", "step-head");
+        head.append(picture, words);
+        step.prepend(head);
     }
 
     // Turns each task's words into the label of a checkbox.
@@ -187,9 +210,16 @@
             }
             box.addEventListener("change", () => {
                 if (box.checked) state.ticks[key] = true;
-                else delete state.ticks[key];
+                else {
+                    delete state.ticks[key];
+                    if (state.done.includes(step.id)) {
+                        state.done = state.done.filter((id) => id !== step.id);
+                        drawMap(path());
+                    }
+                }
                 save();
                 hidePagerNote();
+                drawCount();
                 updateRounds(box.checked && box.closest(".round"));
             });
         });
@@ -313,6 +343,8 @@
 
     function drawMap(list) {
         const holder = byId("mapList");
+        // A different computer or answer can reveal unticked tasks.
+        const done = state.done.filter((id) => !openTasks(byId(id)).length);
         const groups = [];
         for (const step of list) {
             let group = groups.find((entry) => entry.part === step.dataset.part);
@@ -320,10 +352,10 @@
                 group = { part: step.dataset.part, list: make("ol") };
                 groups.push(group);
             }
-            const link = make("a", state.done.includes(step.id) ? "is-done" : "", step.dataset.title);
+            const link = make("a", done.includes(step.id) ? "is-done" : "", step.dataset.title);
             link.href = "#" + step.id;
             if (step === current) link.setAttribute("aria-current", "step");
-            if (state.done.includes(step.id)) link.append(make("span", "sr-only", " (done)"));
+            if (done.includes(step.id)) link.append(make("span", "sr-only", " (done)"));
             const item = make("li");
             item.append(link);
             group.list.append(item);
@@ -334,11 +366,24 @@
             const part = make("details");
             part.name = "guide-part";
             part.open = current.dataset.part === group.part;
-            const title = make("summary", members.every((step) => state.done.includes(step.id)) ? "is-done" : "", PARTS[group.part]);
+            const title = make("summary", members.every((step) => done.includes(step.id)) ? "is-done" : "");
+            title.append(make("span", "part-number", group.part), PARTS[group.part]);
             part.append(title, group.list);
             return part;
         }));
         document.querySelector(".map-restart").hidden = !state.answers.console;
+        revealCurrentStep();
+    }
+
+    function revealCurrentStep() {
+        const link = mapPanel.querySelector("[aria-current]");
+        if (!link || !mapPanel.clientHeight) return;
+        // Scroll just the list, leaving the reader's place on the page alone.
+        const panel = mapPanel.getBoundingClientRect();
+        const item = link.getBoundingClientRect();
+        if (item.top < panel.top || item.bottom > Math.min(panel.bottom, innerHeight)) {
+            mapPanel.scrollTop += item.top - panel.top - panel.height / 2;
+        }
     }
 
     function questionLeft(step) {
@@ -348,15 +393,25 @@
         return [...names].some((name) => !state.answers[name]);
     }
 
+    function drawCount() {
+        const boxes = [...current.querySelectorAll(".tick")].filter(shown);
+        const ticked = boxes.filter((box) => box.checked).length;
+        const count = byId("pagerCount");
+        count.hidden = !boxes.length;
+        count.textContent = ticked + " of " + boxes.length + " done";
+        count.classList.toggle("is-done", ticked === boxes.length);
+    }
+
     function drawPager(list) {
         const place = list.indexOf(current);
         const pager = byId("pager");
         const last = place === list.length - 1;
         pager.hidden = !state.answers.console || place === -1;
         prevButton.disabled = place <= 0;
-        nextButton.hidden = last && ("stop" in current.dataset || current.id === "ready");
+        nextButton.hidden = last;
         nextButton.textContent = last ? "Next" : "Next: " + list[place + 1]?.dataset.title;
         hidePagerNote();
+        drawCount();
 
         const outside = state.answers.console && place === -1;
         byId("detour").hidden = !outside;
@@ -435,6 +490,13 @@
             return;
         }
         wanted = null;
+        // Bookmarks and history must also stop at Wii U setup.
+        if (state.answers.console === "wiiu" && state.answers.hbc !== "yes" && !path().includes(step)) {
+            const stop = path().at(-1);
+            history.replaceState(null, "", "#" + stop.id);
+            show(stop, { focus });
+            return;
+        }
         show(step, { focus });
     }
 
@@ -503,17 +565,17 @@
         save();
 
         if (name === "console" && wanted && allowed(wanted)) {
-            const target = wanted;
-            wanted = null;
-            go(target);
+            openAddress();
             return;
         }
         wanted = null;
         if (MOVES_ON.includes(name)) {
-            const list = path();
             // "I have it now" on the Wii U page leaves that page's own path.
-            const from = list.includes(current) ? current : byId("homebrew");
-            current = from;
+            if (current.id === "wii-u") current = byId("homebrew");
+            if (!path().includes(current)) {
+                location.hash = byId("detourLink").hash;
+                return;
+            }
             next({ force: true });
             return;
         }
@@ -523,6 +585,15 @@
     function setMapOpen(open) {
         document.body.classList.toggle("map-open", open);
         mapButton.setAttribute("aria-expanded", String(open));
+        placeMap();
+        if (open) revealCurrentStep();
+    }
+
+    // On a small screen the step list hangs under the progress strip, which
+    // moves until it reaches the top of the window.
+    function placeMap() {
+        if (!document.body.classList.contains("map-open")) return;
+        mapPanel.style.setProperty("--strip-end", Math.round(byId("progress").getBoundingClientRect().bottom) + "px");
     }
 
     let onConfirm = null;
@@ -598,6 +669,20 @@
     addRounds();
     setUpTheme();
 
+    new ResizeObserver(([entry]) => {
+        document.documentElement.style.setProperty("--pager-space", entry.target.offsetHeight + 20 + "px");
+    }).observe(byId("pager"));
+
+    document.querySelector(".skip-link").addEventListener("click", (event) => {
+        event.preventDefault();
+        stepArea.focus();
+        stepArea.scrollIntoView();
+    });
+    document.addEventListener("focusin", (event) => {
+        if (document.body.classList.contains("map-open") && !mapPanel.contains(event.target)
+            && event.target !== mapButton && !confirmDialog.contains(event.target)) setMapOpen(false);
+    });
+
     document.addEventListener("click", (event) => {
         const button = event.target.closest("[data-answer]");
         if (button) {
@@ -610,17 +695,13 @@
                 "Restart", restart);
             return;
         }
-        const menu = byId("siteMenu");
-        if (menu.open && !menu.contains(event.target)) menu.open = false;
-        if (event.target.closest(".map a") && location.hash === event.target.closest("a").hash) setMapOpen(false);
+        if (event.target.closest(".map a") && location.hash === event.target.closest("a").hash) {
+            event.preventDefault();
+            show(current);
+        }
     });
     document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") return;
-        const menu = byId("siteMenu");
-        if (menu.open) {
-            menu.open = false;
-            menu.querySelector("summary").focus();
-        } else if (document.body.classList.contains("map-open")) {
+        if (event.key === "Escape" && !confirmDialog.open && document.body.classList.contains("map-open")) {
             setMapOpen(false);
             mapButton.focus();
         }
@@ -636,6 +717,8 @@
     });
     mapButton.addEventListener("click", () => setMapOpen(!document.body.classList.contains("map-open")));
     window.addEventListener("hashchange", () => openAddress());
+    window.addEventListener("scroll", placeMap, { passive: true });
+    window.addEventListener("resize", placeMap);
 
     stepArea.classList.add("is-ready");
     openAddress({ focus: false });

@@ -8,6 +8,7 @@
       data-part    the part (1 to 7) it belongs to
       data-title   its short name in the step list
       data-place   "computer" or "wii": where the reader has to be
+      data-icon    the picture beside its title, when it has no place
       data-for     the consoles that may ever see it (wii, family, wiiu, mini)
       data-when    answers it needs: fresh, tools, format, protect, cios, offline
       data-review  only on steps that change the console: "pending" until a
@@ -31,7 +32,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="../resources/img/servericon.png?v=20261128">
     <link rel="stylesheet" href="../css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="../css/guide.css?v=20261227-5">
+    <link rel="stylesheet" href="../css/guide.css?v=20261228-3">
+    <link rel="stylesheet" href="../css/header.css?v=20261228-2">
     <script>
         // Before the first paint, so a light page never flashes dark.
         try {
@@ -41,47 +43,65 @@
         } catch (error) { /* no storage: the site's dark look stays */ }
     </script>
 </head>
-<body>
+<body class="not-started">
+    <!-- Line icons, drawn by java/guide.js and the start page. -->
+    <svg class="icons" aria-hidden="true" focusable="false">
+        <symbol id="icon-wii" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="2.2"/><path d="M12 5.2v3.6M10.2 7h3.6"/><circle cx="12" cy="12" r="1.1"/><path d="M12 15.5v2.6"/></symbol>
+        <symbol id="icon-computer" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19.5h19"/></symbol>
+        <symbol id="icon-choice" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c0-4-5-3.5-5-8.5M12 14c0-4 5-3.5 5-8.5"/><path d="M4.5 7.5 7 5l2.5 2.5M14.5 7.5 17 5l2.5 2.5"/></symbol>
+        <symbol id="icon-card" viewBox="0 0 24 24"><path d="M7 3h8.5L19 6.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3.2V7"/></symbol>
+        <symbol id="icon-channel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8.5 21h7M10.5 8.8l4 2.7-4 2.7z"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.6z"/><path d="M9 11.8l2.2 2.2 4-4.2"/></symbol>
+        <symbol id="icon-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6a6 6 0 0 1 6 6"/></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.3l5.5 3.7-5.5 3.7z"/></symbol>
+        <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5c4-2.5 7 2.5 12 0v8c-5 2.5-8-2.5-12 0"/></symbol>
+    </svg>
+
     <a class="skip-link" href="#step-area">Skip to the step</a>
 
-    <header class="top">
-        <a class="brand" href="../index.html">RiftWii</a>
-        <a class="top-title" href="./">Wii Hacking Guide</a>
-        <div class="top-tools">
-            <button class="tool-button" id="themeToggle" type="button" hidden>Light mode</button>
-            <details class="site-menu" id="siteMenu">
-                <summary class="tool-button">Menu</summary>
-                <nav aria-label="RiftWii website">
-                    <a href="../index.html">Home</a>
-                    <a href="../index.html#download">Download</a>
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">Home page</span>
+                    <a class="only-in-menu" href="../index.html">Home</a>
+                    <a class="only-in-menu" href="../index.html#download">Download</a>
+                    <a href="../index.html#features">Features</a>
+                    <a href="../index.html#tutorials">Tutorials</a>
+                    <a class="only-in-menu" href="../index.html#socials">Community</a>
+                    <a class="only-in-menu" href="../index.html#credits">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
                     <a href="./" aria-current="page">Wii Hacking Guide</a>
                     <a href="../themes.html">Themes</a>
                     <a href="../apps.html">Apps</a>
                     <a href="../compatibility.html">Compatibility</a>
                     <a href="../rooms.html">Rooms</a>
-                    <a href="../index.html#features">Features</a>
-                    <a href="../index.html#tutorials">Tutorials</a>
-                    <a href="../index.html#socials">Socials</a>
-                    <a href="../index.html#credits">Credits</a>
-                </nav>
-            </details>
+                </div>
+            </nav>
+            <button class="site-tool" id="themeToggle" type="button" hidden>Light mode</button>
+            <a class="site-download" href="../index.html#download">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
         </div>
     </header>
 
-    <div class="progress" id="progress" hidden>
-        <div class="progress-row">
-            <p class="progress-text" id="progressText" role="status"></p>
-            <a class="console-chip" id="consoleChip" href="#console" hidden></a>
-            <button class="tool-button map-button" id="mapButton" type="button" aria-expanded="false" aria-controls="map">All steps</button>
-        </div>
-        <div class="progress-bar" id="progressBar" role="progressbar" aria-label="Guide progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-    </div>
-
     <div class="layout">
-        <aside class="map" id="map" aria-label="All steps">
-            <nav id="mapList" aria-label="Guide steps"></nav>
-            <button class="map-restart" type="button" data-restart hidden>Restart the guide</button>
-        </aside>
+        <div class="rail">
+            <div class="progress" id="progress" hidden>
+                <div class="progress-row">
+                    <p class="progress-text" id="progressText" role="status"></p>
+                    <a class="console-chip" id="consoleChip" href="#console" hidden></a>
+                    <button class="tool-button map-button" id="mapButton" type="button" aria-expanded="false" aria-controls="map">All steps</button>
+                </div>
+                <div class="progress-bar" id="progressBar" role="progressbar" aria-label="Guide progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+            <aside class="map" id="map" aria-label="All steps">
+                <nav id="mapList" aria-label="Guide steps"></nav>
+                <button class="map-restart" type="button" data-restart hidden>Restart the guide</button>
+            </aside>
+        </div>
 
         <main id="step-area" tabindex="-1">
             <noscript>
@@ -112,27 +132,46 @@
                 <div class="consoles" role="group" aria-labelledby="consoleQuestion">
                     <button type="button" class="console-card" data-answer="console" data-value="wii" aria-pressed="false">
                         <span class="console-photo"><img src="img/console-wii.webp" width="520" height="520" alt=""></span>
-                        <strong>Wii</strong>
-                        <span>Has GameCube controller ports under a flap.</span>
+                        <span class="console-words">
+                            <strong>Wii</strong>
+                            <span>Has GameCube controller ports under a flap.</span>
+                        </span>
                     </button>
                     <button type="button" class="console-card" data-answer="console" data-value="family" aria-pressed="false">
                         <span class="console-photo"><img src="img/console-family.svg" width="354" height="191" alt=""></span>
-                        <strong>Wii Family Edition</strong>
-                        <span>Lies flat. No GameCube ports.</span>
+                        <span class="console-words">
+                            <strong>Wii Family Edition</strong>
+                            <span>Lies flat. No GameCube ports.</span>
+                        </span>
                     </button>
                     <button type="button" class="console-card" data-answer="console" data-value="wiiu" aria-pressed="false">
                         <span class="console-photo"><img src="img/console-wiiu.webp" width="520" height="352" alt=""></span>
-                        <strong>Wii U</strong>
-                        <span>Rounded, and comes with a GamePad that has a screen.</span>
+                        <span class="console-words">
+                            <strong>Wii U</strong>
+                            <span>Rounded, and comes with a GamePad that has a screen.</span>
+                        </span>
                     </button>
                     <button type="button" class="console-card" data-answer="console" data-value="mini" aria-pressed="false">
                         <span class="console-photo"><img src="img/console-mini.webp" width="520" height="337" alt=""></span>
-                        <strong>Wii mini</strong>
-                        <span>Small, with a lid on top. No SD card slot.</span>
+                        <span class="console-words">
+                            <strong>Wii mini</strong>
+                            <span>Small, with a lid on top. No SD card slot.</span>
+                        </span>
                     </button>
                 </div>
 
-                <details class="help">
+                <div class="ahead">
+                    <h2>What you'll do</h2>
+                    <ol>
+                        <li><svg aria-hidden="true"><use href="#icon-card"/></svg><b>Prepare an SD card</b><span>Get the files and copy them over.</span></li>
+                        <li><svg aria-hidden="true"><use href="#icon-channel"/></svg><b>Homebrew Channel</b><span>Your Wii can then run apps.</span></li>
+                        <li><svg aria-hidden="true"><use href="#icon-shield"/></svg><b>Protect your Wii</b><span>Make a backup and add a rescue menu.</span></li>
+                        <li><svg aria-hidden="true"><use href="#icon-disc"/></svg><b>Add a cIOS</b><span>For games from SD or USB.</span></li>
+                        <li><svg aria-hidden="true"><use href="#icon-play"/></svg><b>Start RiftWii</b><span>Pick a game and play.</span></li>
+                    </ol>
+                </div>
+
+                <details class="term">
                     <summary>I'm not sure which one I have</summary>
                     <p>Turn the console over and read the model number on its label.</p>
                     <ul>
@@ -149,7 +188,7 @@
                 <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with Nintendo's pages on <a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/2650">Wii models</a> and <a href="https://www.nintendo.com/au/support/articles/identifying-if-a-wii-console-is-compatible-with-nintendo-gamecube-software-and-accessories">GameCube support</a>.</p>
             </section>
 
-            <section class="step grid-image" id="wii-mini" data-part="1" data-title="Wii mini" data-for="mini" data-stop>
+            <section class="step grid-image" id="wii-mini" data-icon="shield" data-part="1" data-title="Wii mini" data-for="mini" data-stop>
                 <h1>This guide doesn't cover the Wii mini</h1>
                 <div class="note note-danger">
                     <h2>Don't follow the Wii steps here</h2>
@@ -168,22 +207,26 @@
             <section class="step grid-image" id="homebrew" data-part="1" data-title="Homebrew Channel?" data-for="wii family wiiu">
                 <h1>Is the Homebrew Channel already there?</h1>
                 <p class="lead">It's the app that starts everything else. A second-hand console may already have it.</p>
-                <p data-for="wii family">Turn on your Wii and look through the channels for one called <b>The Homebrew Channel</b>. It looks like this when you open it:</p>
-                <p data-for="wiiu">Open <b>Wii Menu</b> on your Wii U and look through the channels for one called <b>The Homebrew Channel</b>. It looks like this when you open it:</p>
-                <figure class="screen">
-                    <img class="tutorial-image" src="img/hbc-empty.webp" width="817" height="480" alt="The Homebrew Channel: blue water with rising bubbles">
-                    <figcaption>The Homebrew Channel. Yours may list some apps.</figcaption>
-                </figure>
-                <div class="answers" role="group" aria-label="Is the Homebrew Channel already there?">
-                    <button type="button" class="answer" data-answer="hbc" data-value="no" aria-pressed="false">
-                        <strong>No, or I'm not sure</strong>
-                        <span data-for="wii family">We'll install it. Doing it twice does no harm.</span>
-                        <span data-for="wiiu">We'll show you where to get it for Wii U.</span>
-                    </button>
-                    <button type="button" class="answer" data-answer="hbc" data-value="yes" aria-pressed="false">
-                        <strong>Yes, I have it</strong>
-                        <span>Skip ahead to RiftWii.</span>
-                    </button>
+                <div class="split">
+                    <div>
+                        <p data-for="wii family">Turn on your Wii and look through the channels for one called <b>The Homebrew Channel</b>. It looks like this when you open it:</p>
+                        <p data-for="wiiu">Open <b>Wii Menu</b> on your Wii U and look through the channels for one called <b>The Homebrew Channel</b>. It looks like this when you open it:</p>
+                    </div>
+                    <figure class="screen">
+                        <img class="tutorial-image" src="img/hbc-empty.webp" width="817" height="480" alt="The Homebrew Channel: blue water with rising bubbles">
+                        <figcaption>The Homebrew Channel. Yours may list some apps.</figcaption>
+                    </figure>
+                    <div class="answers" role="group" aria-label="Is the Homebrew Channel already there?">
+                        <button type="button" class="answer" data-answer="hbc" data-value="no" aria-pressed="false">
+                            <strong>No, or I'm not sure</strong>
+                            <span data-for="wii family">We'll install it. Doing it twice does no harm.</span>
+                            <span data-for="wiiu">We'll show you where to get it for Wii U.</span>
+                        </button>
+                        <button type="button" class="answer" data-answer="hbc" data-value="yes" aria-pressed="false">
+                            <strong>Yes, I have it</strong>
+                            <span>Skip ahead to RiftWii.</span>
+                        </button>
+                    </div>
                 </div>
                 <details class="term">
                     <summary>What does "homebrew" mean?</summary>
@@ -192,7 +235,7 @@
                 <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with the <a href="http://hbc.hackmii.com/faq/">Homebrew Channel's own questions page</a>.</p>
             </section>
 
-            <section class="step grid-image" id="wii-u" data-part="1" data-title="Wii U setup" data-for="wiiu" data-when="no-hbc" data-stop>
+            <section class="step grid-image" id="wii-u" data-icon="shield" data-part="1" data-title="Wii U setup" data-for="wiiu" data-when="no-hbc" data-stop>
                 <h1>Get the Homebrew Channel for Wii U first</h1>
                 <p class="lead">RiftWii runs in the Wii U's Wii mode. Our own Wii U setup steps aren't ready yet.</p>
                 <div class="note note-danger">
@@ -236,7 +279,7 @@
                 <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#what-you-need">RiftWii's guide</a> and <a href="https://github.com/DacoTaco/priiloader">Priiloader</a>.</p>
             </section>
 
-            <section class="step grid-image" id="before" data-part="1" data-title="Before you begin" data-for="wii family" data-when="fresh">
+            <section class="step grid-image" id="before" data-icon="shield" data-part="1" data-title="Before you begin" data-for="wii family" data-when="fresh">
                 <h1>Before you begin</h1>
                 <p class="lead">This has low risk if you follow every step in order. These rules matter most:</p>
                 <div class="note note-danger">
@@ -680,7 +723,7 @@
 
             <!-- ============================ Part 4 ============================ -->
 
-            <section class="step grid-image" id="protect" data-part="4" data-title="How it protects you" data-for="wii family" data-when="protect">
+            <section class="step grid-image" id="protect" data-icon="shield" data-part="4" data-title="How it protects you" data-for="wii family" data-when="protect">
                 <h1>What keeps your Wii safe</h1>
                 <p class="lead">Think of these as a first aid kit. You'll probably never open it. It only works if you pack it now.</p>
                 <div class="kit">
@@ -1236,7 +1279,7 @@
 
             <!-- ============================ Part 7 ============================ -->
 
-            <section class="step grid-image" id="ready" data-part="7" data-title="You're ready" data-for="wii family wiiu">
+            <section class="step grid-image" id="ready" data-icon="flag" data-part="7" data-title="You're ready" data-for="wii family wiiu">
                 <h1>You're ready!</h1>
                 <p class="lead">Your console runs homebrew and RiftWii. Here's what you can do next.</p>
                 <div class="next-grid">
@@ -1272,6 +1315,7 @@
             <div class="pager" id="pager" hidden>
                 <p class="pager-note" id="pagerNote" role="alert" hidden></p>
                 <button class="button" id="prevButton" type="button">Previous</button>
+                <p class="pager-count" id="pagerCount" hidden></p>
                 <button class="button button-main" id="nextButton" type="button">Next</button>
             </div>
 
@@ -1292,6 +1336,48 @@
         </main>
     </div>
 
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="../index.html#download">Download</a></li>
+                        <li><a href="../index.html#features">Features</a></li>
+                        <li><a href="../index.html#tutorials">Tutorials</a></li>
+                        <li><a href="../index.html#credits">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="./">Wii Hacking Guide</a></li>
+                        <li><a href="../themes.html">Themes</a></li>
+                        <li><a href="../apps.html">Apps</a></li>
+                        <li><a href="../compatibility.html">Compatibility</a></li>
+                        <li><a href="../rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="../tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+            </div>
+        </div>
+    </footer>
+
     <dialog class="confirm" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
         <h2 id="confirmTitle"></h2>
         <p id="confirmText"></p>
@@ -1301,7 +1387,8 @@
         </form>
     </dialog>
 
-    <script src="../java/guide.js?v=20261227-3"></script>
-    <script src="../java/lightbox.js?v=20261021-6"></script>
+    <script src="../java/header.js?v=20261228-1"></script>
+    <script src="../java/guide.js?v=20261228-3"></script>
+    <script src="../java/lightbox.js?v=20261228-3"></script>
 </body>
 </html>
