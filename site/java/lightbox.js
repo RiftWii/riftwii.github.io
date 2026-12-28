@@ -122,12 +122,14 @@
 
     function limitToTwiceNaturalSize() {
         const width = shownImage.naturalWidth;
-        shownImage.style.maxWidth = width ? "min(92vw, " + width * MAX_UPSCALE + "px)" : "";
+        shownImage.style.maxWidth = width ? "min(var(--preview-width, 92vw), " + width * MAX_UPSCALE + "px)" : "";
     }
 
     function groupOf(image) {
         const root = image.closest(GROUP_SELECTOR) || document;
-        return Array.prototype.slice.call(root.querySelectorAll(OPENER_SELECTOR));
+        return Array.prototype.slice.call(root.querySelectorAll(OPENER_SELECTOR))
+            // A guide step can hold pictures meant for another console.
+            .filter((picture) => !picture.closest(".step [hidden]"));
     }
 
     function show(index) {
@@ -209,6 +211,10 @@
         }
         opener = null;
     }
+
+    window.addEventListener("hashchange", () => {
+        if (opener && opener.closest("[hidden]")) close();
+    });
 
     // Tab stays on the overlay's own visible buttons.
     function trapFocus(event) {

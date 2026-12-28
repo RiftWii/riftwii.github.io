@@ -7,6 +7,7 @@ The code is in [KakarottoCake/Riftwii](https://github.com/KakarottoCake/Riftwii)
 ## How it works
 
 - Everything the site serves is in `site/`, as plain HTML, CSS, JavaScript and images. Nothing is built or generated.
+- The bar at the top and the footer are the same on every page. There is no build step to share them, so a change to either goes into every page: the ones in `site/`, the guide and the tutorials. `site/css/header.css` styles them and `site/java/header.js` opens the menu on a phone.
 - **check** runs on every pull request, using `scripts/check_site.py`. It fails when:
   - a page links to a file in `site/` that doesn't exist;
   - a file is over 5 MB;
