@@ -3000,7 +3000,7 @@ html body .page-content {
 
 .compatibility-page .compat-filter {
     display: flex;
-    flex: 1 1 160px;
+    flex: 1 1 14rem;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
@@ -3407,7 +3407,7 @@ html body .page-content {
     display: grid;
     gap: 12px;
     margin-top: 14px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
 }
 
 .apps-page .apps-filters .compat-filter {
@@ -3416,10 +3416,6 @@ html body .page-content {
 }
 
 @media (max-width: 600px) {
-    .apps-page .compat-filters.apps-filters {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .apps-page .apps-filters .compat-filter:last-child {
         grid-column: 1 / -1;
     }
@@ -4070,7 +4066,7 @@ body.catalogue .compat-filter label {
 @media (max-width: 600px) {
     .compatibility-page .compat-filters {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     }
 
     .compatibility-page .compat-filter {
@@ -4079,6 +4075,12 @@ body.catalogue .compat-filter label {
 
     .compatibility-page .compat-filter:first-child {
         grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 360px) {
+    #compatSearch::placeholder {
+        font-size: 0.875rem;
     }
 }
 

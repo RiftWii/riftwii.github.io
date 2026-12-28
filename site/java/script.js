@@ -1464,6 +1464,29 @@ if (motionToggle) {
 }
 
 
+// A link below the list may have been followed before the cards pushed it down.
+function keepListAnchor(loading, anchors) {
+    const input = new AbortController();
+    let hash = location.hash;
+    for (const event of ["pointerdown", "wheel", "touchstart", "keydown"]) {
+        window.addEventListener(event, () => { hash = ""; }, { signal: input.signal, passive: true });
+    }
+    window.addEventListener("hashchange", () => { hash = location.hash; }, { signal: input.signal });
+    loading.finally(() => {
+        function align() {
+            if (hash === location.hash && anchors.includes(hash)) {
+                document.getElementById(hash.slice(1)).scrollIntoView({ behavior: "instant" });
+            }
+        }
+        align();
+        // Chrome measures the last content-visibility: auto cards after scrolling.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            align();
+            input.abort();
+        }));
+    });
+}
+
 function showListError(container, message, retry) {
     const button = document.createElement("button");
     button.type = "button";
@@ -1643,7 +1666,7 @@ function addClearButton(count, search, clearFilters) {
     }
 
     function loadThemes() {
-        fetch(themesJsonUrl, { cache: "no-cache" })
+        return fetch(themesJsonUrl, { cache: "no-cache" })
             .then((response) => {
                 if (!response.ok) throw new Error(response.status);
                 return response.json();
@@ -1666,7 +1689,7 @@ function addClearButton(count, search, clearFilters) {
     }
 
     music.addEventListener("change", render);
-    loadThemes();
+    keepListAnchor(loadThemes(), ["#install", "#make"]);
 
     search.addEventListener("input", render);
 })();
@@ -1870,7 +1893,7 @@ function addClearButton(count, search, clearFilters) {
     window.addEventListener("hashchange", () => {
         if (!location.hash || /^#(list|riftplay)(\?|$)|^#q=/.test(location.hash)) loadGames();
     });
-    loadGames();
+    keepListAnchor(loadGames(), ["#report"]);
 })();
 
 
@@ -1917,6 +1940,7 @@ function addClearButton(count, search, clearFilters) {
     let apps = [];
     let category = "all";
     let loadedOk = false;
+    let lastCard = null;
 
     function el(tag, className, text) {
         const node = document.createElement(tag);
@@ -2000,6 +2024,8 @@ function addClearButton(count, search, clearFilters) {
     function card(app) {
         const a = el("a", "app-card");
         a.href = "#" + encodeURIComponent(app.id);
+        // Offscreen cards skip layout, so their children may not supply a link name.
+        a.setAttribute("aria-label", app.name + " by " + (app.author || "unknown"));
         a.appendChild(icon(app, false));
         const body = el("span", "app-card-body");
         body.appendChild(el("span", "app-name", app.name));
@@ -2085,6 +2111,7 @@ function addClearButton(count, search, clearFilters) {
         detailEl.textContent = "";
         const back = el("a", "app-back", "‹ All apps");
         back.href = "#apps";
+        back.addEventListener("click", () => { lastCard = null; });
         detailEl.appendChild(back);
 
         const app = apps.find((a) => a.id === id);
@@ -2167,16 +2194,20 @@ function addClearButton(count, search, clearFilters) {
             id = "";
         }
         if (id && !pageAnchors.includes(id)) {
+            lastCard = document.activeElement.closest(".app-card");
             document.title = (apps.find((a) => a.id === id) || { name: "App" }).name + " - RiftWii";
             renderDetail(id);
             listView.hidden = true;
             detailEl.hidden = false;
             // Use the section's scroll margin so the phone menu clears the back link.
             document.getElementById("apps").scrollIntoView({ behavior: "instant" });
+            if (lastCard) detailEl.querySelector(".app-back").focus({ preventScroll: true });
         } else {
             document.title = "Apps - RiftWii";
             detailEl.hidden = true;
             listView.hidden = false;
+            if (!id || id === "apps") lastCard?.focus({ preventScroll: true });
+            lastCard = null;
         }
     }
 
@@ -2221,5 +2252,5 @@ function addClearButton(count, search, clearFilters) {
     controlsEl.addEventListener("change", renderList);
     sortEl.addEventListener("change", renderList);
     window.addEventListener("hashchange", route);
-    load();
+    keepListAnchor(load(), ["#install"]);
 })();
