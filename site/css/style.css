@@ -16,7 +16,9 @@ img {
     box-sizing: border-box;
 }
 
-html:not(:has(body.reduced-motion)) {
+/* Only once the page is complete: a smooth scroll to a link's section that began
+   on a half-built page could carry on past it, down to the footer. */
+html:has(body.settled:not(.reduced-motion)) {
     scroll-behavior: smooth;
 }
 
@@ -189,7 +191,7 @@ body {
     position: relative;
     z-index: 10;
     min-height: 100vh;
-    padding: 0 clamp(12px, 3vw, 40px) 20px;
+    padding: 0 24px 20px;
 }
 
 .hero {
@@ -1004,7 +1006,7 @@ body.loaded .delayed-content {
 }
 
 .content-shell {
-    width: min(1120px, 100%);
+    width: min(1200px, 100%);
     margin: 0 auto;
     padding: 12px 0;
 }
@@ -2606,6 +2608,12 @@ html body .page-content {
     overflow-x: clip;
 }
 
+@media (max-width: 900px) {
+    .page-content {
+        padding-inline: 12px;
+    }
+}
+
 /* ------------------------------------------------------------------
    Phone and tablet typography and spacing (900px and below)
 
@@ -3135,7 +3143,7 @@ html body .page-content {
 @media (max-width: 900px) {
     html body .hero,
     html body.loaded .hero {
-        padding-top: 10px !important;
+        padding-top: 30px !important;
         padding-bottom: 0 !important;
     }
 

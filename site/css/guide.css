@@ -288,7 +288,7 @@ body .site-header {
 .layout {
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
-    width: min(78rem, 100% - 3rem);
+    width: min(1200px, 100% - 3rem);
     margin-inline: auto;
     align-items: start;
     gap: 1.5rem;

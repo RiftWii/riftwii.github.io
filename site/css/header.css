@@ -347,6 +347,27 @@ html {
     }
 }
 
+@media (max-width: 370px) {
+    .site-header-bar {
+        gap: 0.4rem;
+        width: calc(100% - 1rem);
+    }
+
+    .site-logo {
+        font-size: 1.3rem;
+    }
+
+    .site-download,
+    .site-tool {
+        padding: 0 0.65rem;
+        font-size: 0.9rem;
+    }
+
+    .site-menu-button {
+        gap: 0.5rem;
+    }
+}
+
 /* ---- Footer ---- */
 
 .site-footer {

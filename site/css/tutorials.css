@@ -24,7 +24,7 @@ body {
 }
 
 main {
-    width: min(68rem, 90%);
+    width: min(1200px, 100% - 3rem);
     margin: auto;
 }
 
@@ -62,8 +62,8 @@ article nav strong {
 
 article {
     display: grid;
-    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
-    column-gap: 6%;
+    grid-template-columns: 16rem minmax(0, 48rem);
+    column-gap: 5rem;
     padding: clamp(2rem, 5vw, 4rem) 0;
 }
 
@@ -181,7 +181,17 @@ article footer {
     border-bottom: 0;
 }
 
+@media (max-width: 62rem) {
+    article {
+        column-gap: 2.5rem;
+    }
+}
+
 @media (max-width: 50rem) {
+    main {
+        width: calc(100% - 2.2rem);
+    }
+
     article {
         display: block;
     }

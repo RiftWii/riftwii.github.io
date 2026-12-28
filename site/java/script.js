@@ -3,6 +3,8 @@
 
 // Leave section links and Back/Forward scroll restoration to the browser.
 const initialHash = location.hash;
+// Smooth scrolling starts here (css/style.css says why).
+window.addEventListener("load", () => document.fonts.ready.then(() => document.body.classList.add("settled")));
 let updateOrbitMotion;
 
 const starsContainer = document.getElementById("stars");
@@ -245,6 +247,7 @@ if (riftwii) {
 }
 
 
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const revealBoxes = [...document.querySelectorAll(".reveal-box")];
 
 const revealObserver = new IntersectionObserver(
@@ -1411,7 +1414,7 @@ if (["#tutorials", "#socials", "#credits"].includes(initialHash)) {
     for (const event of ["pointerdown", "wheel", "touchstart", "keydown", "hashchange"]) {
         window.addEventListener(event, () => input.abort(), { signal: input.signal, passive: true });
     }
-    Promise.all([featuresReady, tutorialsReady, creditsReady]).then(() => {
+    Promise.all([featuresReady, tutorialsReady, creditsReady, document.fonts.ready]).then(() => {
         if (!input.signal.aborted && location.hash === initialHash) {
             document.getElementById(initialHash.slice(1))?.scrollIntoView({ behavior: "instant" });
         }
