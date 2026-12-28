@@ -1,21 +1,12 @@
 /* SPDX-FileCopyrightText: 2026 RiftWii contributors */
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
-/* The Wii Hacking Guide. It has the site's font, night sky and panels, but not
-   style.css: the moving sky there is 4 MB of pictures, too much for someone
-   reading this on a phone next to their Wii. Here the sky is one still picture.
-   Every color is a variable, so light mode is one block. */
-
-@font-face {
-    font-family: "Rounded";
-    src: url("../resources/fonts/rounded.ttf") format("truetype");
-    font-display: swap;
-}
+/* The Wii Hacking Guide. The font, the sky, the bar and the footer come from
+   header.css. Every color is a variable, so light mode is one block. */
 
 :root {
     color-scheme: dark;
-    --page: #050a26;
-    --sky: linear-gradient(rgba(5, 10, 38, 0.25), rgba(5, 10, 38, 0.6)), url("../guide/img/sky.webp") center / cover;
+    --page: #02051c;
     --panel: #081633;
     --panel-raised: #10264d;
     --panel-hover: #173463;
@@ -110,13 +101,13 @@ body {
     overflow-wrap: break-word;
 }
 
-/* Its own layer, because a fixed background picture stutters on phones. */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
+/* Light mode has its own background instead of the night sky. */
+[data-theme="light"] .background {
     background: var(--sky);
+}
+
+[data-theme="light"] .background > * {
+    display: none;
 }
 
 a {
@@ -1158,7 +1149,7 @@ figure {
     margin-top: 1rem;
 }
 
-.not-started #console > :is(.help, .sources, .resume),
+.not-started #console > :is(.help, .term, .sources, .resume),
 .ahead {
     background: var(--panel);
 }

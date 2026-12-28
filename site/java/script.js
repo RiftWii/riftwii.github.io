@@ -7,32 +7,6 @@ const initialHash = location.hash;
 window.addEventListener("load", () => document.fonts.ready.then(() => document.body.classList.add("settled")));
 let updateOrbitMotion;
 
-const starsContainer = document.getElementById("stars");
-
-if (starsContainer) {
-    const starCount = 90;
-
-    for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("span");
-        star.classList.add("star");
-
-        const size = Math.random() * 1.6 + 0.6;
-        const left = Math.random() * 100;
-        const top = Math.random() * 100;
-        const duration = Math.random() * 4 + 2;
-        const delay = Math.random() * 6;
-
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        star.style.left = left + "%";
-        star.style.top = top + "%";
-        star.style.animationDuration = duration + "s";
-        star.style.animationDelay = "-" + delay + "s";
-
-        starsContainer.appendChild(star);
-    }
-}
-
 const riftwii = document.querySelector(".riftwii");
 
 if (riftwii) {
@@ -266,6 +240,11 @@ const revealObserver = new IntersectionObserver(
 );
 
 function startBoxReveals() {
+    if (document.documentElement.classList.contains("from-site")) {
+        // Someone already on the site gets the page as it is, not its entrance.
+        revealBoxes.filter((box) => box.getBoundingClientRect().top < window.innerHeight)
+            .forEach((box) => box.classList.add("at-once", "box-visible"));
+    }
     revealBoxes.forEach((box) => revealObserver.observe(box));
 
     const heroIntro = document.querySelector(".hero-intro");
@@ -286,20 +265,7 @@ async function loadLatestRelease() {
     }
 
     try {
-        const response = await fetch(
-            "https://api.github.com/repos/KakarottoCake/Riftwii/releases/latest",
-            {
-                headers: {
-                    "Accept": "application/vnd.github+json"
-                }
-            }
-        );
-
-        if (!response.ok) {
-            throw new Error("GitHub release request failed");
-        }
-
-        const release = await response.json();
+        const release = await newestRelease();
 
         latestVersion.textContent =
             release.name || release.tag_name;
@@ -399,9 +365,7 @@ function tutorialRelativeUrl(filename) {
 }
 
 async function scanTutorialJson() {
-    const response = await fetch("tutorials.json?v=20261227-5", {
-        cache: "no-store"
-    });
+    const response = await fetch("tutorials.json?v=20261227-5");
 
     if (!response.ok) {
         throw new Error("tutorials.json unavailable");
@@ -842,7 +806,7 @@ function makeFeatureGroup(section) {
 async function loadFeaturesMarkdown() {
     if (!featuresGrid || !featuresToggle) return;
     try {
-        const response = await fetch("features.md?v=20261227-6", { cache: "no-store" });
+        const response = await fetch("features.md?v=20261227-6");
         if (!response.ok) throw new Error("Features unavailable");
         const sections = parseFeaturesMarkdown(await response.text());
         if (!sections.length) throw new Error("Empty feature list");
@@ -1338,13 +1302,7 @@ async function loadCreditsMarkdown() {
     try {
 
         const response =
-            await fetch(
-                "credits.md?v=20261227-5",
-                {
-                    cache:
-                        "no-store"
-                }
-            );
+            await fetch("credits.md?v=20261227-5");
 
 
         if (!response.ok) {
@@ -1422,49 +1380,10 @@ if (["#tutorials", "#socials", "#credits"].includes(initialHash)) {
     });
 }
 
-const motionToggle = document.getElementById("motionToggle");
-
-function updateMotionToggle() {
-    if (!motionToggle) {
-        return;
-    }
-
-    const reduced =
-        document.body.classList.contains("reduced-motion");
-
-    motionToggle.textContent = reduced
-        ? "Animations: Off"
-        : "Animations: On";
-
-    motionToggle.setAttribute(
-        "aria-pressed",
-        String(!reduced)
-    );
-}
-
-function setReducedMotion(enabled) {
-    document.body.classList.toggle(
-        "reduced-motion",
-        enabled
-    );
-
+// The Animations button in the footer (java/header.js).
+document.addEventListener("motionchange", () => {
     if (updateOrbitMotion) updateOrbitMotion();
-    updateMotionToggle();
-}
-
-// Start with animations off when the device asks for less motion; the button
-// in the footer can still turn them on.
-setReducedMotion(reducedMotionQuery.matches);
-reducedMotionQuery.addEventListener("change", (event) => setReducedMotion(event.matches));
-
-if (motionToggle) {
-    motionToggle.addEventListener("click", () => {
-        const reduced =
-            document.body.classList.contains("reduced-motion");
-
-        setReducedMotion(!reduced);
-    });
-}
+});
 
 
 // A link below the list may have been followed before the cards pushed it down.
@@ -1669,7 +1588,7 @@ function addClearButton(count, search, clearFilters) {
     }
 
     function loadThemes() {
-        return fetch(themesJsonUrl, { cache: "no-cache" })
+        return fetch(themesJsonUrl)
             .then((response) => {
                 if (!response.ok) throw new Error(response.status);
                 return response.json();
@@ -1875,7 +1794,7 @@ function addClearButton(count, search, clearFilters) {
         list.replaceChildren();
         if (mode === "list" || multiplayer) document.getElementById("list").scrollIntoView();
         try {
-            const response = await fetch(multiplayer ? "riftplay.json" : dataJsonUrl, { cache: "no-cache" });
+            const response = await fetch(multiplayer ? "riftplay.json" : dataJsonUrl);
             if (!response.ok) throw new Error(response.status);
             const data = await response.json();
             if (current !== request) return;
@@ -2223,7 +2142,7 @@ function addClearButton(count, search, clearFilters) {
 
     async function load() {
         try {
-            const response = await fetch(appsJsonUrl, { cache: "no-cache" });
+            const response = await fetch(appsJsonUrl);
             if (!response.ok) throw new Error("HTTP " + response.status);
             const data = await response.json();
             if (!data || !Array.isArray(data.apps)) throw new Error("bad list");
