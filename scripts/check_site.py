@@ -8,9 +8,14 @@
 Fails when a page links to a file inside the site that does not exist, when a
 file is larger than 5 MB, or when a file's type is not one the site serves.
 Links to other sites, mailto: and in-page anchors are not followed.
+
+It also fails while a step of the Wii Hacking Guide that changes the reader's
+console has not been checked by a person. Such a step has a data-review
+attribute: "pending", or the reviewer and the day, "Name, YYYY-MM-DD".
 """
 import html.parser
 import pathlib
+import re
 import sys
 import urllib.parse
 
@@ -20,17 +25,21 @@ SERVED = {
     ".gif", ".webp", ".ico", ".ttf", ".otf", ".woff", ".woff2", ".mp4", ".webm", ".ogg", ".mp3",
 }
 IGNORED = {".nojekyll", "CNAME"}
+REVIEWED = re.compile(r"\S.*, 20\d\d-\d\d-\d\d")
 
 
 class Links(html.parser.HTMLParser):
     def __init__(self):
         super().__init__()
         self.found = []
+        self.unreviewed = []
 
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
             if name in ("href", "src") and value:
                 self.found.append((self.getpos()[0], value))
+            if name == "data-review" and not REVIEWED.fullmatch(value or ""):
+                self.unreviewed.append((self.getpos()[0], dict(attrs).get("id", tag)))
 
 
 def local_target(page, ref, root):
@@ -72,6 +81,10 @@ def main():
         if file.suffix.lower() == ".html":
             parser = Links()
             parser.feed(file.read_text(encoding="utf-8", errors="replace"))
+            for line, step in parser.unreviewed:
+                print(f"::error file=site/{rel},line={line}::the step \"{step}\" changes the console and no person "
+                      f"has checked it yet: set data-review to \"Name, YYYY-MM-DD\" once someone has.")
+                errors += 1
             for line, ref in parser.found:
                 target = local_target(file, ref, root)
                 if target is None:

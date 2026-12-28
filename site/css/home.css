@@ -79,6 +79,19 @@
     text-underline-offset: 4px;
 }
 
+/* The way in for someone whose Wii has no homebrew yet: a real button beside
+   Download, outlined so Download stays the first choice. */
+.hero-actions .download-button.hero-guide:not(.hero-primary) {
+    border-color: #8feaff;
+    background: rgba(8, 19, 50, 0.72);
+    color: #eafdff;
+    text-decoration: none;
+}
+
+.hero-actions .download-button.hero-guide:is(:hover, :focus-visible) {
+    background: #103858;
+}
+
 .hero-stack .hero-pitch .hero-note {
     margin-top: 18px;
     color: #cadbf8;
@@ -242,6 +255,14 @@
     margin-top: 0;
     min-height: 50px;
     padding: 12px 28px;
+}
+
+.guide-row {
+    margin-top: 14px;
+}
+
+.guide-row .download-button {
+    border-color: #8feaff;
 }
 
 .content-box .release-needs {
