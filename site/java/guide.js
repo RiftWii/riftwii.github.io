@@ -152,7 +152,23 @@
         return element;
     }
 
+    // One of the icons at the top of the page.
+    function makeIcon(name) {
+        const space = "http://www.w3.org/2000/svg";
+        const icon = document.createElementNS(space, "svg");
+        const use = document.createElementNS(space, "use");
+        use.setAttribute("href", "#icon-" + name);
+        icon.setAttribute("aria-hidden", "true");
+        icon.append(use);
+        return icon;
+    }
+
     function addHeadings(step) {
+        const heading = step.querySelector("h1");
+        heading.tabIndex = -1;
+        // The start page has its own title.
+        if (step.id === "console") return;
+
         const row = make("p", "step-meta");
         const place = step.dataset.place;
         if (place) {
@@ -160,13 +176,17 @@
         }
         if ("optional" in step.dataset) row.append(make("span", "place place-optional", "Optional"));
         row.append(make("span", "part-name", "Part " + step.dataset.part + ": " + PARTS[step.dataset.part]));
-        step.prepend(row);
 
-        const heading = step.querySelector("h1");
-        heading.tabIndex = -1;
+        const picture = make("span", "step-icon" + (place ? " step-icon-" + place : ""));
+        picture.append(makeIcon(place || step.dataset.icon || "choice"));
+        const words = make("div");
+        words.append(row, heading);
         if (step.dataset.review === "pending") {
-            heading.after(make("p", "review-note", "Draft: a person still has to check this step on a real console."));
+            words.append(make("p", "review-note", "Draft: a person still has to check this step on a real console."));
         }
+        const head = make("header", "step-head");
+        head.append(picture, words);
+        step.prepend(head);
     }
 
     // Turns each task's words into the label of a checkbox.
@@ -190,6 +210,7 @@
                 else delete state.ticks[key];
                 save();
                 hidePagerNote();
+                drawCount();
                 updateRounds(box.checked && box.closest(".round"));
             });
         });
@@ -334,7 +355,8 @@
             const part = make("details");
             part.name = "guide-part";
             part.open = current.dataset.part === group.part;
-            const title = make("summary", members.every((step) => state.done.includes(step.id)) ? "is-done" : "", PARTS[group.part]);
+            const title = make("summary", members.every((step) => state.done.includes(step.id)) ? "is-done" : "");
+            title.append(make("span", "part-number", group.part), PARTS[group.part]);
             part.append(title, group.list);
             return part;
         }));
@@ -348,6 +370,15 @@
         return [...names].some((name) => !state.answers[name]);
     }
 
+    function drawCount() {
+        const boxes = [...current.querySelectorAll(".tick")].filter(shown);
+        const ticked = boxes.filter((box) => box.checked).length;
+        const count = byId("pagerCount");
+        count.hidden = !boxes.length;
+        count.textContent = ticked + " of " + boxes.length + " done";
+        count.classList.toggle("is-done", ticked === boxes.length);
+    }
+
     function drawPager(list) {
         const place = list.indexOf(current);
         const pager = byId("pager");
@@ -357,6 +388,7 @@
         nextButton.hidden = last && ("stop" in current.dataset || current.id === "ready");
         nextButton.textContent = last ? "Next" : "Next: " + list[place + 1]?.dataset.title;
         hidePagerNote();
+        drawCount();
 
         const outside = state.answers.console && place === -1;
         byId("detour").hidden = !outside;
@@ -523,6 +555,14 @@
     function setMapOpen(open) {
         document.body.classList.toggle("map-open", open);
         mapButton.setAttribute("aria-expanded", String(open));
+        placeMap();
+    }
+
+    // On a small screen the step list hangs under the progress strip, which
+    // moves until it reaches the top of the window.
+    function placeMap() {
+        if (!document.body.classList.contains("map-open")) return;
+        mapPanel.style.setProperty("--strip-end", Math.round(byId("progress").getBoundingClientRect().bottom) + "px");
     }
 
     let onConfirm = null;
@@ -636,6 +676,8 @@
     });
     mapButton.addEventListener("click", () => setMapOpen(!document.body.classList.contains("map-open")));
     window.addEventListener("hashchange", () => openAddress());
+    window.addEventListener("scroll", placeMap, { passive: true });
+    window.addEventListener("resize", placeMap);
 
     stepArea.classList.add("is-ready");
     openAddress({ focus: false });

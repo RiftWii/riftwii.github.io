@@ -257,14 +257,6 @@
     padding: 12px 28px;
 }
 
-.guide-row {
-    margin-top: 14px;
-}
-
-.guide-row .download-button {
-    border-color: #8feaff;
-}
-
 .content-box .release-needs {
     margin-top: 18px;
     font-size: 0.94rem;
@@ -286,6 +278,10 @@
 
 .side-flip .side-text {
     order: 2;
+}
+
+.side-text h2 {
+    text-wrap: balance;
 }
 
 .side-picture img {

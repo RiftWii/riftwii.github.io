@@ -248,9 +248,9 @@ if (riftwii) {
 const tbar = document.getElementById("tbar");
 const tbarToggle = document.getElementById("tbarToggle");
 const navLinks = [...document.querySelectorAll(".tbar-links a[data-section]")];
-const sections = ["home", "download", "themes", "apps", "compatibility", "features", "tutorials", "socials", "credits"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
+// The home page's blocks that have a link in the menu, in the page's order.
+const sections = [...document.querySelectorAll("main > section[id]")]
+    .filter((section) => navLinks.some((link) => link.dataset.section === section.id));
 
 function setActiveSection(sectionId) {
     // The Themes page has no sections (its links go to the home page), and

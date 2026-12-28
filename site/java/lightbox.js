@@ -9,8 +9,11 @@
 (function () {
     "use strict";
 
-    // Which pictures open in the overlay. Logos, icons and avatars are not here.
-    const OPENER_SELECTOR = ".grid-image img, img.tutorial-image, .theme-preview img";
+    // Which pictures open in the overlay. Logos, icons and avatars are not here,
+    // and neither is a picture inside a button or a link: a click on it has to
+    // do what the button does.
+    const CONTROLS = ":is(button, a, label, summary)";
+    const OPENER_SELECTOR = ":is(.grid-image img, img.tutorial-image, .theme-preview img):not(" + CONTROLS + " img)";
     // The element whose pictures form one group; a tutorial page is one group.
     const GROUP_SELECTOR = ".grid-image, .theme-grid";
     // Alt text that says nothing is not shown as a caption.
