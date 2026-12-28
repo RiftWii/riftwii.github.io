@@ -326,6 +326,14 @@ if (navMenuButton) {
         setNavOpen(!isNavOpen());
     });
 
+    document.addEventListener("focusin", (event) => {
+        if (tbar.contains(event.target)) {
+            document.body.classList.remove("nav-hidden");
+        } else if (isNavOpen()) {
+            setNavOpen(false);
+        }
+    });
+
     document.addEventListener("click", (event) => {
         if (isNavOpen() && !tbar.contains(event.target)) {
             setNavOpen(false);
@@ -1622,6 +1630,29 @@ if (motionToggle) {
 }
 
 
+// A link below the list may have been followed before the cards pushed it down.
+function keepListAnchor(loading, anchors) {
+    const input = new AbortController();
+    let hash = location.hash;
+    for (const event of ["pointerdown", "wheel", "touchstart", "keydown"]) {
+        window.addEventListener(event, () => { hash = ""; }, { signal: input.signal, passive: true });
+    }
+    window.addEventListener("hashchange", () => { hash = location.hash; }, { signal: input.signal });
+    loading.finally(() => {
+        function align() {
+            if (hash === location.hash && anchors.includes(hash)) {
+                document.getElementById(hash.slice(1)).scrollIntoView({ behavior: "instant" });
+            }
+        }
+        align();
+        // Chrome measures the last content-visibility: auto cards after scrolling.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            align();
+            input.abort();
+        }));
+    });
+}
+
 function showListError(container, message, retry) {
     const button = document.createElement("button");
     button.type = "button";
@@ -1801,7 +1832,7 @@ function addClearButton(count, search, clearFilters) {
     }
 
     function loadThemes() {
-        fetch(themesJsonUrl, { cache: "no-cache" })
+        return fetch(themesJsonUrl, { cache: "no-cache" })
             .then((response) => {
                 if (!response.ok) throw new Error(response.status);
                 return response.json();
@@ -1824,7 +1855,7 @@ function addClearButton(count, search, clearFilters) {
     }
 
     music.addEventListener("change", render);
-    loadThemes();
+    keepListAnchor(loadThemes(), ["#install", "#make"]);
 
     search.addEventListener("input", render);
 })();
@@ -2028,7 +2059,7 @@ function addClearButton(count, search, clearFilters) {
     window.addEventListener("hashchange", () => {
         if (!location.hash || /^#(list|riftplay)(\?|$)|^#q=/.test(location.hash)) loadGames();
     });
-    loadGames();
+    keepListAnchor(loadGames(), ["#report"]);
 })();
 
 
@@ -2075,6 +2106,7 @@ function addClearButton(count, search, clearFilters) {
     let apps = [];
     let category = "all";
     let loadedOk = false;
+    let lastCard = null;
 
     function el(tag, className, text) {
         const node = document.createElement(tag);
@@ -2158,6 +2190,8 @@ function addClearButton(count, search, clearFilters) {
     function card(app) {
         const a = el("a", "app-card");
         a.href = "#" + encodeURIComponent(app.id);
+        // Offscreen cards skip layout, so their children may not supply a link name.
+        a.setAttribute("aria-label", app.name + " by " + (app.author || "unknown"));
         a.appendChild(icon(app, false));
         const body = el("span", "app-card-body");
         body.appendChild(el("span", "app-name", app.name));
@@ -2243,6 +2277,7 @@ function addClearButton(count, search, clearFilters) {
         detailEl.textContent = "";
         const back = el("a", "app-back", "‹ All apps");
         back.href = "#apps";
+        back.addEventListener("click", () => { lastCard = null; });
         detailEl.appendChild(back);
 
         const app = apps.find((a) => a.id === id);
@@ -2325,16 +2360,20 @@ function addClearButton(count, search, clearFilters) {
             id = "";
         }
         if (id && !pageAnchors.includes(id)) {
+            lastCard = document.activeElement.closest(".app-card");
             document.title = (apps.find((a) => a.id === id) || { name: "App" }).name + " - RiftWii";
             renderDetail(id);
             listView.hidden = true;
             detailEl.hidden = false;
             // Use the section's scroll margin so the phone menu clears the back link.
             document.getElementById("apps").scrollIntoView({ behavior: "instant" });
+            if (lastCard) detailEl.querySelector(".app-back").focus({ preventScroll: true });
         } else {
             document.title = "Apps - RiftWii";
             detailEl.hidden = true;
             listView.hidden = false;
+            if (!id || id === "apps") lastCard?.focus({ preventScroll: true });
+            lastCard = null;
         }
     }
 
@@ -2379,18 +2418,15 @@ function addClearButton(count, search, clearFilters) {
     controlsEl.addEventListener("change", renderList);
     sortEl.addEventListener("change", renderList);
     window.addEventListener("hashchange", route);
-    load();
+    keepListAnchor(load(), ["#install"]);
 })();
 
 // The side bar stops at the footer (above 900px wide). The bar is fixed and
 // centred in the window, so at the bottom of a page it sat on top of the
 // footer. While the footer is coming into view the bar is moved up with the page
 // so its bottom edge stays a small gap above the footer's top edge, like a
-// sticky sidebar at the end of a page; it keeps its size, and returns to its
-// normal fixed place when the page scrolls back up. It only sets one CSS
-// variable on the bar, --tbar-shift (its upward offset), and clears it when the
-// footer is out of the way. It runs from the scroll event, which the browser
-// already fires once per frame, so the bar never lags behind the page.
+// sticky sidebar at the end of a page. Limit its height before shifting it
+// so the first links stay reachable even in a short window.
 (function () {
     "use strict";
 
@@ -2407,14 +2443,18 @@ function addClearButton(count, search, clearFilters) {
     function fit() {
         if (!desktop.matches || document.body.classList.contains("tbar-collapsed")) {
             bar.style.removeProperty("--tbar-shift");
+            bar.style.removeProperty("--tbar-limit");
             return;
         }
 
-        // The bar's height is not affected by the shift, and its fixed position
-        // centres it, so its bottom edge without the shift is known.
         const viewport = window.innerHeight;
-        const naturalBottom = (viewport + bar.offsetHeight) / 2;
         const limit = footer.getBoundingClientRect().top - GAP;
+        if (limit < viewport - 12) {
+            bar.style.setProperty("--tbar-limit", (limit - 12) + "px");
+        } else {
+            bar.style.removeProperty("--tbar-limit");
+        }
+        const naturalBottom = (viewport + bar.offsetHeight) / 2;
         const shift = Math.min(0, limit - naturalBottom);
 
         if (shift < 0) {
@@ -2427,6 +2467,7 @@ function addClearButton(count, search, clearFilters) {
     window.addEventListener("scroll", fit, { passive: true });
     window.addEventListener("resize", fit);
     window.addEventListener("load", fit);
+    tbarToggle?.addEventListener("click", fit);
     desktop.addEventListener("change", fit);
     // The footer also moves when the page above it changes height (a long list
     // drawing its rows) without any scrolling.

@@ -3533,6 +3533,10 @@ body.reduced-motion .tutorial-list {
         transition-delay: 0s !important;
     }
 
+    html body.reduced-motion .tbar-links {
+        transition: none !important;
+    }
+
     html body .tbar-links a,
     html body .tbar-motion-toggle {
         display: flex !important;
@@ -4020,7 +4024,7 @@ html body .page-content {
 
 .compatibility-page .compat-filter {
     display: flex;
-    flex: 1 1 160px;
+    flex: 1 1 14rem;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
@@ -4497,7 +4501,7 @@ html body .page-content {
     display: grid;
     gap: 12px;
     margin-top: 14px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
 }
 
 .apps-page .apps-filters .compat-filter {
@@ -4506,10 +4510,6 @@ html body .page-content {
 }
 
 @media (max-width: 600px) {
-    .apps-page .compat-filters.apps-filters {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .apps-page .apps-filters .compat-filter:last-child {
         grid-column: 1 / -1;
     }
@@ -4784,10 +4784,17 @@ html body .page-content {
 
 /* The side bar stops at the footer (above 900px wide): script.js sets
    --tbar-shift, an upward offset, only while the footer is coming into view.
-   The bar keeps its size and moves up with the page, like a sticky sidebar. */
+   If the footer leaves too little space, the links scroll inside the bar. */
 @media (min-width: 901px) {
     html body #tbar.tbar {
         margin-top: var(--tbar-shift, 0px) !important;
+        max-height: var(--tbar-limit, calc(100dvh - 24px)) !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    html body .tbar-links {
+        overflow-y: auto;
     }
 }
 
@@ -5182,7 +5189,7 @@ body.catalogue .compat-filter label {
 @media (max-width: 600px) {
     .compatibility-page .compat-filters {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     }
 
     .compatibility-page .compat-filter {
@@ -5191,6 +5198,12 @@ body.catalogue .compat-filter label {
 
     .compatibility-page .compat-filter:first-child {
         grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 360px) {
+    #compatSearch::placeholder {
+        font-size: 0.875rem;
     }
 }
 
