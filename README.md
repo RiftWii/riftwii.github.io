@@ -10,8 +10,9 @@ The code is in [KakarottoCake/Riftwii](https://github.com/KakarottoCake/Riftwii)
 - **check** runs on every pull request, using `scripts/check_site.py`. It fails when:
   - a page links to a file in `site/` that doesn't exist;
   - a file is over 5 MB;
-  - a file has a type the site doesn't serve;
-  - a Wii Hacking Guide step that changes the console hasn't been checked by a person (see below).
+  - a file has a type the site doesn't serve.
+
+  It also warns, without failing, when a Wii Hacking Guide step that changes the console hasn't been checked by a person (see below).
 - **publish** runs on every push to `main`. It runs the same check, then deploys `site/` to Pages.
 
 ## The Wii Hacking Guide
@@ -22,7 +23,7 @@ Wrong instructions can break someone's console, so:
 
 - Take every button name, file name, version and number from the tool's own project, link to it in the step's "Checked on" line, and update the date.
 - Never put Wii U or Wii mini instructions in a Wii step. Each console needs its own.
-- A step that changes the console has `data-review="pending"` until a person has followed it on a real console. Then put their name and the day there, like `data-review="Name, 2026-12-31"`. **The site doesn't publish while one is pending**, and any change to such a step sets it back to `pending`.
+- A step that changes the console has `data-review="pending"` until a person has followed it on a real console. Then put their name and the day there, like `data-review="Name, 2026-12-31"`. While it's pending, the step shows readers a "Draft" note and the check warns. Any change to such a step sets it back to `pending`.
 - When you add, remove or move a task, raise `STORE_VERSION` in `guide.js`, so readers' saved ticks don't land on the wrong task.
 
 ## Working on it

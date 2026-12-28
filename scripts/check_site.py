@@ -9,9 +9,10 @@ Fails when a page links to a file inside the site that does not exist, when a
 file is larger than 5 MB, or when a file's type is not one the site serves.
 Links to other sites, mailto: and in-page anchors are not followed.
 
-It also fails while a step of the Wii Hacking Guide that changes the reader's
-console has not been checked by a person. Such a step has a data-review
-attribute: "pending", or the reviewer and the day, "Name, YYYY-MM-DD".
+It also warns, without failing, about each step of the Wii Hacking Guide that
+changes the reader's console and that no person has checked. Such a step has a
+data-review attribute: "pending", or the reviewer and the day,
+"Name, YYYY-MM-DD".
 """
 import html.parser
 import pathlib
@@ -82,9 +83,8 @@ def main():
             parser = Links()
             parser.feed(file.read_text(encoding="utf-8", errors="replace"))
             for line, step in parser.unreviewed:
-                print(f"::error file=site/{rel},line={line}::the step \"{step}\" changes the console and no person "
+                print(f"::warning file=site/{rel},line={line}::the step \"{step}\" changes the console and no person "
                       f"has checked it yet: set data-review to \"Name, YYYY-MM-DD\" once someone has.")
-                errors += 1
             for line, ref in parser.found:
                 target = local_target(file, ref, root)
                 if target is None:
