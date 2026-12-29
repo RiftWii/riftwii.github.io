@@ -53,10 +53,13 @@ if (riftwii) {
         riftwii.appendChild(makeLetter(letter, "right-group"));
     });
 
-    // Start in a quiet part of the lap with both colors in view.
+    // Start in a quiet part of the lap with both colors in view and no tip
+    // near a letter. The logo also rests here when animations are off.
+    const LAP = 8400;
+    const START = 2660;
     const animations = [];
     function cycle(element, frames) {
-        const animation = element.animate(frames, { duration: 8400, delay: -1960, iterations: Infinity });
+        const animation = element.animate(frames, { duration: LAP, delay: -START, iterations: Infinity });
         animation.pause();
         animation.currentTime = 0;
         animations.push(animation);
@@ -72,7 +75,8 @@ if (riftwii) {
 
     // Each comet is one shape, from its sharp white tip to the end of its
     // tail, so the light and the trail can't come apart. It is drawn twice:
-    // whole behind the letters, and its near side again in front of them.
+    // whole behind the bolt, and its near side again in front of it. The
+    // letters stay on top of both.
     // A small, blurred copy under all of it is the shine.
     const HALF = 282;
     function addCanvas(layer, name) {
@@ -198,7 +202,7 @@ if (riftwii) {
         const height = layers[0].offsetHeight;
         if (!width || !height) return;
         const sharp = Math.min(3, Math.max(2, devicePixelRatio));
-        const lap = ((animations[0].currentTime + 1960) % 8400) / 8400;
+        const lap = ((animations[0].currentTime + START) % LAP) / LAP;
         for (const canvas of [shine, behind, inFront]) {
             const ratio = canvas === shine ? 1 : sharp;
             const wide = Math.round(width * ratio);

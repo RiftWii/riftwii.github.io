@@ -20,10 +20,11 @@
     line-height: 1;
 }
 
+/* Above everything, so the lights never cover a letter. */
 .rift-letter {
     position: relative;
     display: inline-block;
-    z-index: 3;
+    z-index: 6;
 }
 
 .letter-face {
@@ -127,7 +128,7 @@
 }
 
 /* The comets are drawn on canvases: their shine and themselves behind the
-   letters, and their near side in front of them (java/home.js). */
+   bolt, and their near side in front of it (java/home.js). */
 .rift-orbit {
     position: absolute;
     left: 50%;
