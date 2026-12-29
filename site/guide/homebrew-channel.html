@@ -1,0 +1,189 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261229-2"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Install the Homebrew Channel - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="Install the Homebrew Channel and BootMii on a Wii with Contentbomb and the HackMii Installer.">
+    <meta property="og:title" content="Install the Homebrew Channel - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="Install the Homebrew Channel and BootMii on a Wii with Contentbomb and the HackMii Installer.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/guide/homebrew-channel.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../resources/img/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/site.css?v=20261229-2">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="top">
+        <a class="logo" href="../">RiftWii</a>
+        <nav aria-label="Pages">
+            <a href="../features.html">Features</a>
+            <a href="../guide/" aria-current="page">Wii Hacking Guide</a>
+            <a href="../rooms.html">Play online</a>
+            <a href="../apps.html">Apps</a>
+            <a href="../themes.html">Themes</a>
+            <a href="../compatibility.html">Compatibility</a>
+            <a href="../tutorials/">Tutorials</a>
+        </nav>
+    </header>
+
+    <main id="main">
+<div class="text">
+<p class="small"><a href="./">Wii Hacking Guide</a>, part 2 of 5. For the Wii and the Wii Family Edition only.</p>
+<h1>Install the Homebrew Channel</h1>
+<nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <ol>
+        <li><a href="#open-sd-screen">Open the SD card screen</a></li>
+        <li><a href="#run-contentbomb">Start the installer</a></li>
+        <li><a href="#install-hbc">Install the Homebrew Channel</a></li>
+        <li><a href="#install-bootmii">Install BootMii</a></li>
+    </ol>
+</nav>
+<p class="small">Steps marked <span class="draft">Draft</span> were written from the tools' own instructions. Nobody on our team has followed them on a real Wii yet.</p>
+<section id="open-sd-screen" data-review="pending">
+<h2>Open the SD card screen <span class="draft">Draft</span></h2>
+<ol>
+    <li>Open the small flap on the front of the Wii and push the SD card in.
+<figure>
+    <img src="img/sd-slot.webp" width="440" height="504" loading="lazy" alt="An SD card in the slot behind the Wii&#x27;s front flap">
+</figure></li>
+    <li>On the Wii Menu, choose the round <b>Wii</b> button in the bottom left corner.
+<figure>
+    <img src="img/open-options.webp" width="854" height="467" loading="lazy" alt="The Wii Menu with the pointer on the round Wii Options button">
+</figure></li>
+    <li>Choose <b>Data Management</b>, then <b>Channels</b>.
+<figure>
+    <img src="img/data-management.webp" width="854" height="467" loading="lazy" alt="Two buttons: Data Management and Wii Settings">
+</figure>
+<figure>
+    <img src="img/channels.webp" width="854" height="467" loading="lazy" alt="Two buttons: Save Data and Channels">
+</figure></li>
+    <li>Choose the <b>SD Card</b> tab at the top right.
+<figure>
+    <img src="img/sd-card-tab.webp" width="854" height="467" loading="lazy" alt="The pointer on the SD Card tab">
+</figure></li>
+    <li>You see orange <b>CONTENTBOMB</b> tiles. Don't press them. You need at least two on the screen.
+<figure>
+    <img src="img/contentbomb-tiles.webp" width="854" height="467" loading="lazy" alt="Three orange Contentbomb tiles and the pointer on Back">
+</figure></li>
+</ol>
+<details>
+    <summary>I only see one tile, or other channels</summary>
+    <p>Press the arrow to go right until you see at least two CONTENTBOMB tiles.</p>
+</details>
+<details>
+    <summary>I don't see any tiles</summary>
+    <ul><li>Check on your computer that the card has <code>private/wii/title/A000</code>, <code>A001</code> and <code>A002</code>.</li><li>Check that the card is FAT32 and that its lock switch is off.</li><li>If your Wii Menu is older than 4.0, the card must be 2 GB or smaller.</li><li>If its version starts with 2, copy the files again on a <b>Windows</b> computer. That version skips files that lost a hidden setting.</li></ul>
+</details>
+</section>
+<section id="run-contentbomb" data-review="pending">
+<h2>Start the installer <span class="draft">Draft</span></h2>
+<ol>
+    <li>With the CONTENTBOMB tiles on the screen, choose <b>Back</b>.</li>
+    <li>The Wii asks <b>Run Contentbomb?</b> Choose <b>Yes</b>.
+<figure>
+    <img src="img/run-contentbomb.webp" width="854" height="467" loading="lazy" alt="Run Contentbomb? with the buttons Yes and No">
+</figure></li>
+    <li>A warning about scams appears. It's meant to be there and says that these tools are free. Wait about 30 seconds until it says <b>Press 1 to continue</b>, then press <b>1</b> on the Wii Remote.
+<figure>
+    <img src="img/hackmii-scam.webp" width="760" height="427" loading="lazy" alt="A black screen: This software must not be sold. Press 1 to continue.">
+</figure></li>
+</ol>
+<details>
+    <summary>I chose No, or no question appeared</summary>
+    <p>Nothing has changed. Go back to the SD Card tab, move right until you see at least two tiles, and choose <b>Back</b> again.</p>
+</details>
+<details>
+    <summary>"Press 1 to continue" never shows up</summary>
+    <p>Wait five minutes. Don't turn the Wii off yet, because the installer may be working. If it's still stuck, ask on the <a href="https://discord.gg/C29hYvh">Nintendo Homebrew Discord</a>. An old "mod pack" on a second-hand Wii can cause this.</p>
+</details>
+</section>
+<section id="install-hbc" data-review="pending">
+<h2>Install the Homebrew Channel <span class="draft">Draft</span></h2>
+<div class="warning"><p><b>Don't turn the Wii off</b> until you see <b>SUCCESS</b>.</p></div>
+<p>Move with the <b>+Control Pad</b> and choose with <b>A</b>.</p>
+<ol>
+    <li>The test results should say the Homebrew Channel <b>can be installed</b>. Choose <b>Continue</b>. "Can only be installed as an IOS" is normal for BootMii on most Wiis.
+<figure>
+    <img src="img/hackmii-results.webp" width="760" height="427" loading="lazy" alt="Test results: The Homebrew Channel can be installed. BootMii can only be installed as an IOS.">
+</figure></li>
+    <li>Choose <b>Install The Homebrew Channel</b>. Confirm if it asks.
+<figure>
+    <img src="img/hackmii-hbc.webp" width="753" height="480" loading="lazy" alt="Main menu with Install The Homebrew Channel selected">
+</figure></li>
+    <li>Wait for the green <b>SUCCESS</b>. Choose <b>Continue</b> and stay in this menu.
+<figure>
+    <img src="img/hackmii-hbc-done.webp" width="757" height="478" loading="lazy" alt="Installing The Homebrew Channel... SUCCESS">
+</figure></li>
+</ol>
+<details>
+    <summary>It says the Homebrew Channel can't be installed</summary>
+    <p>Don't try to force it. Usually an old "mod pack" changed this Wii before. Take a photo of the screen and ask on the <a href="https://discord.gg/C29hYvh">Nintendo Homebrew Discord</a>.</p>
+</details>
+</section>
+<section id="install-bootmii" data-review="pending">
+<h2>Install BootMii <span class="draft">Draft</span></h2>
+<div class="warning"><p><b>Don't turn the Wii off</b> until you see <b>SUCCESS</b>.</p></div>
+<p>BootMii is a rescue tool in the same menu.</p>
+<ol>
+    <li>Choose <b>BootMii...</b>, then <b>Install BootMii as IOS</b>.
+<figure>
+    <img src="img/hackmii-bootmii.webp" width="760" height="427" loading="lazy" alt="Main menu with BootMii... selected">
+</figure>
+<figure>
+    <img src="img/hackmii-bootmii-ios.webp" width="760" height="427" loading="lazy" alt="BootMii menu with Install BootMii as IOS selected">
+</figure></li>
+    <li>It wants to write some files to the SD card. Choose <b>Yes, continue</b>. Your other files stay.
+<figure>
+    <img src="img/hackmii-bootmii-sd.webp" width="760" height="427" loading="lazy" alt="A BootMii install requires a SD card. Yes, continue is selected.">
+</figure></li>
+    <li>It asks <b>Install BootMii/IOS now?</b> Choose <b>Yes, continue</b>.
+<figure>
+    <img src="img/hackmii-bootmii-go.webp" width="760" height="427" loading="lazy" alt="Install BootMii/IOS now? Yes, continue is selected.">
+</figure></li>
+    <li>Wait for <b>SUCCESS</b>. Choose <b>Continue</b>.
+<figure>
+    <img src="img/hackmii-bootmii-done.webp" width="760" height="427" loading="lazy" alt="Installing BootMii/IOS... SUCCESS">
+</figure></li>
+    <li><b>Original Wii only:</b> look for <b>Install BootMii as boot2</b>. If it's there, choose it too, and don't touch the power until you see <b>SUCCESS</b>. Only early Wiis have it. If it isn't there, go on.</li>
+    <li>Choose <b>Return to the main menu</b>, then <b>Exit</b>. The Homebrew Channel opens and lists the apps you copied.</li>
+    <li>Press <b>HOME</b> and check that you see <b>Launch BootMii</b>. Then choose <b>Back</b>.
+<figure>
+    <img src="img/hbc-bootmii.webp" width="854" height="480" loading="lazy" alt="The Homebrew Channel&#x27;s HOME menu with Launch BootMii">
+</figure></li>
+</ol>
+<details>
+    <summary>What is boot2, and is it safe?</summary>
+    <p>It's a place that starts before everything else, so BootMii can help even when nothing else works. Only early Wiis allow it. Its makers call this install slightly risky, because a power cut in the wrong second could break the Wii. The Wii Hacks Guide still recommends it wherever it's offered.</p>
+</details>
+<details>
+    <summary>Now BootMii opens every time I turn on the Wii</summary>
+    <p>That's normal after a boot2 install with this SD card in. To go straight to the Wii Menu, open <code>bootmii/bootmii.ini</code> on the card with a text editor. Change <code>#AUTOBOOT=SYSMENU</code> to <code>AUTOBOOT=SYSMENU</code> and <code>#BOOTDELAY=5</code> to <code>BOOTDELAY=1</code>.</p>
+</details>
+<details>
+    <summary>I don't see "Launch BootMii"</summary>
+    <p>BootMii didn't install. <a href="#open-sd-screen">Open the SD card screen</a> again and repeat only this step. If you installed it <b>only</b> as boot2, the button isn't there. Restart the Wii instead.</p>
+</details>
+</section>
+<p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/ioncodes/wii-exploits#contentbomb">Contentbomb</a>, the notes of the <a href="https://bootmii.org/download/">HackMii Installer</a>, the questions pages of the <a href="http://hbc.hackmii.com/faq/">Homebrew Channel</a> and <a href="https://bootmii.org/faq/">BootMii</a>, and the <a href="https://wii.hacks.guide/hbc">Wii Hacks Guide</a>.</p>
+<div class="next"><a class="button" href="backup.html">Next: Make a backup and add Priiloader</a><a href="sd-card.html">Back: Prepare the SD card</a></div>
+</div>
+    </main>
+
+    <footer class="bottom">
+        <a href="https://discord.gg/gGsTdjjQaK">Discord</a>
+        <a href="https://github.com/KakarottoCake/Riftwii">GitHub</a>
+        <a href="../tutorials/send-a-problem-report.html">Report a problem</a>
+        <a href="../credits.html">Credits</a>
+        <p>Free and open source. Website by Ｄｉａ！♪～☆. Not affiliated with Nintendo.</p>
+    </footer>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>

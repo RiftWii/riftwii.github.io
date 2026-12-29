@@ -4,59 +4,40 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script src="../java/pages.js?v=20261228-1"></script>
+    <script src="../java/pages.js?v=20261229-2"></script>
     <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Getting started - RiftWii</title>
     <meta name="description" content="Install RiftWii on an SD card, add your games and start playing on a Wii or a Wii U in Wii mode.">
     <meta property="og:title" content="Getting started - RiftWii">
     <meta property="og:description" content="Install RiftWii on an SD card, add your games and start playing on a Wii or a Wii U in Wii mode.">
-    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/tutorials/getting-started.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/social.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="../resources/img/servericon.png">
-    <link rel="stylesheet" href="../css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="../css/tutorials.css?v=20261229-1">
-    <link rel="stylesheet" href="../css/header.css?v=20261229-1">
+    <link rel="icon" href="../resources/img/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/site.css?v=20261229-2">
 </head>
 <body>
-    <div class="background">
-        <div class="haze-main"></div>
-        <div class="mist haze-1"></div>
-        <div class="mist haze-2"></div>
-        <div class="stars" id="stars"></div>
-    </div>
-
-    <header class="site-header">
-        <div class="site-header-bar">
-            <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
-                <div role="group" aria-labelledby="menuHome">
-                    <span class="site-nav-heading" id="menuHome">Home page</span>
-                    <a class="only-in-menu" href="../index.html">Home</a>
-                    <a class="only-in-menu" href="../index.html#download">Download</a>
-                    <a href="../index.html#features">Features</a>
-                    <a href="../index.html#tutorials">Tutorials</a>
-                    <a class="only-in-menu" href="../index.html#socials">Community</a>
-                    <a class="only-in-menu" href="../index.html#credits">Credits</a>
-                </div>
-                <div role="group" aria-labelledby="menuPages">
-                    <span class="site-nav-heading" id="menuPages">Pages</span>
-                    <a href="../guide/">Wii Hacking Guide</a>
-                    <a href="../themes.html">Themes</a>
-                    <a href="../apps.html">Apps</a>
-                    <a href="../compatibility.html">Compatibility</a>
-                    <a href="../rooms.html">Rooms</a>
-                </div>
-            </nav>
-            <a class="site-download" href="../index.html#download">Download</a>
-            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
-        </div>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="top">
+        <a class="logo" href="../">RiftWii</a>
+        <nav aria-label="Pages">
+            <a href="../features.html">Features</a>
+            <a href="../guide/">Wii Hacking Guide</a>
+            <a href="../rooms.html">Play online</a>
+            <a href="../apps.html">Apps</a>
+            <a href="../themes.html">Themes</a>
+            <a href="../compatibility.html">Compatibility</a>
+            <a href="../tutorials/" aria-current="page">Tutorials</a>
+        </nav>
     </header>
-    <main>
-        <article>
-            <h1>Getting started</h1>
+
+    <main id="main">
+<div class="text">
+                    <h1>Getting started</h1>
             <p class="intro">Install RiftWii on an SD card, add your games and start playing on a Wii or a Wii U in Wii mode.</p>
-            <nav aria-label="On this page">
+            <nav class="toc" aria-label="On this page">
                 <strong>On this page</strong>
                 <ul>
                     <li><a href="#requirements">What you need</a></li>
@@ -95,65 +76,26 @@ games/Super Mario Sunshine [GMSE01]/game.iso</code></pre>
                     <li>After the first tour, press <strong>A</strong>. If you only see games with mods, press <strong>1</strong> or use <strong>Show</strong> to see all games.</li>
                     <li>Select a game with <strong>A</strong> and choose <strong>Play</strong>. If it is missing, try <strong>Settings → Drives → Look for games again</strong>.</li>
                 </ol>
-                <img class="tutorial-image" src="resources/lfhbc.png" width="1613" height="931" alt="RiftWii in the Homebrew Channel" loading="lazy">
+                <img src="resources/lfhbc.png" width="1613" height="931" alt="RiftWii in the Homebrew Channel" loading="lazy">
                 <p>To change a game before starting it, see <a href="installing-mods.html#riivolution-format">Riivolution packs</a>, <a href="installing-mods.html#gecko-code-builds">Gecko builds</a> or <a href="installing-mods.html#cheat-codes">cheat codes</a>.</p>
             </section>
             <section id="channel">
                 <h2>Optional Wii Menu channel</h2>
                 <p>With d2x installed, open <strong>RiftWii Channel Installer</strong> in the Homebrew Channel. Press <strong>A</strong> to install or update the channel. When it finishes, press <strong>HOME</strong> to exit. Keep the SD card in the console.</p>
-                <img class="tutorial-image" src="resources/channelinstaller.png" width="1432" height="878" alt="RiftWii Channel Installer" loading="lazy">
+                <img src="resources/channelinstaller.png" width="1432" height="878" alt="RiftWii Channel Installer" loading="lazy">
             </section>
-            <footer>
-                <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#start-here">RiftWii guide on GitHub</a>
-                <a href="../index.html#tutorials">All tutorials</a>
-            </footer>
-        </article>
+            <p class="sources"><a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#start-here">RiftWii guide on GitHub</a> · <a href="./">All tutorials</a></p>
+            
+</div>
     </main>
 
-    <footer class="site-footer">
-        <div class="site-footer-inner">
-            <div class="site-footer-links">
-                <div class="site-footer-about">
-                    <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
-                </div>
-                <nav aria-labelledby="footerRiftWii">
-                    <h2 id="footerRiftWii">RiftWii</h2>
-                    <ul>
-                        <li><a href="../index.html#download">Download</a></li>
-                        <li><a href="../index.html#features">Features</a></li>
-                        <li><a href="../index.html#tutorials">Tutorials</a></li>
-                        <li><a href="../index.html#credits">Credits</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="footerPages">
-                    <h2 id="footerPages">Pages</h2>
-                    <ul>
-                        <li><a href="../guide/">Wii Hacking Guide</a></li>
-                        <li><a href="../themes.html">Themes</a></li>
-                        <li><a href="../apps.html">Apps</a></li>
-                        <li><a href="../compatibility.html">Compatibility</a></li>
-                        <li><a href="../rooms.html">Rooms</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="footerCommunity">
-                    <h2 id="footerCommunity">Community</h2>
-                    <ul>
-                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
-                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
-                        <li><a href="../tutorials/send-a-problem-report.html">Report a problem</a></li>
-                    </ul>
-                </nav>
-            </div>
-            <div class="site-footer-end">
-                <span>Website by Ｄｉａ！♪～☆</span>
-                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
-                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
-            </div>
-        </div>
+    <footer class="bottom">
+        <a href="https://discord.gg/gGsTdjjQaK">Discord</a>
+        <a href="https://github.com/KakarottoCake/Riftwii">GitHub</a>
+        <a href="../tutorials/send-a-problem-report.html">Report a problem</a>
+        <a href="../credits.html">Credits</a>
+        <p>Free and open source. Website by Ｄｉａ！♪～☆. Not affiliated with Nintendo.</p>
     </footer>
-    <script src="../java/lightbox.js?v=20261228-3"></script>
-    <script src="../java/header.js?v=20261229-1"></script>
     <i id="pageEnd" hidden></i>
 </body>
 </html>

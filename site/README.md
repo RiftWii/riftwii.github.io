@@ -43,28 +43,4 @@ Ctrl + C
 
 ## Tutorials
 
-The tutorial list is controlled by:
-
-```text
-tutorials.json
-```
-
-To add a new tutorial:
-
-1. Add the tutorial `.html` file to the `tutorials/` folder.
-2. Add the tutorial filename to `tutorials.json`.
-
-For example:
-
-```json
-[
-    "getting-started.html",
-    "installing-mods.html",
-    "send-a-problem-report.html",
-    "my-new-tutorial.html"
-]
-```
-
-`tutorials.json` is the normal source used to build the tutorial list on the website.
-
-If `tutorials.json` cannot be loaded, the site may use its built-in fallback tutorial list instead.
+To add a tutorial, copy an existing page in `tutorials/`, change its text, and add a link to it in `tutorials/index.html`.

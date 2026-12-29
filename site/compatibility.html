@@ -4,220 +4,81 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script src="java/pages.js?v=20261228-1"></script>
+    <script src="java/pages.js?v=20261229-2"></script>
     <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Compatibility - RiftWii</title>
-    <meta name="description" content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled.">
-    <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261229-1">
-    <link rel="stylesheet" href="css/header.css?v=20261229-1">
-
-    <meta property="og:title" content="RiftWii Compatibility">
-    <meta
-        property="og:description"
-        content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled."
-    >
+    <meta name="description" content="Which Wii and GameCube games work in RiftWii, and which stay in step online with RiftPlay.">
+    <meta property="og:title" content="Compatibility - RiftWii">
+    <meta property="og:description" content="Which Wii and GameCube games work in RiftWii, and which stay in step online with RiftPlay.">
     <meta property="og:type" content="website">
-    <meta
-        property="og:image"
-        content="https://riftwii.com/resources/img/home/social.png"
-    >
+    <meta property="og:url" content="https://riftwii.com/compatibility.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/social.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RiftWii Compatibility">
-    <meta
-        name="twitter:description"
-        content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled."
-    >
-    <meta
-        name="twitter:image"
-        content="https://riftwii.com/resources/img/home/social.png"
-    >
-    <link
-        rel="icon"
-        type="image/png"
-        href="https://riftwii.com/resources/img/servericon.png"
-    >
+    <link rel="icon" href="resources/img/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css?v=20261229-2">
 </head>
-<!-- "loaded" from the start: this page has no title intro, so the panels are there at once. -->
-<body class="loaded catalogue compatibility-page">
-    <div class="background">
-        <div class="haze-main"></div>
-        <div class="mist haze-1"></div>
-        <div class="mist haze-2"></div>
-        <div class="stars" id="stars"></div>
-    </div>
-
-    <header class="site-header">
-        <div class="site-header-bar">
-            <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
-                <div role="group" aria-labelledby="menuHome">
-                    <span class="site-nav-heading" id="menuHome">Home page</span>
-                    <a class="only-in-menu" href="index.html">Home</a>
-                    <a class="only-in-menu" href="index.html#download">Download</a>
-                    <a href="index.html#features">Features</a>
-                    <a href="index.html#tutorials">Tutorials</a>
-                    <a class="only-in-menu" href="index.html#socials">Community</a>
-                    <a class="only-in-menu" href="index.html#credits">Credits</a>
-                </div>
-                <div role="group" aria-labelledby="menuPages">
-                    <span class="site-nav-heading" id="menuPages">Pages</span>
-                    <a href="guide/">Wii Hacking Guide</a>
-                    <a href="themes.html">Themes</a>
-                    <a href="apps.html">Apps</a>
-                    <a href="compatibility.html" aria-current="page">Compatibility</a>
-                    <a href="rooms.html">Rooms</a>
-                </div>
-            </nav>
-            <a class="site-download" href="index.html#download">Download</a>
-            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
-        </div>
+<body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="top">
+        <a class="logo" href="./">RiftWii</a>
+        <nav aria-label="Pages">
+            <a href="features.html">Features</a>
+            <a href="guide/">Wii Hacking Guide</a>
+            <a href="rooms.html">Play online</a>
+            <a href="apps.html">Apps</a>
+            <a href="themes.html">Themes</a>
+            <a href="compatibility.html" aria-current="page">Compatibility</a>
+            <a href="tutorials/">Tutorials</a>
+        </nav>
     </header>
 
-    <main class="page-content">
-        <section class="page-section compatibility-top" id="top">
-            <div class="content-shell">
-                <article class="content-box intro-box section-box">
-                    <h1>Game compatibility</h1>
-                    <p>Does a game run on your setup? Can friends stay in sync online? Choose the test that answers your question.</p>
-                    <div class="themes-actions">
-                        <a class="download-button" href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml" target="_blank" rel="noopener noreferrer">Report regular play</a>
-                        <a class="download-button" href="#report">How to report</a>
-                    </div>
-                </article>
-            </div>
-        </section>
+    <main id="main">
+<h1 id="top">Game compatibility</h1>
+<p class="intro">What players and testers found. A game that isn't listed may still work.</p>
 
-        <section class="page-section" id="list">
-            <div class="content-shell">
-                <article class="content-box section-box box-visible">
-                    <nav id="riftplay" class="compat-modes" aria-label="Compatibility lists">
-                        <a id="regularMode" href="#list" aria-current="page">Regular play</a>
-                        <a id="playMode" href="#riftplay">RiftPlay</a>
-                    </nav>
-                    <div id="regularInfo" class="compat-info">
-                        <h2>Regular game reports</h2>
-                        <p>Each rating applies to the game ID, console and RiftWii version shown. Dolphin is an emulator. Check real hardware and RiftPlay separately.</p>
-                    </div>
-                    <div id="playInfo" class="compat-info" hidden>
-                        <h2>RiftPlay sync tests</h2>
-                        <p>These results cover multiplayer sessions over RiftPlay. They don’t rate regular play or GameCube LAN.</p>
-                        <p><strong>Hardware included</strong> means at least one real console took part. <strong>Dolphin only</strong> means the guide lists emulator testing alone.</p>
-                        <p>Based on the <a href="https://github.com/KakarottoCake/Riftwii/blob/v2612-1489/docs/RIFTPLAY.md#games-that-work">2612-1489 test list</a>. <a href="rooms.html#riftplay">How to join a room</a></p>
-                    </div>
-                    <p id="compatCount" role="status">Loading the list…</p>
+<div id="list">
+    <nav id="riftplay" class="modes" aria-label="Compatibility lists">
+        <a id="regularMode" href="#list" aria-current="page">Playing at home</a>
+        <a id="playMode" href="#riftplay">Online with RiftPlay</a>
+    </nav>
+    <div id="regularInfo" class="text">
+        <p>Each result is for the game ID, console and RiftWii version shown. Dolphin is an emulator.</p>
+    </div>
+    <div id="playInfo" class="text" hidden>
+        <p>Whether the consoles stayed in step in a RiftPlay room. <b>Hardware included</b> means at least one real console took part. From the <a href="https://github.com/KakarottoCake/Riftwii/blob/v2612-1489/docs/RIFTPLAY.md#games-that-work">test list of 2612-1489</a>.</p>
+    </div>
+    <div class="filters">
+        <label>Search<input id="compatSearch" type="search" placeholder="Name or game ID" disabled></label>
+        <label>Status<select id="compatStatus" disabled></select></label>
+        <label>Game type<select id="compatType" disabled></select></label>
+        <label>Tested on<select id="compatConsole" disabled></select></label>
+    </div>
+    <p id="compatCount" role="status">Loading the list…</p>
+    <div id="compatList"></div>
+</div>
 
-                    <div class="tutorial-browser">
-                        <div class="tutorial-search-wrap">
-                            <input
-                                class="tutorial-search"
-                                id="compatSearch" disabled
-                                type="search"
-                                placeholder="Search by name or Game ID"
-                                aria-label="Search games"
-                            >
-                        </div>
-                        <div class="compat-filters" role="group" aria-label="Filters">
-                            <div class="compat-filter">
-                                <label for="compatStatus">Status</label>
-                                <select disabled id="compatStatus"></select>
-                            </div>
-                            <div class="compat-filter">
-                                <label for="compatType">Game type</label>
-                                <select disabled id="compatType" aria-label="Filter by game type"></select>
-                            </div>
-                            <div class="compat-filter">
-                                <label for="compatConsole">Tested on</label>
-                                <select disabled id="compatConsole"></select>
-                            </div>
-                        </div>
-                        <div id="compatList"></div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="page-section" id="report">
-            <div class="content-shell">
-                <article class="content-box section-box reveal-box">
-                    <h2>Report a problem</h2>
-                    <p><strong>RiftPlay went out of sync?</strong> Send a <a href="tutorials/send-a-problem-report.html">problem report</a> from every console in the room. Include the game and what happened in the <a href="https://discord.gg/gGsTdjjQaK">RiftWii Discord</a>.</p>
-                    <p>For <strong>regular play</strong>, <a href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml">submit one report</a> for each game and setup.</p>
-
-                    <div class="theme-steps">
-                        <div class="theme-step">
-                            <h3>Open the form</h3>
-                            <p>Fill in the <a href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml" target="_blank" rel="noopener noreferrer">report form</a> for the game you tried.</p>
-                        </div>
-                        <div class="theme-step">
-                            <h3>One report per setup</h3>
-                            <p>Send one report per game and setup. If you tried the same game on two consoles, send two reports.</p>
-                        </div>
-                        <div class="theme-step">
-                            <h3>Pick a status</h3>
-                            <p>Choose <strong>Perfect</strong> if you saw no problems or <strong>Playable</strong> for minor issues. Use <strong>Has problems</strong> for crashes or major issues and <strong>Won’t start</strong> if you couldn’t reach gameplay.</p>
-                        </div>
-                        <div class="theme-step">
-                            <h3>Where to find things</h3>
-                            <p>The Game ID is on the game's page in RiftWii. Write the RiftWii version and cIOS as RiftWii shows them. For a crash, attach a problem report from <strong>Settings &gt; Help &gt; Send a problem report</strong> (<a href="tutorials/send-a-problem-report.html">how to send one</a>).</p>
-                        </div>
-                    </div>
-
-                    <p class="themes-note">
-                        Don't post personal info. CISO files aren't supported: convert to ISO or RVZ in Dolphin first.
-                    </p>
-                </article>
-            </div>
-        </section>
+<div class="text">
+    <h2 id="report">Telling us about a game</h2>
+    <p><a href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml">Fill in the report form</a>, once for each game and console.</p>
+    <ul>
+        <li><b>Perfect:</b> you saw no problems. <b>Playable:</b> small issues. <b>Has problems:</b> crashes or big issues. <b>Won't start:</b> you never reached the game.</li>
+        <li>The game ID is on the game's page in RiftWii. Write the RiftWii version and cIOS as RiftWii shows them.</li>
+        <li>For a crash, add a <a href="tutorials/send-a-problem-report.html">problem report</a>. Don't post personal info.</li>
+        <li>CISO files don't work. Convert them to ISO or RVZ in Dolphin first.</li>
+    </ul>
+    <p>Did a RiftPlay game go out of step? Send a problem report from every console in the room and post them on <a href="https://discord.gg/gGsTdjjQaK">Discord</a> with the game and what happened.</p>
+</div>
     </main>
 
-    <footer class="site-footer">
-        <div class="site-footer-inner">
-            <div class="site-footer-links">
-                <div class="site-footer-about">
-                    <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
-                </div>
-                <nav aria-labelledby="footerRiftWii">
-                    <h2 id="footerRiftWii">RiftWii</h2>
-                    <ul>
-                        <li><a href="index.html#download">Download</a></li>
-                        <li><a href="index.html#features">Features</a></li>
-                        <li><a href="index.html#tutorials">Tutorials</a></li>
-                        <li><a href="index.html#credits">Credits</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="footerPages">
-                    <h2 id="footerPages">Pages</h2>
-                    <ul>
-                        <li><a href="guide/">Wii Hacking Guide</a></li>
-                        <li><a href="themes.html">Themes</a></li>
-                        <li><a href="apps.html">Apps</a></li>
-                        <li><a href="compatibility.html">Compatibility</a></li>
-                        <li><a href="rooms.html">Rooms</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="footerCommunity">
-                    <h2 id="footerCommunity">Community</h2>
-                    <ul>
-                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
-                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
-                        <li><a href="tutorials/send-a-problem-report.html">Report a problem</a></li>
-                    </ul>
-                </nav>
-            </div>
-            <div class="site-footer-end">
-                <span>Website by Ｄｉａ！♪～☆</span>
-                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
-                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
-            </div>
-        </div>
+    <footer class="bottom">
+        <a href="https://discord.gg/gGsTdjjQaK">Discord</a>
+        <a href="https://github.com/KakarottoCake/Riftwii">GitHub</a>
+        <a href="tutorials/send-a-problem-report.html">Report a problem</a>
+        <a href="credits.html">Credits</a>
+        <p>Free and open source. Website by Ｄｉａ！♪～☆. Not affiliated with Nintendo.</p>
     </footer>
-
-    <script src="java/header.js?v=20261229-1"></script>
-    <script src="java/script.js?v=20261229-1"></script>
-<script src="java/lightbox.js?v=20261228-3"></script>
+    <script src="java/lists.js?v=20261229-2"></script>
     <i id="pageEnd" hidden></i>
 </body>
 </html>

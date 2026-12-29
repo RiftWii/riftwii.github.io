@@ -1,14 +1,17 @@
 # riftwii.github.io
 
-RiftWii's website: the home page, the Themes page (`site/themes.html`), tutorials and credits, served by GitHub Pages at **https://riftwii.github.io/**. The community themes live in their own repository, [RiftWii/themes](https://github.com/RiftWii/themes), and are served under the same address at https://riftwii.github.io/themes/ (just `themes.json`, previews and zips; the page people browse is this site's https://riftwii.github.io/themes.html, which reads `themes.json` from there).
+RiftWii's website, served by GitHub Pages at **https://riftwii.com/**. The community themes live in their own repository, [RiftWii/themes](https://github.com/RiftWii/themes), and are served under the same address at https://riftwii.github.io/themes/ (just `themes.json`, previews and zips; the page people browse is this site's https://riftwii.github.io/themes.html, which reads `themes.json` from there).
 
 The code is in [KakarottoCake/Riftwii](https://github.com/KakarottoCake/Riftwii).
 
 ## How it works
 
 - Everything the site serves is in `site/`, as plain HTML, CSS, JavaScript and images. Nothing is built or generated.
-- The bar at the top and the footer are the same on every page. There is no build step to share them, so a change to either goes into every page: the ones in `site/`, the guide and the tutorials. `site/css/header.css` styles them, together with the sky and the font, and `site/java/header.js` runs the sky, the Animations button and the menu on a phone.
-- Pages fade into each other. `site/java/pages.js` comes first in every page's head and gets the next page ready early; the last element of every page is `<i id="pageEnd" hidden></i>`, which tells the browser the page is complete. A new page needs both, and the sky's markup from an existing page.
+- The look is plain on purpose: `site/css/site.css` is the only style sheet, light or dark follows the reader's device, and nothing glows, floats or fades in. Keep pages short, with normal headings, numbered steps and pictures.
+- The links at the top and the footer are the same on every page. There is no build step to share them, so a change to either goes into every page: the ones in `site/`, `site/guide/` and `site/tutorials/`. To make a new page, copy an existing one.
+- `site/java/pages.js` comes first in every page's head and gets the next page ready early. The last element of every page is `<i id="pageEnd" hidden></i>`, which tells the browser the page is complete.
+- `site/java/lists.js` fills the Themes, Compatibility and Apps lists, and `site/java/rooms.js` the public rooms. Everything else on the site is written in the pages themselves and works without JavaScript.
+- A new tutorial goes in `site/tutorials/`, with a link in `site/tutorials/index.html`. People go in `site/credits.html`, features in `site/features.html`.
 - **check** runs on every pull request, using `scripts/check_site.py`. It fails when:
   - a page links to a file in `site/` that doesn't exist;
   - a file is over 5 MB;
@@ -19,14 +22,13 @@ The code is in [KakarottoCake/Riftwii](https://github.com/KakarottoCake/Riftwii)
 
 ## The Wii Hacking Guide
 
-`site/guide/index.html` holds every step, `site/java/guide.js` shows the ones for the reader's console, and `site/css/guide.css` is its look. The comment at the top of the page lists the attributes a step uses.
+`site/guide/index.html` asks which console the reader has. The five parts for the Wii and Wii Family Edition are one page each, and the Wii U and Wii mini have a page of their own.
 
 Wrong instructions can break someone's console, so:
 
 - Take every button name, file name, version and number from the tool's own project, link to it in the step's "Checked on" line, and update the date.
 - Never put Wii U or Wii mini instructions in a Wii step. Each console needs its own.
-- A step that changes the console has `data-review="pending"` until a person has followed it on a real console. Then put their name and the day there, like `data-review="Name, 2026-12-31"`. While it's pending, the step shows readers a "Draft" note and the check warns. Any change to such a step sets it back to `pending`.
-- When you add, remove or move a task, raise `STORE_VERSION` in `guide.js`, so readers' saved ticks don't land on the wrong task.
+- A step that changes the console is a `<section>` with `data-review="pending"` until a person has followed it on a real console. Then put their name and the day there, like `data-review="Name, 2026-12-31"`. While it's pending, its heading has a "Draft" mark for readers and the check warns. Take the mark out together with the `pending`. Any change to such a step sets it back to `pending`.
 
 ## Working on it
 

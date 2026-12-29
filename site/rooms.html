@@ -4,203 +4,115 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script src="java/pages.js?v=20261228-1"></script>
+    <script src="java/pages.js?v=20261229-2"></script>
     <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RiftPlay and GameCube LAN rooms - RiftWii</title>
-    <meta name="description" content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console.">
-    <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261229-1">
-    <link rel="stylesheet" href="css/header.css?v=20261229-1">
-
-    <meta property="og:title" content="RiftPlay and GameCube LAN rooms">
-    <meta
-        property="og:description"
-        content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console."
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play online - RiftWii</title>
+    <meta name="description" content="Play Wii and GameCube games online with friends through RiftPlay or GameCube LAN, and see the public rooms.">
+    <meta property="og:title" content="Play online - RiftWii">
+    <meta property="og:description" content="Play Wii and GameCube games online with friends through RiftPlay or GameCube LAN, and see the public rooms.">
     <meta property="og:type" content="website">
-    <meta
-        property="og:image"
-        content="https://riftwii.com/resources/img/home/social.png"
-    >
+    <meta property="og:url" content="https://riftwii.com/rooms.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/social.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RiftPlay and GameCube LAN rooms">
-    <meta
-        name="twitter:description"
-        content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console."
-    >
-    <meta
-        name="twitter:image"
-        content="https://riftwii.com/resources/img/home/social.png"
-    >
-    <link
-        rel="icon"
-        type="image/png"
-        href="https://riftwii.com/resources/img/servericon.png"
-    >
+    <link rel="icon" href="resources/img/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css?v=20261229-2">
 </head>
-<!-- "loaded" from the start: this page has no title intro, so the panels are there at once. -->
-<body class="loaded catalogue rooms-page">
-    <div class="background">
-        <div class="haze-main"></div>
-        <div class="mist haze-1"></div>
-        <div class="mist haze-2"></div>
-        <div class="stars" id="stars"></div>
-    </div>
-
-    <header class="site-header">
-        <div class="site-header-bar">
-            <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
-                <div role="group" aria-labelledby="menuHome">
-                    <span class="site-nav-heading" id="menuHome">Home page</span>
-                    <a class="only-in-menu" href="index.html">Home</a>
-                    <a class="only-in-menu" href="index.html#download">Download</a>
-                    <a href="index.html#features">Features</a>
-                    <a href="index.html#tutorials">Tutorials</a>
-                    <a class="only-in-menu" href="index.html#socials">Community</a>
-                    <a class="only-in-menu" href="index.html#credits">Credits</a>
-                </div>
-                <div role="group" aria-labelledby="menuPages">
-                    <span class="site-nav-heading" id="menuPages">Pages</span>
-                    <a href="guide/">Wii Hacking Guide</a>
-                    <a href="themes.html">Themes</a>
-                    <a href="apps.html">Apps</a>
-                    <a href="compatibility.html">Compatibility</a>
-                    <a href="rooms.html" aria-current="page">Rooms</a>
-                </div>
-            </nav>
-            <a class="site-download" href="index.html#download">Download</a>
-            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
-        </div>
+<body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="top">
+        <a class="logo" href="./">RiftWii</a>
+        <nav aria-label="Pages">
+            <a href="features.html">Features</a>
+            <a href="guide/">Wii Hacking Guide</a>
+            <a href="rooms.html" aria-current="page">Play online</a>
+            <a href="apps.html">Apps</a>
+            <a href="themes.html">Themes</a>
+            <a href="compatibility.html">Compatibility</a>
+            <a href="tutorials/">Tutorials</a>
+        </nav>
     </header>
 
-    <main class="page-content">
-        <section class="page-section rooms-top" id="top">
-            <div class="content-shell">
-                <article class="content-box intro-box section-box">
-                    <h1>Online rooms</h1>
-                    <p>Ask the host which mode they chose. A room code only works in the mode that created it.</p>
-                    <div class="themes-actions">
-                        <a class="download-button" href="#rooms">Browse public rooms</a>
-                    </div>
-                </article>
-            </div>
-        </section>
+    <main id="main">
+<div class="text">
+<h1 id="top">Play online</h1>
+<p class="intro">There are two ways. RiftPlay is the one for most games.</p>
+<table>
+    <thead><tr><th scope="col">Way to play</th><th scope="col">For</th></tr></thead>
+    <tbody>
+        <tr><td><a href="#riftplay">RiftPlay</a></td><td>Wii and GameCube games with local multiplayer. Up to four consoles, and friends can watch.</td></tr>
+        <tr><td><a href="#lan">GameCube LAN</a></td><td>GameCube games with their own LAN mode, such as Mario Kart: Double Dash!! and Kirby Air Ride. You can also <a href="#rooms">join a public room</a>.</td></tr>
+    </tbody>
+</table>
+<p>A room code only works in the way it was made for, so ask the host which one they chose.</p>
 
-        <section class="page-section" id="how" aria-label="Choose a way to play">
-            <div class="content-shell room-modes">
-                <article class="content-box" id="riftplay">
-                    <h2>RiftPlay</h2>
-                    <p>Play local multiplayer online in supported <strong>Wii and GameCube</strong> games. Up to four consoles can play, and friends can watch.</p>
-                    <h3>Join a friend</h3>
-                    <p>Open the game and choose <strong>RiftPlay → Join a room → Room code</strong>. On the same home network, pick the room directly.</p>
-                    <p>RiftPlay rooms are unlisted. Get the code from the host. <a href="compatibility.html#riftplay">Check RiftPlay games</a></p>
-                    <details>
-                        <summary>Host or watch a game</summary>
-                        <p>Use the same RiftWii version, game region, disc revision, mods and options. Update every console to 2612-1489 or newer to avoid a hosting bug.</p>
-                        <p>Choose <strong>RiftPlay → Host a room</strong>. Share the code with friends, check the controller assignments and choose <strong>Start game</strong>.</p>
-                        <p>To spectate, choose <strong>Watch</strong> instead of joining as a player. The host must allow watchers.</p>
-                        <a href="index.html#riftplay">See the RiftPlay walkthrough</a>
-                    </details>
-                </article>
+<h2 id="riftplay">RiftPlay</h2>
+<p>Every console runs its own copy of the game, and RiftPlay sends the controllers' buttons and motion between them. Everyone needs the same RiftWii version, game region, disc revision, mods and options. The room tells you what differs.</p>
+<h3>Host a game</h3>
+<ol>
+    <li>Open the game's page and choose <b>RiftPlay</b>, then <b>Host a room</b>.</li>
+    <li>Send the code on your screen to your friends.</li>
+    <li>When everyone is there, check the controllers and choose <b>Start game</b>.</li>
+</ol>
+<figure>
+    <img src="resources/img/home/riftplay-host.png" width="854" height="480" loading="lazy" alt="The host&#x27;s RiftPlay room and its code">
+</figure>
+<h3>Join a friend</h3>
+<ol>
+    <li>Open the same game and choose <b>RiftPlay</b>, then <b>Join a room</b>.</li>
+    <li>Choose <b>Room code</b> and type it in. On the same home network, just pick the room.</li>
+</ol>
+<figure>
+    <img src="resources/img/home/riftplay-type-code.png" width="854" height="480" loading="lazy" alt="Entering a RiftPlay room code">
+</figure>
+<p>Only want to look? Choose <b>Watch</b> instead. The host has to allow watchers.</p>
+<h3>Good to know</h3>
+<ul>
+    <li>New to it? Try Wii Sports, New Super Mario Bros. Wii or Mario Party 6. <a href="compatibility.html#riftplay">See all tested games</a></li>
+    <li>Mario Kart Wii, Brawl and Melee have their own online options and aren't in RiftPlay.</li>
+    <li>Guests play on a copy of the host's save and can keep or delete it afterward.</li>
+    <li>With a GameCube, USB or Classic Controller in a Wii game, set <b>Options</b>, <b>Controllers act as</b>.</li>
+    <li>If controls feel slow, the host can set <b>Button delay</b> to Short. Long is smoother over a big distance.</li>
+    <li>If a code doesn't work, check the host's <b>Set up internet play</b> option.</li>
+    <li>"Not in step" means the consoles are showing different games. <a href="tutorials/send-a-problem-report.html">Send a problem report</a> from each console.</li>
+</ul>
 
-                <article class="content-box" id="lan">
-                    <h2>GameCube LAN</h2>
-                    <p>Use a <strong>GameCube game’s own LAN mode</strong> to connect consoles, as in Mario Kart: Double Dash!! or Kirby Air Ride.</p>
-                    <h3>Join a room</h3>
-                    <p>Open <strong>Options → LAN play → Join over the internet</strong>. Pick a public room or choose <strong>Type a code or address</strong>.</p>
-                    <p>Match the game and disc revision. On your home network, use <strong>This network</strong>.</p>
-                    <details>
-                        <summary>Host a public or unlisted room</summary>
-                        <p>Choose <strong>Options → LAN play → Host over the internet</strong>. Set <strong>Room</strong> to <strong>Public</strong> to list it here, or <strong>Unlisted</strong> to share the code yourself.</p>
-                        <p>Start the game, then select its LAN mode. For internet hosting, follow the router instructions in the <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#gamecube-games">GameCube guide</a>.</p>
-                    </details>
-                </article>
-            </div>
-        </section>
+<h2 id="lan">GameCube LAN</h2>
+<p>This connects consoles through the game's own LAN mode. Everyone needs the same game and disc revision.</p>
+<ul>
+    <li><b>Join:</b> open <b>Options</b>, <b>LAN play</b>, <b>Join over the internet</b>. Pick a public room or choose <b>Type a code or address</b>. At home, use <b>This network</b>.</li>
+    <li><b>Host:</b> open <b>Options</b>, <b>LAN play</b>, <b>Host over the internet</b>. Set <b>Room</b> to <b>Public</b> to list it below, or <b>Unlisted</b> to share the code yourself. Then start the game and choose its LAN mode.</li>
+</ul>
+<p>If friends can't connect, follow the router steps in the <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#gamecube-games">GameCube manual</a>.</p>
+</div>
 
-        <section class="page-section" id="rooms">
-            <div class="content-shell">
-                <article class="content-box section-box box-visible">
-                    <div class="rooms-heading">
-                        <h2>Public rooms</h2>
-                        <button id="roomsRefresh" type="button">Refresh</button>
-                    </div>
-                    <p class="rooms-stats" id="roomsStats" aria-live="polite">Checking the room service…</p>
-                    <p class="rooms-updated" id="roomsUpdated"></p>
-                    <p id="roomsError" class="rooms-status rooms-error" role="status" hidden></p>
-
-                    <div class="rooms-filter" id="roomsFilterWrap" hidden>
-                        <label for="roomsFilter">Game</label>
-                        <input
-                            id="roomsFilter"
-                            class="rooms-input"
-                            type="search"
-                            list="roomsGames"
-                            placeholder="Game title or ID"
-                            autocomplete="off"
-                            aria-label="Filter rooms by game"
-                        >
-                        <datalist id="roomsGames"></datalist>
-                        <button id="roomsClear" type="button" hidden>Clear search</button>
-                    </div>
-
-                    <div id="roomsList"></div>
-                    <p class="rooms-note">The console’s GameCube LAN list shows matching rooms with space when <strong>Settings → Online → Downloads</strong> is on. You can enter a code with downloads off.</p>
-                    <p class="rooms-note">Public LAN connections are direct. The host and guests can see each other’s internet addresses.</p>
-                </article>
-            </div>
-        </section>
+<div id="rooms">
+    <div class="rooms-heading">
+        <h2>Public GameCube LAN rooms</h2>
+        <button id="roomsRefresh" type="button">Refresh</button>
+    </div>
+    <p id="roomsStats" aria-live="polite">Checking the room service…</p>
+    <p class="rooms-updated" id="roomsUpdated"></p>
+    <p id="roomsError" class="rooms-status rooms-error" role="status" hidden></p>
+    <div class="rooms-filter" id="roomsFilterWrap" hidden>
+        <label for="roomsFilter">Game</label>
+        <input id="roomsFilter" type="search" list="roomsGames" placeholder="Game title or ID" autocomplete="off">
+        <datalist id="roomsGames"></datalist>
+        <button id="roomsClear" type="button" hidden>Clear search</button>
+    </div>
+    <div id="roomsList"></div>
+    <p class="rooms-note">On the console, the list shows rooms with space when <b>Downloads</b> is on in <b>Settings</b>, <b>Online</b>. Codes also work with it off. LAN connections are direct: the host and guests can see each other's internet addresses.</p>
+</div>
     </main>
 
-    <footer class="site-footer">
-        <div class="site-footer-inner">
-            <div class="site-footer-links">
-                <div class="site-footer-about">
-                    <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
-                </div>
-                <nav aria-labelledby="footerRiftWii">
-                    <h2 id="footerRiftWii">RiftWii</h2>
-                    <ul>
-                        <li><a href="index.html#download">Download</a></li>
-                        <li><a href="index.html#features">Features</a></li>
-                        <li><a href="index.html#tutorials">Tutorials</a></li>
-                        <li><a href="index.html#credits">Credits</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="footerPages">
-                    <h2 id="footerPages">Pages</h2>
-                    <ul>
-                        <li><a href="guide/">Wii Hacking Guide</a></li>
-                        <li><a href="themes.html">Themes</a></li>
-                        <li><a href="apps.html">Apps</a></li>
-                        <li><a href="compatibility.html">Compatibility</a></li>
-                        <li><a href="rooms.html">Rooms</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="footerCommunity">
-                    <h2 id="footerCommunity">Community</h2>
-                    <ul>
-                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
-                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
-                        <li><a href="tutorials/send-a-problem-report.html">Report a problem</a></li>
-                    </ul>
-                </nav>
-            </div>
-            <div class="site-footer-end">
-                <span>Website by Ｄｉａ！♪～☆</span>
-                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
-                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
-            </div>
-        </div>
+    <footer class="bottom">
+        <a href="https://discord.gg/gGsTdjjQaK">Discord</a>
+        <a href="https://github.com/KakarottoCake/Riftwii">GitHub</a>
+        <a href="tutorials/send-a-problem-report.html">Report a problem</a>
+        <a href="credits.html">Credits</a>
+        <p>Free and open source. Website by Ｄｉａ！♪～☆. Not affiliated with Nintendo.</p>
     </footer>
-
-    <script src="java/header.js?v=20261229-1"></script>
-    <script src="java/script.js?v=20261229-1"></script>
-    <script src="java/rooms.js?v=20261228-1"></script>
-<script src="java/lightbox.js?v=20261228-3"></script>
+    <script src="java/rooms.js?v=20261229-2"></script>
     <i id="pageEnd" hidden></i>
 </body>
 </html>

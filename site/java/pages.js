@@ -2,13 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // Going from page to page without a flash. Loaded in the head of every page,
-// before anything is drawn. The fade itself is in css/header.css, and
-// java/header.js keeps the sky moving on from where it was.
+// before anything is drawn. The change itself is in css/site.css.
 (function () {
     "use strict";
 
     if (document.referrer.startsWith(location.origin + "/")) {
-        document.documentElement.classList.add("from-site");
         // The old page stays on screen until this one is complete.
         const wait = document.createElement("link");
         wait.rel = "expect";
@@ -17,7 +15,7 @@
         document.head.append(wait);
     }
 
-    const PAGES = ["/", "/*.html", "/guide/", "/tutorials/*.html"];
+    const PAGES = ["/", "/*.html", "/guide/*", "/tutorials/*"];
 
     // Chrome and Edge build the page behind the scenes while the pointer rests
     // on a link, so it's there at the click.
@@ -47,7 +45,7 @@
     }, { passive: true });
 })();
 
-// The newest RiftWii release, for the home page and the guide. Kept for ten
+// The newest RiftWii release, for the home page. Kept for ten
 // minutes: GitHub answers only 60 questions an hour, and a page people come
 // back to shouldn't start with "Checking..." every time.
 window.newestRelease = async function () {

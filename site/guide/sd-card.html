@@ -1,0 +1,164 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261229-2"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prepare the SD card - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="Pick an SD card for your Wii, format it as FAT32, and copy the homebrew files to it.">
+    <meta property="og:title" content="Prepare the SD card - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="Pick an SD card for your Wii, format it as FAT32, and copy the homebrew files to it.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/guide/sd-card.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../resources/img/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/site.css?v=20261229-2">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="top">
+        <a class="logo" href="../">RiftWii</a>
+        <nav aria-label="Pages">
+            <a href="../features.html">Features</a>
+            <a href="../guide/" aria-current="page">Wii Hacking Guide</a>
+            <a href="../rooms.html">Play online</a>
+            <a href="../apps.html">Apps</a>
+            <a href="../themes.html">Themes</a>
+            <a href="../compatibility.html">Compatibility</a>
+            <a href="../tutorials/">Tutorials</a>
+        </nav>
+    </header>
+
+    <main id="main">
+<div class="text">
+<p class="small"><a href="./">Wii Hacking Guide</a>, part 1 of 5. For the Wii and the Wii Family Edition only.</p>
+<h1>Prepare the SD card</h1>
+<nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <ol>
+        <li><a href="#sd-card">Pick a card</a></li>
+        <li><a href="#sd-check">Check if it says FAT32</a></li>
+        <li><a href="#sd-format">Format the card, if you have to</a></li>
+        <li><a href="#downloads">Download the files</a></li>
+        <li><a href="#sd-copy">Copy them to the card</a></li>
+    </ol>
+</nav>
+
+<section id="sd-card">
+<h2>Pick a card</h2>
+<p>An <b>8, 16 or 32 GB</b> card is the easiest. A microSD card in an SD adapter works too. A USB stick, or an SD card in a USB adapter, doesn't: the first part only works with a card in the slot on the front of the Wii.</p>
+<ol>
+    <li>Turn on the Wii. Point at the round <b>Wii</b> button in the bottom left corner and press <b>A</b>.</li>
+    <li>Choose <b>Wii Settings</b> and read the version in the top right corner. The letter behind it is the region.</li>
+</ol>
+<figure>
+    <img src="img/menu-version.webp" width="854" height="480" loading="lazy" alt="Wii System Settings with Ver. 4.3U marked in the top right corner">
+</figure>
+<table>
+    <thead><tr><th scope="col">Version</th><th scope="col">Card you can use</th></tr></thead>
+    <tbody>
+        <tr><td>4.0 to 4.3</td><td>Any size. 8 to 32 GB is easiest.</td></tr>
+        <tr><td>2.0 to 3.5</td><td>2 GB or smaller only.</td></tr>
+        <tr><td>1.0</td><td><b>Stop:</b> this method doesn't work. <a href="https://wii.hacks.guide/get-started">Use another one</a>.</td></tr>
+    </tbody>
+</table>
+<p>Slide the tiny switch on the side of the card <b>away from the word LOCK</b>.</p>
+</section>
+<section id="sd-check">
+<h2>Check if it says FAT32</h2>
+<p>The Wii only reads cards in a format called FAT32. Put the card in your computer and look:</p>
+<ul>
+    <li><b>Windows:</b> open File Explorer and choose This PC. Right-click the card, choose <b>Properties</b> and read <b>File system</b>.</li>
+    <li><b>Mac:</b> open Disk Utility (in Applications, Utilities). Click the card on the left and read the format under its name.</li>
+    <li><b>Linux:</b> type <code>lsblk -f</code> in a terminal. You want <b>vfat</b> with <b>FAT32</b>.</li>
+</ul>
+<p><b>It says FAT32?</b> Nothing gets erased. Go on to <a href="#downloads">Download the files</a>.</p>
+<p><b>It says exFAT or anything else?</b> Format it in the next step.</p>
+</section>
+<section id="sd-format">
+<h2>Format the card, if you have to</h2>
+<div class="warning"><p id="sd-backup"><b>This erases the whole card.</b> First copy everything on it to a folder on your computer, and check that the files are really there. Then unplug other USB drives, and check the name and size of the drive you choose.</p></div>
+<h3>Windows</h3>
+<ol>
+    <li>Install the <a href="https://www.sdcard.org/downloads/formatter/sd-memory-card-formatter-for-windows-download/">SD Memory Card Formatter</a> and open it.</li>
+    <li>Under <b>Select card</b>, choose your SD card. Check that the size matches.</li>
+    <li>Leave <b>Quick format</b> selected. Click <b>Format</b> and wait until it says it's done.</li>
+    <li>Look at the card's <b>Properties</b> again. It should now say <b>FAT32</b>.</li>
+</ol>
+<p>A card of 64 GB or more, or one that still says exFAT, needs one more tool after that:</p>
+<ol>
+    <li>Get <a href="https://nintendohomebrew.com/guiformat">guiformat</a> and open it.</li>
+    <li>Under <b>Drive</b>, choose your SD card. Check the letter twice.</li>
+    <li>Set <b>Allocation unit size</b> to <b>32768</b> for a 64 GB card, or <b>65536</b> for a bigger one.</li>
+    <li>Leave <b>Quick Format</b> ticked. Click <b>Start</b>, then <b>OK</b>.</li>
+</ol>
+<p>If it says <code>GetLastError()=32</code>, close every File Explorer window and try again. <code>GetLastError()=1117</code> means the card's lock switch is on.</p>
+<h3>Mac</h3>
+<ol>
+    <li>Open <b>Disk Utility</b>. In the <b>View</b> menu, choose <b>Show All Devices</b>.</li>
+    <li>Click your SD card's <b>top line</b> on the left, not the line below it. Check that the size matches.</li>
+    <li>Click <b>Erase</b>. Set <b>Format</b> to <b>MS-DOS (FAT)</b> and <b>Scheme</b> to <b>Master Boot Record</b>. If you don't see Scheme, you clicked the wrong line: cancel and choose the top one.</li>
+    <li>Click <b>Erase</b>, wait, then click <b>Done</b> or <b>Close</b>.</li>
+</ol>
+<h3>Linux</h3>
+<p>The card needs a <b>Master Boot Record</b> (msdos) table with one <b>FAT32</b> partition. Follow the <a href="https://wiki.hacks.guide/wiki/Formatting_an_SD_card/Linux">Linux steps on the Hacks Guide Wiki</a>. Then take the card out, put it back in, and check that <code>lsblk -f</code> says FAT32.</p>
+</section>
+<section id="downloads">
+<h2>Download the files</h2>
+<p>Get them all now. Each link is the official file.</p>
+<table>
+    <thead><tr><th scope="col">File</th><th scope="col">What it's for</th></tr></thead>
+    <tbody>
+        <tr><td><a href="https://github.com/ioncodes/wii-exploits/releases/download/latest/contentbomb.zip">contentbomb.zip</a></td><td>Installs the Homebrew Channel (part 2). Not needed if you have it.</td></tr>
+        <tr><td><a href="https://hbb1.oscwii.org/api/contents/nanddumper_ios/nanddumper_ios.zip">nanddumper_ios.zip</a></td><td>Makes a backup of your Wii (part 3)</td></tr>
+        <tr><td><a href="https://hbb1.oscwii.org/api/contents/priiloader/priiloader.zip">priiloader.zip</a></td><td>Can rescue a Wii whose menu won't start (part 3)</td></tr>
+        <tr><td><a href="https://hbb1.oscwii.org/api/contents/d2x-cios-installer/d2x-cios-installer.zip">d2x-cios-installer.zip</a></td><td>For games from SD or USB (part 4)</td></tr>
+    </tbody>
+</table>
+<p>They're all free. Don't pay for them, and don't take copies from videos or "all in one" packs.</p>
+<details>
+    <summary>A download doesn't work</summary>
+    <p>Get it from the tool's own page: <a href="https://github.com/ioncodes/wii-exploits/releases/tag/latest">Contentbomb</a> (under Assets), <a href="https://oscwii.org/library/app/nanddumper_ios">nanddumper@IOS</a>, <a href="https://oscwii.org/library/app/priiloader">Priiloader</a> or the <a href="https://oscwii.org/library/app/d2x-cios-installer">d2x cIOS installer</a> (not the one that says vWii).</p>
+</details>
+</section>
+<section id="sd-copy">
+<h2>Copy them to the card</h2>
+<ol>
+    <li>Unzip each download. On Windows, right-click it and choose <b>Extract All</b>.</li>
+    <li>Open the first new folder. Select everything <b>inside</b> it and copy it to the top of the SD card.</li>
+    <li>Do the same with the others. The folder <b>apps</b> will already be there, so let your computer <b>merge</b> the folders.
+        <p><b>On a Mac, don't choose Replace:</b> it deletes what's already in the folder. Open both <b>apps</b> folders and copy what's inside instead.</p></li>
+    <li>Compare the card with this list:
+<pre class="tree">SD card
+├ apps
+│  ├ d2x-cios-installer
+│  ├ nanddumper_ios
+│  └ priiloader
+├ private
+│  └ wii
+│     └ title
+│        └ A000, A001 and A002
+└ boot.elf   (may show as just "boot")</pre></li>
+    <li>Eject the card and take it out.</li>
+</ol>
+<p>If you see a folder like <code>SD card / priiloader / apps</code>, move <b>apps</b> up to the top. A file called LICENSE comes with Priiloader and can stay.</p>
+</section>
+<p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/ioncodes/wii-exploits">Contentbomb</a>, the <a href="https://wii.hacks.guide/contentbomb">Wii Hacks Guide</a>, the <a href="https://wiki.hacks.guide/wiki/Formatting_an_SD_card">Hacks Guide Wiki</a> and the ZIP files themselves. Contentbomb's installer is identical to the one on <a href="https://bootmii.org/download/">bootmii.org</a>, and Priiloader's to its <a href="https://github.com/DacoTaco/priiloader/releases">author's release</a>.</p>
+<div class="next"><a class="button" href="homebrew-channel.html">Next: Install the Homebrew Channel</a><a href="./">Back: start of the guide</a></div>
+</div>
+    </main>
+
+    <footer class="bottom">
+        <a href="https://discord.gg/gGsTdjjQaK">Discord</a>
+        <a href="https://github.com/KakarottoCake/Riftwii">GitHub</a>
+        <a href="../tutorials/send-a-problem-report.html">Report a problem</a>
+        <a href="../credits.html">Credits</a>
+        <p>Free and open source. Website by Ｄｉａ！♪～☆. Not affiliated with Nintendo.</p>
+    </footer>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>

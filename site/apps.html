@@ -4,210 +4,78 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script src="java/pages.js?v=20261228-1"></script>
+    <script src="java/pages.js?v=20261229-2"></script>
     <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Apps - RiftWii</title>
-    <meta name="description" content="Homebrew apps, games and emulators for the Wii, the same lineup the Rift Store installs from inside RiftWii.">
-    <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261229-1">
-    <link rel="stylesheet" href="css/header.css?v=20261229-1">
-
-    <meta property="og:title" content="RiftWii Apps">
-    <meta
-        property="og:description"
-        content="Homebrew apps, games and emulators for the Wii, the same lineup the Rift Store installs from inside RiftWii."
-    >
+    <meta name="description" content="Homebrew games, emulators and tools for the Wii. Install them from the Rift Store in RiftWii, or download them here.">
+    <meta property="og:title" content="Apps - RiftWii">
+    <meta property="og:description" content="Homebrew games, emulators and tools for the Wii. Install them from the Rift Store in RiftWii, or download them here.">
     <meta property="og:type" content="website">
-    <meta
-        property="og:image"
-        content="https://riftwii.com/resources/img/home/social.png"
-    >
+    <meta property="og:url" content="https://riftwii.com/apps.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/social.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RiftWii Apps">
-    <meta
-        name="twitter:description"
-        content="Homebrew apps, games and emulators for the Wii, the same lineup the Rift Store installs from inside RiftWii."
-    >
-    <meta
-        name="twitter:image"
-        content="https://riftwii.com/resources/img/home/social.png"
-    >
-    <link
-        rel="icon"
-        type="image/png"
-        href="https://riftwii.com/resources/img/servericon.png"
-    >
+    <link rel="icon" href="resources/img/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css?v=20261229-2">
 </head>
-<!-- "loaded" from the start: this page has no title intro, so the panels are there at once. -->
-<body class="loaded catalogue apps-page">
-    <div class="background">
-        <div class="haze-main"></div>
-        <div class="mist haze-1"></div>
-        <div class="mist haze-2"></div>
-        <div class="stars" id="stars"></div>
-    </div>
-
-    <header class="site-header">
-        <div class="site-header-bar">
-            <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
-                <div role="group" aria-labelledby="menuHome">
-                    <span class="site-nav-heading" id="menuHome">Home page</span>
-                    <a class="only-in-menu" href="index.html">Home</a>
-                    <a class="only-in-menu" href="index.html#download">Download</a>
-                    <a href="index.html#features">Features</a>
-                    <a href="index.html#tutorials">Tutorials</a>
-                    <a class="only-in-menu" href="index.html#socials">Community</a>
-                    <a class="only-in-menu" href="index.html#credits">Credits</a>
-                </div>
-                <div role="group" aria-labelledby="menuPages">
-                    <span class="site-nav-heading" id="menuPages">Pages</span>
-                    <a href="guide/">Wii Hacking Guide</a>
-                    <a href="themes.html">Themes</a>
-                    <a href="apps.html" aria-current="page">Apps</a>
-                    <a href="compatibility.html">Compatibility</a>
-                    <a href="rooms.html">Rooms</a>
-                </div>
-            </nav>
-            <a class="site-download" href="index.html#download">Download</a>
-            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
-        </div>
+<body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="top">
+        <a class="logo" href="./">RiftWii</a>
+        <nav aria-label="Pages">
+            <a href="features.html">Features</a>
+            <a href="guide/">Wii Hacking Guide</a>
+            <a href="rooms.html">Play online</a>
+            <a href="apps.html" aria-current="page">Apps</a>
+            <a href="themes.html">Themes</a>
+            <a href="compatibility.html">Compatibility</a>
+            <a href="tutorials/">Tutorials</a>
+        </nav>
     </header>
 
-    <main class="page-content">
-        <section class="page-section apps-top" id="top">
-            <div class="content-shell">
-                <article class="content-box intro-box section-box">
-                    <h1>Wii homebrew apps</h1>
-                    <p>Browse games, emulators and tools. Install them from the Rift Store on your Wii or download them here for your SD card.</p>
-                    <div class="themes-actions">
-                        <a class="download-button" href="#apps">Browse apps</a>
-                    </div>
-                </article>
+    <main id="main">
+<h1 id="top">Wii homebrew apps</h1>
+<p class="intro">Games, emulators and tools made by fans.</p>
+<div class="text" id="install">
+    <p><b>On your Wii:</b> in RiftWii, open <b>Settings</b>, <b>Online</b>. Turn on <b>Downloads</b>, open <b>Rift Store</b> and pick an app.</p>
+    <p><b>With a computer:</b> download the app here and follow its author's instructions. A single DOL file goes in its own folder under <code>sd:/apps/</code>, named <code>boot.dol</code>.</p>
+</div>
+
+<div id="apps">
+    <div id="appsListView">
+        <div id="appsBrowser" hidden>
+            <div class="filters">
+                <label>Search<input id="appsSearch" type="search" placeholder="Name or author"></label>
+                <label>Console<select id="appsPlatform">
+                    <option value="all">Any</option>
+                    <option value="wii">Wii</option>
+                    <option value="vwii">Wii U vWii</option>
+                    <option value="mini">Wii mini</option>
+                </select></label>
+                <label>Controller<select id="appsControls"><option value="all">Any</option></select></label>
+                <label>Sort by<select id="appsSort">
+                    <option value="name">Name</option>
+                    <option value="new">Newest release</option>
+                </select></label>
             </div>
-        </section>
-
-        <section class="page-section" id="apps">
-            <div class="content-shell">
-                <!-- No reveal-box here: the list is far taller than the screen, so the reveal observer would never see 14% of it. -->
-                <article class="content-box section-box box-visible" id="appsBox">
-                    <div id="appsListView">
-                        <h2>Find an app</h2>
-                        <p>Filter by the console and controllers the app lists. For game tests on hardware or Dolphin, see <a href="compatibility.html">game compatibility</a>.</p>
-                        <p id="appsCount" role="status">Loading the list…</p>
-
-                        <div class="tutorial-browser" id="appsBrowser" hidden>
-                            <div class="tutorial-search-wrap">
-                                <input
-                                    class="tutorial-search"
-                                    id="appsSearch"
-                                    type="search"
-                                    placeholder="Search name or author"
-                                    aria-label="Search apps"
-                                >
-                            </div>
-                            <div class="apps-tabs" id="appsTabs" role="group" aria-label="Categories"></div>
-                            <div class="compat-filters apps-filters" role="group" aria-label="Filters">
-                                <div class="compat-filter">
-                                    <label for="appsPlatform">Console</label>
-                                    <select id="appsPlatform">
-                                        <option value="all">Any</option>
-                                        <option value="wii">Wii</option>
-                                        <option value="vwii">Wii U vWii</option>
-                                        <option value="mini">Wii mini</option>
-                                    </select>
-                                </div>
-                                <div class="compat-filter">
-                                    <label for="appsControls">Controller</label>
-                                    <select id="appsControls"><option value="all">Any</option></select>
-                                </div>
-                                <div class="compat-filter">
-                                    <label for="appsSort">Sort by</label>
-                                    <select id="appsSort">
-                                        <option value="name">Name</option>
-                                        <option value="new">Newest release</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div id="appsList"></div>
-                    </div>
-
-                    <div id="appsDetail" hidden></div>
-                </article>
-            </div>
-        </section>
-
-        <section class="page-section" id="install">
-            <div class="content-shell">
-                <article class="content-box section-box reveal-box">
-                    <span class="box-kicker">INSTALL</span>
-                    <h2>Install an app on your Wii</h2>
-                    <div class="theme-steps">
-                        <div class="theme-step">
-                            <h3>From your Wii</h3>
-                            <p>In <strong>Settings → Online</strong>, turn on <strong>Downloads</strong> and open <strong>Rift Store</strong>. Pick an app and RiftWii downloads and installs it for you.</p>
-                        </div>
-                        <div class="theme-step">
-                            <h3>By hand</h3>
-                            <p>Follow the author’s instructions to unpack an archive. For a single DOL file, create a folder under <code>sd:/apps/</code> and save the file there as <code>boot.dol</code>.</p>
-                        </div>
-                    </div>
-                    <p class="themes-note">
-                        Each app belongs to its author, and its download comes from the author's own page.
-                    </p>
-                </article>
-            </div>
-        </section>
+            <div class="apps-tabs" id="appsTabs" role="group" aria-label="Categories"></div>
+        </div>
+        <p id="appsCount" role="status">Loading the list…</p>
+        <div id="appsList"></div>
+    </div>
+    <div class="text" id="appsDetail" hidden></div>
+</div>
+<p class="small">Each app belongs to its author, and its download comes from the author's own page.</p>
     </main>
 
-    <footer class="site-footer">
-        <div class="site-footer-inner">
-            <div class="site-footer-links">
-                <div class="site-footer-about">
-                    <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
-                </div>
-                <nav aria-labelledby="footerRiftWii">
-                    <h2 id="footerRiftWii">RiftWii</h2>
-                    <ul>
-                        <li><a href="index.html#download">Download</a></li>
-                        <li><a href="index.html#features">Features</a></li>
-                        <li><a href="index.html#tutorials">Tutorials</a></li>
-                        <li><a href="index.html#credits">Credits</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="footerPages">
-                    <h2 id="footerPages">Pages</h2>
-                    <ul>
-                        <li><a href="guide/">Wii Hacking Guide</a></li>
-                        <li><a href="themes.html">Themes</a></li>
-                        <li><a href="apps.html">Apps</a></li>
-                        <li><a href="compatibility.html">Compatibility</a></li>
-                        <li><a href="rooms.html">Rooms</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="footerCommunity">
-                    <h2 id="footerCommunity">Community</h2>
-                    <ul>
-                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
-                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
-                        <li><a href="tutorials/send-a-problem-report.html">Report a problem</a></li>
-                    </ul>
-                </nav>
-            </div>
-            <div class="site-footer-end">
-                <span>Website by Ｄｉａ！♪～☆</span>
-                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
-                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
-            </div>
-        </div>
+    <footer class="bottom">
+        <a href="https://discord.gg/gGsTdjjQaK">Discord</a>
+        <a href="https://github.com/KakarottoCake/Riftwii">GitHub</a>
+        <a href="tutorials/send-a-problem-report.html">Report a problem</a>
+        <a href="credits.html">Credits</a>
+        <p>Free and open source. Website by Ｄｉａ！♪～☆. Not affiliated with Nintendo.</p>
     </footer>
-
-    <script src="java/header.js?v=20261229-1"></script>
-    <script src="java/script.js?v=20261229-1"></script>
-<script src="java/lightbox.js?v=20261228-3"></script>
+    <script src="java/lists.js?v=20261229-2"></script>
     <i id="pageEnd" hidden></i>
 </body>
 </html>
