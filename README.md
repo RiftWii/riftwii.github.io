@@ -20,6 +20,8 @@ The code is in [KakarottoCake/Riftwii](https://github.com/KakarottoCake/Riftwii)
 
 ## Site files
 
+[DESIGN.md](DESIGN.md) says how the pages should look and what to keep. Read it before changing a style.
+
 Each page loads the styles and scripts it needs from `site/css/` and `site/java/`. The shared files cover navigation, the sky, lists and picture previews. See the [site file guide](site/README.md) for the page files and data sources.
 
 `site/java/pages.js` caches the latest GitHub release for ten minutes. `site/download.html` and `site/java/download.js` show its notes and start the full ZIP download after three seconds. The guide links straight to that ZIP. The setup instructions remain at `index.html#download`.

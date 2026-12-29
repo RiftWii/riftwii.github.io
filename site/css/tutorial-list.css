@@ -1,85 +1,42 @@
 /* SPDX-FileCopyrightText: 2026 RiftWii contributors */
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
-.tutorial-list {
-    width: 100%;
-    overflow: hidden;
-    display: grid;
-    gap: 9px;
+#tutorials .content-shell {
+    max-width: 900px;
 }
 
 .tutorial-item {
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    min-height: 54px;
-    padding: 12px 15px;
-    border: 1px solid rgba(126, 195, 255, 0.16);
-    border-radius: 13px;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(27, 55, 112, 0.34),
-            rgba(69, 31, 128, 0.26)
-        );
-    color: #e8f5ff;
+    min-height: 56px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #395579;
     text-decoration: none;
 }
 
-.tutorial-item:hover,
-.tutorial-item:focus-visible {
-    border-color: rgba(105, 222, 255, 0.42);
-    background:
-        linear-gradient(
-            90deg,
-            rgba(37, 91, 160, 0.44),
-            rgba(91, 42, 163, 0.36)
-        );
+.page-content .tutorial-item {
+    color: #f5faff;
 }
 
-.tutorial-item-name {
+.tutorial-item:is(:hover, :focus-visible) {
+    background: var(--bar-raised);
+    text-decoration: underline;
+}
+
+.tutorial-item-main {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .tutorial-item-arrow {
-    flex: 0 0 auto;
-    color: #91e8ff;
-    font-family: Arial, sans-serif;
+    color: var(--bar-accent);
     font-size: 1.2rem;
-}
-
-.tutorial-toggle {
-    width: 100%;
-    min-height: 48px;
-    margin-top: 14px;
-    border: 1px solid rgba(126, 210, 255, 0.24);
-    border-radius: 13px;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(56, 177, 229, 0.13),
-            rgba(142, 71, 255, 0.15)
-        );
-    color: #e7f7ff;
-    font-family: "Rounded", sans-serif;
-    font-size: 0.92rem;
-    cursor: pointer;
-}
-
-.tutorial-toggle:hover,
-.tutorial-toggle:focus-visible {
-    border-color: rgba(126, 225, 255, 0.48);
 }
 
 .tutorial-status {
     padding: 16px 6px;
-    color: rgba(210, 225, 255, 0.68);
-    font-family: Arial, sans-serif;
+    color: var(--bar-text);
 }
 
 .sr-only {
@@ -110,33 +67,14 @@
 
 .tutorial-sort-button {
     min-width: 165px;
-    min-height: 50px;
-    padding: 0 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    border: 1px solid rgba(116, 211, 255, 0.26);
-    border-radius: 14px;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(29, 68, 131, 0.34),
-            rgba(74, 38, 135, 0.30)
-        );
-    color: #eefaff;
-    font-family: "Rounded", sans-serif;
-    font-size: 0.9rem;
-    cursor: pointer;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.05),
-        0 0 22px rgba(73, 203, 255, 0.04);
 }
 
-.tutorial-sort-button:hover,
-.tutorial-sort-button:focus-visible,
 .tutorial-sort-wrap.open .tutorial-sort-button {
-    border-color: rgba(116, 226, 255, 0.55);
+    border-color: var(--bar-accent);
 }
 
 .tutorial-sort-chevron {
@@ -154,126 +92,50 @@
     left: 0;
     right: 0;
     top: calc(100% + 8px);
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    pointer-events: none;
+    display: none;
+    padding: 7px;
+    border: 1px solid #6f95cc;
+    border-radius: var(--control-radius);
+    background: #10264d;
+    box-shadow: 0 12px 24px rgba(0, 0, 20, 0.35);
 }
 
 .tutorial-sort-wrap.open .tutorial-sort-menu {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.tutorial-sort-menu-inner {
-    min-height: 0;
-    overflow: hidden;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 14px;
-    background:
-        linear-gradient(
-            160deg,
-            rgba(12, 31, 82, 0.97),
-            rgba(47, 20, 94, 0.97)
-        );
-    box-shadow:
-        0 14px 32px rgba(0, 0, 25, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(18px);
-}
-
-.tutorial-sort-wrap.open .tutorial-sort-menu-inner {
-    padding: 7px;
-    border-color: rgba(126, 210, 255, 0.20);
+    display: block;
 }
 
 .tutorial-sort-menu button {
     width: 100%;
-    padding: 10px 11px;
+    padding: 12px;
     border: 0;
-    border-radius: 9px;
+    border-radius: 8px;
     background: transparent;
     color: #dcecff;
     text-align: left;
-    font-family: "Rounded", sans-serif;
-    font-size: 0.82rem;
+    font: inherit;
     cursor: pointer;
-    opacity: 0;
 }
 
-.tutorial-sort-wrap.open .tutorial-sort-menu button {
-    opacity: 1;
-}
-
-.tutorial-sort-menu button:hover,
-.tutorial-sort-menu button:focus-visible,
-.tutorial-sort-menu button.active {
+.tutorial-sort-menu button:is(:hover, :focus-visible, .active) {
     color: white;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(59, 211, 255, 0.14),
-            rgba(154, 79, 255, 0.16)
-        );
+    background: #21517a;
 }
 
-.tutorial-item-main {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.tutorial-toggle {
-    position: relative;
-    overflow: hidden;
-}
-
-@media (max-width: 720px) {
-    .tutorial-sort-button {
-        width: 100%;
-    }
-}
-
-.tutorial-sort-wrap.tutorial-sort-hidden {
-    opacity: 0;
-    pointer-events: none;
-    max-width: 0;
-    overflow: hidden;
-}
-
-.tutorial-sort-wrap:not(.tutorial-sort-hidden) {
-    opacity: 1;
-    max-width: 220px;
+.tutorial-sort-hidden {
+    display: none;
 }
 
 .tutorial-toolbar:has(.tutorial-sort-hidden) {
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
 }
 
-@media (max-width: 720px) {
-    .tutorial-sort-wrap:not(.tutorial-sort-hidden) {
-        max-width: 100%;
-    }
-}
-
-/* The tutorial toolbar's single column was "1fr", which cannot shrink below
-   its widest content; the sort button's 165px minimum pushed the whole page
-   wider than a phone. */
 @media (max-width: 720px) {
     .tutorial-toolbar {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .tutorial-sort-button {
+        width: 100%;
         min-width: 0;
-    }
-
-    /* Hidden, the sort control would still keep its row (and a gap) under the
-       search box; closed it takes no height. */
-    .tutorial-sort-wrap.tutorial-sort-hidden {
-        height: 0;
     }
 }

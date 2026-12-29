@@ -4,50 +4,6 @@
 /* The Apps page (apps.html). It reuses the panels, the navigation bar, the
    search box and the filter selects of the Themes and Compatibility pages;
    these rules are the app cards, the category tabs and the detail view. */
-.apps-page .apps-top .content-shell {
-    padding-top: clamp(48px, 9vh, 96px);
-}
-
-.apps-page .content-box h1 {
-    margin: 0 0 14px;
-    font-size: clamp(1.9rem, 4.4vw, 3rem);
-    font-weight: normal;
-    line-height: 1.12;
-    color: #f6fbff;
-    text-shadow:
-        0 0 18px rgba(88, 221, 255, 0.3),
-        0 0 36px rgba(158, 80, 255, 0.22);
-}
-
-.apps-page .content-box h3 {
-    margin: 0 0 6px;
-    font-size: 1.15rem;
-    font-weight: normal;
-    color: #f6fbff;
-}
-
-.apps-page .content-box a {
-    color: #8feaff;
-}
-
-.apps-page .content-box a.download-button {
-    color: #eafdff;
-}
-
-.apps-page .content-box code {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.86em;
-    color: #eafdff;
-    overflow-wrap: anywhere;
-    background: rgba(59, 211, 255, 0.12);
-    padding: 1px 6px;
-    border-radius: 6px;
-}
-
-.apps-page .tutorial-browser {
-    margin-top: 20px;
-}
-
 .apps-page .tutorial-browser[hidden],
 .apps-page [hidden] {
     display: none;
@@ -112,7 +68,7 @@
 .apps-page .compat-filter label {
     font-family: Arial, sans-serif;
     font-size: 0.82rem;
-    color: rgba(190, 206, 245, 0.74);
+    color: #bdd1ed;
 }
 
 .apps-page .compat-filter select {
@@ -125,7 +81,7 @@
     background-repeat: no-repeat;
     background-position: right 14px center;
     background-size: 12px 8px;
-    border: 1px solid rgba(126, 195, 255, 0.3);
+    border: 1px solid #6f95cc;
     border-radius: 12px;
     background-color: rgba(4, 8, 40, 0.55);
     color: #eafdff;
@@ -150,7 +106,7 @@
 
 .apps-page .compat-empty {
     margin-top: 16px;
-    color: rgba(190, 206, 245, 0.8);
+    color: #bdd1ed;
 }
 
 .apps-page .app-grid {
@@ -199,7 +155,7 @@
 
 .apps-page .app-icon-letter {
     font-size: 1.6rem;
-    color: rgba(190, 206, 245, 0.7);
+    color: #bdd1ed;
 }
 
 .apps-page .app-card .app-icon {
@@ -238,7 +194,7 @@
 .apps-page .app-by {
     font-family: Arial, sans-serif;
     font-size: 0.82rem;
-    color: rgba(190, 206, 245, 0.7);
+    color: #bdd1ed;
     overflow-wrap: anywhere;
 }
 
@@ -328,7 +284,7 @@
 .apps-page .app-fact dt {
     font-family: Arial, sans-serif;
     font-size: 0.78rem;
-    color: rgba(190, 206, 245, 0.7);
+    color: #bdd1ed;
 }
 
 .apps-page .app-fact dd {
@@ -355,22 +311,16 @@
     margin-bottom: 4px;
     font-family: Arial, sans-serif;
     font-size: 0.78rem;
-    color: rgba(190, 206, 245, 0.7);
+    color: #bdd1ed;
 }
 
 .apps-page .app-install-tip {
     margin-top: 20px;
-    padding: 12px 16px;
-    border-left: 3px solid rgba(126, 229, 255, 0.6);
-    border-radius: 8px;
-    background: rgba(59, 211, 255, 0.08);
+    padding-top: 16px;
+    border-top: 1px solid #395579;
 }
 
 @media (max-width: 900px) {
-    .apps-page .apps-top .content-shell {
-        padding-top: 14px;
-    }
-
     .apps-page .app-head {
         gap: 14px;
     }

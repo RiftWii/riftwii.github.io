@@ -6,6 +6,8 @@
 
 html {
     color-scheme: dark;
+    /* Base of the shared night sky. */
+    /* avoid-ai-design-ignore: SD9 */
     background: #02051c;
 }
 
@@ -32,17 +34,12 @@ article footer {
 }
 
 a {
-    color: #90e6ff;
+    color: var(--bar-accent);
     text-underline-offset: 0.2em;
 }
 
 a:hover {
     color: white;
-}
-
-:focus-visible {
-    outline: 3px solid #ffdc84;
-    outline-offset: 4px;
 }
 
 article :is(h1, h2),
@@ -78,7 +75,7 @@ article::before {
     grid-column: 2;
     inset: calc(clamp(2rem, 5vw, 4rem) - 2.2rem) 0 0 -2.4rem;
     border: 1px solid #29426d;
-    border-radius: 24px;
+    border-radius: var(--panel-radius);
     background: #081633;
 }
 
@@ -94,7 +91,7 @@ article::before {
 
 article h1 {
     margin: 0;
-    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-size: var(--page-title);
 }
 
 .intro {
@@ -140,11 +137,11 @@ article footer {
 
 article h2 {
     margin: 0 0 1rem;
-    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-size: var(--section-title);
 }
 
 section:target h2 {
-    color: #90e6ff;
+    color: var(--bar-accent);
 }
 
 strong {
@@ -165,7 +162,7 @@ ol li {
 }
 
 ol li::marker {
-    color: #90e6ff;
+    color: var(--bar-accent);
     font-weight: bold;
 }
 
@@ -221,7 +218,7 @@ article footer {
         margin-top: 0.75rem;
         padding: 1.5rem 1.1rem;
         border: 1px solid #29426d;
-        border-radius: 20px;
+        border-radius: var(--panel-radius);
         background: #081633;
     }
 

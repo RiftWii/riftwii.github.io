@@ -17,10 +17,13 @@ body {
 }
 
 body {
+    /* The base color shows through the moving sky. */
+    /* avoid-ai-design-ignore: SD9 */
     background: #02051c;
     color: white;
     font-family: "Rounded", sans-serif;
     overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .page-content {
@@ -30,85 +33,171 @@ body {
     padding: 0 24px 20px;
 }
 
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+.content-shell {
+    width: min(1200px, 100%);
+    margin-inline: auto;
+    padding-block: 12px;
 }
 
 .content-box {
     position: relative;
-    padding: 30px;
-    border: 1px solid rgba(135, 181, 255, 0.18);
-    border-radius: 24px;
-    background: rgba(8, 19, 50, 0.94);
-    overflow: hidden;
+    min-width: 0;
+    padding: clamp(18px, 3vw, 36px);
+    border: 1px solid #29426d;
+    border-radius: var(--panel-radius);
+    background: #081633;
+    overflow-wrap: anywhere;
 }
 
-.intro-box {
-    padding: 36px;
+.content-box :is(h1, h2) {
+    margin: 0 0 12px;
+    color: #f5faff;
+    font-weight: normal;
+    line-height: 1.2;
+    text-wrap: balance;
 }
 
-.box-kicker {
-    display: inline-block;
-    margin-bottom: 10px;
-    color: #8feaff;
-    font-size: 1rem;
-    letter-spacing: 0.14em;
+.content-box h1 {
+    font-size: var(--page-title);
 }
 
-.content-box :is(h2, h1.tutorial-title) {
-    margin: 0 0 14px;
-    font-size: clamp(1.35rem, 2.4vw, 2rem);
-    color: #f6fbff;
+.content-box h2 {
+    font-size: var(--section-title);
 }
 
 .content-box p {
     margin: 0;
-    color: rgba(217, 229, 255, 0.78);
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
-    font-size: 0.98rem;
+    color: #d5e5fa;
+    line-height: 1.6;
+}
+
+.page-content a {
+    color: var(--bar-accent);
+    text-underline-offset: 0.2em;
+}
+
+.page-content a:hover,
+.catalogue-action:hover {
+    color: white;
+}
+
+.catalogue-action {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--bar-accent);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+.page-content .download-button,
+.tutorial-toggle,
+.credits-toggle,
+.tutorial-sort-button,
+.rooms-page #roomsRefresh,
+.rooms-page .room-copy {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 16px;
+    border: 1px solid #6f95cc;
+    border-radius: var(--control-radius);
+    background: #10264d;
+    color: #f5faff;
+    font: 1rem/1.3 "Rounded", sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .download-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 22px;
+    margin-top: 18px;
+}
+
+.page-content :is(.download-button, .tutorial-toggle, .credits-toggle, .tutorial-sort-button, .room-copy):hover,
+.rooms-page #roomsRefresh:hover {
+    background: #173463;
+    border-color: var(--bar-accent);
+}
+
+.page-content .download-button.hero-primary,
+.download-page .download-button {
+    background: var(--bar-accent);
+    border-color: transparent;
+    color: var(--bar-on-accent);
+}
+
+.page-content .download-button.hero-primary:hover,
+.page-content.download-page .download-button:hover {
+    background: var(--bar-accent-hover);
+    color: var(--bar-on-accent);
+}
+
+.credits-toggle,
+.tutorial-toggle {
+    margin-top: 16px;
+}
+
+.grid-image {
+    display: grid;
+    gap: 14px;
+    margin: 18px 0 0;
+}
+
+.grid-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--control-radius);
+}
+
+.tutorial-browser {
+    margin-top: 20px;
+}
+
+.tutorial-search-wrap {
+    display: block;
+    min-width: 0;
+}
+
+.tutorial-search,
+.rooms-page .rooms-input {
+    width: 100%;
     min-height: 44px;
-    padding: 10px 16px;
-    border-radius: 12px;
-    color: #eafdff;
-    text-decoration: none;
-    border: 1px solid rgba(98, 217, 255, 0.25);
-    background:
-        linear-gradient(
-            90deg,
-            rgba(59, 211, 255, 0.13),
-            rgba(154, 79, 255, 0.16)
-        );
+    padding: 10px 14px;
+    border: 1px solid #6f95cc;
+    border-radius: var(--control-radius);
+    background: #071530;
+    color: #eefaff;
+    font: 1rem/1.3 "Rounded", sans-serif;
 }
 
-.download-button:hover,
-.download-button:focus-visible {
-    border-color: rgba(126, 229, 255, 0.52);
+.tutorial-search::placeholder,
+.rooms-input::placeholder {
+    color: #b7c9e5;
 }
 
-@media (max-width: 680px) {
-    .hero {
-        min-height: 92vh;
+@media (max-width: 900px) {
+    .page-content {
+        padding-inline: 12px;
     }
+}
 
-    .content-shell {
-        padding-top: 20px;
+/* The orbit is sized from the title. Keep its original scale at both widths. */
+@media (max-width: 900px) {
+    html body .riftwii {
+        font-size: 2.1rem;
     }
+}
 
-    .content-box,
-    .intro-box {
-        padding: 22px;
+@media (min-width: 901px) {
+    html body .riftwii {
+        font-size: clamp(2rem, 8.5vh, 5.5rem);
     }
 }
 
@@ -121,632 +210,4 @@ body {
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
     }
-}
-
-body.loaded {
-    overflow-y: auto;
-    height: auto;
-}
-
-.hero {
-    align-items: flex-start;
-    padding-top: clamp(120px, 18vh, 190px);
-}
-
-.hero-stack {
-    width: min(980px, 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.section-box {
-    width: 100%;
-}
-
-.page-section {
-    min-height: 0;
-    display: block;
-    scroll-margin-top: 0;
-}
-
-.content-shell {
-    width: min(1200px, 100%);
-    margin: 0 auto;
-    padding: 12px 0;
-}
-
-#features .content-shell {
-    padding-top: 28px;
-}
-
-#credits .content-shell {
-    padding-bottom: 90px;
-}
-
-.hero-intro {
-    width: min(980px, 100%);
-    margin-top: 44px;
-    margin-bottom: 14px;
-}
-
-.release-card {
-    position: relative;
-    min-width: 0;
-    padding: 28px;
-    border: 1px solid rgba(127, 205, 255, 0.20);
-    border-radius: 18px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(23, 50, 107, 0.46),
-            rgba(55, 20, 105, 0.42)
-        );
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.05),
-        0 0 28px rgba(75, 218, 255, 0.05),
-        0 12px 28px rgba(0, 0, 20, 0.12);
-    text-align: center;
-}
-
-.release-type {
-    display: inline-block;
-    margin-bottom: 10px;
-    color: #8feaff;
-    font-size: 0.68rem;
-    letter-spacing: 0.22em;
-}
-
-.release-card h3 {
-    margin: 0 0 12px;
-    color: #f5fbff;
-    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-}
-
-.release-card p {
-    min-height: 0;
-    max-width: 520px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-body.loaded .hero {
-    min-height: 0;
-    padding-bottom: 14px;
-}
-
-body.loaded .hero-intro {
-    margin-bottom: 0;
-}
-
-body.loaded #download .content-shell {
-    padding-top: 14px;
-}
-
-.grid-image {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 16px;
-
-    width: 100%;
-
-    margin: 18px 0 24px;
-}
-
-.grid-image img {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    object-fit: contain;
-
-    border-radius: 16px;
-
-    border:
-        1px solid
-        rgba(120, 211, 255, 0.18);
-
-    box-shadow:
-        0 0 28px
-            rgba(65, 206, 255, 0.08),
-
-        0 0 42px
-            rgba(152, 76, 255, 0.05);
-}
-
-@media (max-width: 650px) {
-    .grid-image {
-        grid-template-columns: 1fr;
-    }
-}
-
-#socials .content-box {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(14, 30, 82, 0.68),
-            rgba(52, 20, 101, 0.54)
-        );
-}
-
-.tutorial-browser {
-    width: 100%;
-    margin-top: 26px;
-}
-
-.tutorial-search-wrap {
-    display: block;
-    width: 100%;
-    margin-bottom: 0;
-}
-
-.tutorial-search {
-    width: 100%;
-    min-height: 50px;
-    padding: 0 17px;
-    border: 1px solid #57769a;
-    border-radius: 14px;
-    background: #071530;
-    color: #eefaff;
-    font-family: "Rounded", sans-serif;
-    font-size: 1rem;
-}
-
-.tutorial-search::placeholder {
-    color: #b7c9e5;
-}
-
-.tutorial-search:focus {
-    border-color: #8feaff;
-}
-
-.social-embed-grid {
-    width: 100%;
-
-    margin-top: 26px;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 20px;
-}
-
-.discord-invite,
-.github-invite {
-    width: 100%;
-    min-width: 0;
-
-    padding:
-        38px
-        40px
-        40px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    justify-content: center;
-
-    text-align: center;
-
-    border-radius: 14px;
-
-    background: #242428;
-
-    box-shadow:
-        0 18px 48px
-            rgba(
-                0,
-                0,
-                25,
-                0.28
-            ),
-        0 0 30px
-            rgba(
-                85,
-                76,
-                255,
-                0.06
-            );
-}
-
-.discord-server-icon {
-    width: 82px;
-    height: 82px;
-
-    margin-bottom: 17px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    border-radius: 22px;
-
-    overflow: hidden;
-
-    background: #ffffff;
-
-    box-shadow:
-        0 5px 15px
-            rgba(
-                0,
-                0,
-                0,
-                0.25
-            );
-}
-
-.discord-server-icon img {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-}
-
-.discord-invite-text,
-.github-invite-text {
-    margin:
-        0
-        0
-        10px
-        !important;
-
-    color:
-        #d6d6db
-        !important;
-
-    font-family:
-        Arial,
-        sans-serif
-        !important;
-
-    font-size:
-        1.05rem
-        !important;
-
-    line-height:
-        1.4
-        !important;
-}
-
-.discord-server-name,
-.github-repo-name {
-    margin:
-        0
-        0
-        28px;
-
-    color:
-        #ffffff;
-
-    font-family:
-        Arial,
-        sans-serif;
-
-    font-size:
-        clamp(
-            1.35rem,
-            2.5vw,
-            2rem
-        );
-
-    font-weight: 700;
-
-    overflow-wrap: anywhere;
-}
-
-.discord-join-button,
-.github-repo-button {
-    width: 100%;
-
-    min-height: 50px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding:
-        12px
-        22px;
-
-    border-radius: 9px;
-
-    color: #ffffff;
-
-    font-family:
-        Arial,
-        sans-serif;
-
-    font-size: 1rem;
-
-    font-weight: 600;
-
-    text-decoration: none;
-
-    box-shadow:
-        0 5px 16px
-            rgba(
-                0,
-                0,
-                0,
-                0.18
-            );
-}
-
-.discord-join-button {
-    background: #5865f2;
-}
-
-.github-repo-button {
-    background: #2f3338;
-
-    border:
-        1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.12
-        );
-}
-
-.discord-join-button:hover,
-.discord-join-button:focus-visible {
-    background: #6875f5;
-}
-
-.github-repo-button:hover,
-.github-repo-button:focus-visible {
-    background: #3a3f45;
-}
-
-@media (max-width: 760px) {
-    .social-embed-grid {
-        grid-template-columns:
-            1fr;
-    }
-}
-
-@media (max-width: 650px) {
-    .discord-invite,
-    .github-invite {
-        padding:
-            30px
-            22px;
-    }
-
-    .discord-server-icon {
-        width: 72px;
-        height: 72px;
-    }
-}
-
-@media (max-width: 900px) {
-    .hero {
-        padding-top: 18px !important;
-    }
-}
-
-/* The title's orbit ring is drawn wider than the screen on a phone. Clipping
-   it at the page edge stops the browser from widening the page to fit it
-   (which also shrank everything else and made the page scroll sideways; on a
-   desktop window it added a sideways scroll bar). */
-html body .page-content {
-    overflow-x: clip;
-}
-
-@media (max-width: 900px) {
-    .page-content {
-        padding-inline: 12px;
-    }
-}
-
-/* ------------------------------------------------------------------
-   Phone and tablet typography and spacing (900px and below)
-
-   The desktop sizes (a 24px spaced-out kicker, 22px headings, 1.7 line
-   height, 30px panel padding, 100px under every section) made a phone page
-   very long. Normal mobile sizes: 15px text, 19px headings, a 13px kicker.
-   This block comes after the older rules and uses "html body" selectors so
-   it wins over their !important overrides.
-   ------------------------------------------------------------------ */
-@media (max-width: 900px) {
-    html body .box-kicker {
-        margin-bottom: 8px;
-        font-size: 0.85rem;
-        letter-spacing: 0.2em;
-    }
-
-    html body .content-box :is(h2, h1.tutorial-title) {
-        margin-bottom: 10px;
-        font-size: 1.25rem;
-        line-height: 1.25;
-    }
-
-    html body .content-box p,
-    html body .credits-notice {
-        font-size: 0.94rem;
-        line-height: 1.55;
-    }
-
-    html body .content-shell,
-    html body.loaded .content-shell,
-    html body.loaded #download .content-shell {
-        padding: 12px 0 28px;
-    }
-
-    html body .content-box,
-    html body .intro-box {
-        padding: 18px;
-        border-radius: 18px;
-    }
-
-    html body .riftwii {
-        font-size: 2.6rem;
-    }
-
-    html body .hero,
-    html body.loaded .hero {
-        padding-bottom: 6px !important;
-    }
-
-    html body .release-card h3 {
-        margin-bottom: 8px;
-        font-size: 1.15rem;
-    }
-
-    html body .download-button {
-        margin-top: 14px;
-    }
-}
-
-/* Screenshots are a grid, not one tall list: three columns on a tablet, two
-   on a phone (down to 320px), the same gap everywhere. */
-@media (max-width: 900px) {
-    html body .grid-image {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-        margin: 12px 0 16px;
-    }
-
-    html body .grid-image img {
-        border-radius: 10px;
-    }
-}
-
-@media (max-width: 599px) {
-    html body .grid-image {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* Phone hero */
-@media (max-width: 900px) {
-    html body .hero,
-    html body.loaded .hero {
-        padding-top: 30px !important;
-        padding-bottom: 0 !important;
-    }
-
-    html body .riftwii {
-        font-size: 2.1rem;
-    }
-
-    html body .hero-intro {
-        margin: 8px auto 0;
-        padding: 0 6px;
-        max-width: 34em;
-        background: none;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        text-align: center;
-    }
-
-    html body .hero-intro h2 {
-        margin: 0 0 4px;
-        font-size: 1rem;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        line-height: 1.3;
-    }
-
-    html body .hero-intro p {
-        margin: 0;
-        font-size: 0.82rem;
-        line-height: 1.45;
-        text-wrap: balance;
-        color: rgba(215, 232, 255, 0.68);
-    }
-
-    html body #download .content-shell {
-        padding-top: 4px;
-        padding-bottom: 20px;
-    }
-
-    html body #download .content-box {
-        display: flex;
-        flex-direction: column;
-        padding: 14px 16px 16px;
-    }
-
-    html body #download .box-kicker {
-        margin-bottom: 4px;
-    }
-}
-
-/* Desktop hero */
-@media (min-width: 901px) {
-    html body .hero,
-    html body.loaded .hero {
-        padding-top: clamp(14px, 4.5vh, 56px) !important;
-        padding-bottom: 0 !important;
-    }
-
-    html body .riftwii {
-        font-size: clamp(2rem, 8.5vh, 5.5rem);
-    }
-
-    html body .hero-intro {
-        margin: clamp(6px, 1.8vh, 18px) auto 0;
-        padding: 0 6px;
-        width: min(40em, 100%);
-        background: none;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        text-align: center;
-    }
-
-    html body .hero-intro h2 {
-        margin: 0 0 clamp(2px, 0.6vh, 6px);
-        font-size: clamp(0.9rem, 2.6vh, 1.25rem);
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        line-height: 1.3;
-    }
-
-    html body .hero-intro p {
-        margin: 0;
-        font-size: clamp(0.75rem, 1.9vh, 0.95rem);
-        line-height: 1.45;
-        text-wrap: balance;
-        color: rgba(215, 232, 255, 0.68);
-    }
-
-    html body #download {
-        min-height: 0;
-    }
-
-    html body #download .content-shell,
-    html body.loaded #download .content-shell {
-        padding-top: clamp(4px, 1.5vh, 14px);
-        padding-bottom: 40px;
-    }
-
-    html body #download .content-box {
-        padding-top: clamp(12px, 2.5vh, 28px);
-        padding-bottom: clamp(12px, 2.5vh, 28px);
-    }
-}
-
-body.loaded :is(a, button, input, select, summary):focus-visible {
-    outline: 2px solid #bdf1ff;
-    outline-offset: 3px;
 }

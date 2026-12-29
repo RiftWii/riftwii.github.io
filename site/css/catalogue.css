@@ -1,51 +1,35 @@
 /* SPDX-FileCopyrightText: 2026 RiftWii contributors */
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
-/* The Themes page (themes.html). It reuses the panels, the navigation bar
-   and the search box above; these rules are only what is special to it:
-   the title, the grid of theme cards and the numbered steps. */
-.themes-page .themes-top .content-shell {
-    padding-top: clamp(48px, 9vh, 96px);
-}
-
-.themes-page .content-box h1 {
-    margin: 0 0 14px;
-    font-size: clamp(1.9rem, 4.4vw, 3rem);
-    font-weight: normal;
-    line-height: 1.12;
-    color: #f6fbff;
-    text-shadow:
-        0 0 18px rgba(88, 221, 255, 0.3),
-        0 0 36px rgba(158, 80, 255, 0.22);
-}
-
 .themes-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 }
 
-.themes-actions .download-button {
-    margin-top: 22px;
+/* These pages explain things in sentences. The rounded font has one weight, so
+   button names in bold would not stand out in it. */
+.catalogue p {
+    font-family: system-ui, sans-serif;
 }
 
-.themes-page .content-box h3 {
+.catalogue :is(p, li) :is(b, strong) {
+    color: #f5faff;
+}
+
+.catalogue p + h3 {
+    margin-top: 18px;
+}
+
+.catalogue :where(.content-box) h3 {
     margin: 0 0 6px;
     font-size: 1.15rem;
     font-weight: normal;
-    color: #f6fbff;
+    color: #f5faff;
     overflow-wrap: anywhere;
 }
 
-.themes-page .content-box a {
-    color: #8feaff;
-}
-
-.themes-page .content-box a.download-button {
-    color: #eafdff;
-}
-
-.themes-page .content-box code {
+.catalogue .content-box code {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-size: 0.86em;
     color: #eafdff;
@@ -53,14 +37,6 @@
     background: rgba(59, 211, 255, 0.12);
     padding: 1px 6px;
     border-radius: 6px;
-}
-
-.themes-page .tutorial-browser {
-    margin-top: 20px;
-}
-
-.themes-page .tutorial-search[hidden] {
-    display: none;
 }
 
 .themes-page .themes-note {
@@ -79,11 +55,11 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    overflow: hidden;
 }
 
 .theme-preview {
     aspect-ratio: 4 / 3;
+    border-radius: 12px 12px 0 0;
     display: grid;
     place-items: center;
     background: rgba(4, 8, 40, 0.55);
@@ -94,11 +70,12 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: inherit;
     display: block;
 }
 
 .theme-no-preview {
-    color: rgba(190, 206, 245, 0.74);
+    color: #bdd1ed;
     font-family: Arial, sans-serif;
     font-size: 0.9rem;
 }
@@ -116,7 +93,7 @@
 }
 
 .themes-page .content-box .theme-by {
-    color: rgba(190, 206, 245, 0.74);
+    color: #bdd1ed;
     font-size: 0.92rem;
     overflow-wrap: anywhere;
 }
@@ -142,7 +119,7 @@
 }
 
 .theme-hash {
-    color: rgba(190, 206, 245, 0.74);
+    color: #bdd1ed;
     font-family: Arial, sans-serif;
     font-size: 0.8rem;
 }
@@ -160,15 +137,11 @@
 }
 
 .theme-empty {
-    padding: 22px;
-    border: 1px solid rgba(135, 181, 255, 0.2);
-    border-radius: 18px;
-    background: rgba(4, 8, 40, 0.35);
-    text-align: center;
+    padding-block: 22px;
 }
 
 .themes-page .content-box .theme-status {
-    color: rgba(190, 206, 245, 0.74);
+    color: #bdd1ed;
 }
 
 .theme-steps {
@@ -177,18 +150,6 @@
     margin-top: 22px;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     counter-reset: theme-step;
-}
-
-.theme-step {
-    padding: 18px;
-    border: 1px solid rgba(126, 195, 255, 0.16);
-    border-radius: 18px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(25, 57, 118, 0.34),
-            rgba(73, 31, 132, 0.28)
-        );
 }
 
 .theme-step::before {
@@ -201,7 +162,7 @@
     margin-bottom: 10px;
     border: 1px solid rgba(126, 229, 255, 0.5);
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(59, 211, 255, 0.3), rgba(154, 79, 255, 0.34));
+    background: #103858;
     color: #eafdff;
 }
 
@@ -226,69 +187,6 @@
     color: #9feaff;
 }
 
-@media (max-width: 900px) {
-    .themes-page .themes-top .content-shell {
-        padding-top: 14px;
-    }
-
-    .theme-step,
-    .theme-card-body {
-        padding: 14px;
-    }
-}
-
-/* The Compatibility page (compatibility.html). It reuses the panels, the
-   navigation bar and the search box above; these rules are only what is
-   special to it: the title, the filters, the game rows and the status pills. */
-.compatibility-page .compatibility-top .content-shell {
-    padding-top: clamp(48px, 9vh, 96px);
-}
-
-.compatibility-page .content-box h1 {
-    margin: 0 0 14px;
-    font-size: clamp(1.9rem, 4.4vw, 3rem);
-    font-weight: normal;
-    line-height: 1.12;
-    color: #f6fbff;
-    text-shadow:
-        0 0 18px rgba(88, 221, 255, 0.3),
-        0 0 36px rgba(158, 80, 255, 0.22);
-}
-
-.compatibility-page .content-box h3 {
-    margin: 0 0 6px;
-    font-size: 1.15rem;
-    font-weight: normal;
-    color: #f6fbff;
-    overflow-wrap: anywhere;
-}
-
-.compatibility-page .content-box a {
-    color: #8feaff;
-}
-
-.compatibility-page .content-box a.download-button {
-    color: #eafdff;
-}
-
-.compatibility-page .content-box code {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.86em;
-    color: #eafdff;
-    overflow-wrap: anywhere;
-    background: rgba(59, 211, 255, 0.12);
-    padding: 1px 6px;
-    border-radius: 6px;
-}
-
-.compatibility-page .tutorial-browser {
-    margin-top: 20px;
-}
-
-.compatibility-page .tutorial-search[hidden] {
-    display: none;
-}
-
 .compatibility-page .compat-filters {
     display: flex;
     flex-wrap: wrap;
@@ -308,14 +206,14 @@
 .compatibility-page .compat-filter label {
     font-family: Arial, sans-serif;
     font-size: 0.82rem;
-    color: rgba(190, 206, 245, 0.74);
+    color: #bdd1ed;
 }
 
 .compatibility-page .compat-filter select {
     width: 100%;
     max-width: 100%;
     padding: 9px 12px;
-    border: 1px solid rgba(126, 195, 255, 0.3);
+    border: 1px solid #6f95cc;
     border-radius: 12px;
     background: rgba(4, 8, 40, 0.55);
     color: #eafdff;
@@ -343,7 +241,7 @@
     margin: 4px 0 0;
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-size: 0.85rem;
-    color: rgba(190, 206, 245, 0.74);
+    color: #bdd1ed;
     overflow-wrap: anywhere;
 }
 
@@ -395,10 +293,6 @@
 }
 
 @media (max-width: 900px) {
-    .compatibility-page .compatibility-top .content-shell {
-        padding-top: 14px;
-    }
-
     .compatibility-page .compat-card {
         padding: 14px;
     }
@@ -426,8 +320,6 @@ body.catalogue #top .intro-box {
 
 body.catalogue #top h1 {
     margin: 0;
-    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-    text-shadow: none;
 }
 
 body.catalogue #top p {
@@ -445,8 +337,7 @@ body.catalogue #top .themes-actions {
     gap: 0;
 }
 
-body.catalogue #top a.download-button,
-.catalogue-action {
+body.catalogue #top a.download-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -456,21 +347,26 @@ body.catalogue #top a.download-button,
     font: inherit;
     font-size: 1rem;
     background: none;
-    color: #9deaff;
+    color: var(--bar-accent);
     text-decoration: underline;
     text-underline-offset: 4px;
     border: none;
-    box-shadow: none;
-    cursor: pointer;
-    transform: none;
 }
 
-body.catalogue .content-box :is(.theme-card, .compat-card, a.app-card, .room-card) {
+body.catalogue #top a.download-button:hover {
+    color: white;
+}
+
+/* The list panel is the reading surface. Only clickable entries need a fill. */
+body.catalogue .content-box :is(.compat-card, .room-card) {
+    padding-inline: 0;
+    border-top: 1px solid #395579;
+}
+
+body.catalogue .content-box :is(.theme-card, a.app-card) {
     background: #11264a;
     border: 1px solid #314b70;
-    border-radius: 12px;
-    box-shadow: none;
-    transform: none;
+    border-radius: var(--control-radius);
 }
 
 body.catalogue .content-box a.app-card:is(:hover, :focus-visible) {
@@ -575,13 +471,12 @@ body.catalogue .compat-info p {
 
 body.catalogue .compat-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 14px;
+    gap: 14px 32px;
 }
 
 body.catalogue .compat-card .compat-meta {
     gap: 8px 12px;
-    border-top: 1px solid #314b70;
-    padding-top: 12px;
+    padding-top: 4px;
     font: 0.9rem/1.45 Arial, sans-serif;
 }
 

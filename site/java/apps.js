@@ -228,7 +228,6 @@
         const head = el("div", "app-head");
         head.appendChild(icon(app, true));
         const titles = el("div", "app-head-text");
-        titles.appendChild(el("span", "box-kicker", label(CATEGORIES, app.category).toUpperCase()));
         titles.appendChild(el("h2", null, app.name));
         titles.appendChild(el("p", "app-by", "by " + (app.author || "unknown")));
         head.appendChild(titles);
@@ -239,6 +238,9 @@
 
         const dl = app.download || {};
         const facts = el("dl", "app-facts");
+        if (app.category) {
+            facts.appendChild(fact("Category", label(CATEGORIES, app.category)));
+        }
         if (app.version) facts.appendChild(fact("Version", app.version));
         if (app.released) facts.appendChild(fact("Released", formatDate(app.released)));
         const size = formatSize(dl.size);
@@ -254,7 +256,7 @@
         const actions = el("div", "themes-actions");
         const dlUrl = httpsUrl(dl.url);
         if (dlUrl) {
-            const a = el("a", "download-button", "Download");
+            const a = el("a", "download-button hero-primary", "Download");
             a.href = dlUrl;
             a.rel = "noopener noreferrer";
             actions.appendChild(a);

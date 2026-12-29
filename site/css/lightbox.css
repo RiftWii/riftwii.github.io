@@ -9,13 +9,6 @@ img.tutorial-image,
     cursor: zoom-in;
 }
 
-.grid-image img:focus-visible,
-img.tutorial-image:focus-visible,
-.theme-preview img:focus-visible {
-    outline: 3px solid #78d3ff;
-    outline-offset: 3px;
-}
-
 html.lightbox-open {
     overflow: hidden;
 }
@@ -103,7 +96,8 @@ html.lightbox-open {
 }
 
 .lightbox-button:focus-visible {
-    outline: 3px solid #78d3ff;
+    /* The viewer stays dark even in the light guide. */
+    outline: 3px solid #ffdc84;
     outline-offset: 2px;
 }
 

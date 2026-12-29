@@ -11,29 +11,20 @@
     overflow-wrap: anywhere;
 }
 
-.download-page h1 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-}
-
-.download-page .content-box :is(p, li) {
-    color: #d5e5fa;
-    font: 1rem/1.6 "Rounded", sans-serif;
-}
-
-.download-page a:not(.download-button) {
-    color: #90eaff;
-    text-underline-offset: 4px;
+/* Give the countdown and manual link priority over the release notes. */
+.download-page section.content-box {
+    padding-inline: 4px;
+    background: transparent;
+    border: 0;
 }
 
 .download-page .download-button {
     margin: 1rem 0;
-    background: #8feaff;
-    color: #081936;
 }
 
-.download-page .download-button:hover {
-    background: #c4f5ff;
+#changes {
+    color: #d5e5fa;
+    line-height: 1.6;
 }
 
 #changes > *, #changes li {
