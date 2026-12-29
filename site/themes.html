@@ -93,10 +93,8 @@
             <div class="content-shell">
                 <article class="content-box section-box">
                     <h2>Pick a theme</h2>
-                    <p id="count" role="status">Loading the list…</p>
-
                     <div class="tutorial-browser">
-                        <div class="tutorial-search-wrap">
+                        <div class="theme-toolbar">
                             <input
                                 class="tutorial-search"
                                 id="themeSearch" disabled
@@ -105,8 +103,12 @@
                                 aria-label="Search themes"
                                 hidden
                             >
+                            <label class="theme-music">
+                                <input id="themeMusic" type="checkbox" disabled>
+                                With music
+                            </label>
+                            <p id="count" role="status">Loading the list…</p>
                         </div>
-                        <label class="theme-music"><input id="themeMusic" type="checkbox" disabled> With music</label>
                         <div id="themeList"></div>
                     </div>
 
