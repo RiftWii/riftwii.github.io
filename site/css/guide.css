@@ -15,15 +15,12 @@
     --text: #dbe7fa;
     --soft: #b7cae8;
     --bright: #f5faff;
-    --link: #90e6ff;
+    --link: #8feaff;
     --main: #8feaff;
     --main-hover: #c4f5ff;
     --on-main: #081936;
-    --focus: #ffdc84;
     --wii: #8feaff;
-    --wii-back: #0d3454;
     --computer: #d6bcff;
-    --computer-back: #33235f;
     --danger: #ff9aa5;
     --danger-back: #38132a;
     --danger-line: #a34257;
@@ -33,7 +30,6 @@
     --good: #82e6b0;
     --good-back: #0d322f;
     --good-line: #2f7c68;
-    --shadow: 0 18px 44px rgba(0, 0, 20, 0.45);
     --folder: #ffd27a;
 }
 
@@ -41,6 +37,7 @@
     color-scheme: light;
     --page: #e3edf7;
     /* The Wii Menu's pale, finely lined background. */
+    /* avoid-ai-design-ignore: L10 */
     --sky: repeating-linear-gradient(rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 4px), linear-gradient(#f3f8fd, #d5e3f1);
     --panel: #ffffff;
     --panel-raised: #eff5fb;
@@ -54,11 +51,8 @@
     --main: #075f86;
     --main-hover: #0a7aab;
     --on-main: #ffffff;
-    --focus: #b35c00;
     --wii: #075f86;
-    --wii-back: #dff2fb;
     --computer: #6a35b5;
-    --computer-back: #efe6fc;
     --danger: #96192d;
     --danger-back: #fdecee;
     --danger-line: #dc8c99;
@@ -68,7 +62,6 @@
     --good: #0b6647;
     --good-back: #e4f7ee;
     --good-line: #82c5a8;
-    --shadow: 0 12px 30px rgba(52, 84, 126, 0.18);
     --folder: #e3a62c;
 }
 
@@ -97,7 +90,7 @@ body {
     min-height: 100vh;
     color: var(--text);
     font: 1.0625rem/1.6 system-ui, sans-serif;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 /* Light mode has its own background instead of the night sky. */
@@ -117,17 +110,6 @@ a {
 b,
 strong {
     color: var(--bright);
-}
-
-:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 3px;
-    border-radius: 6px;
-}
-
-h1:focus,
-main:focus {
-    outline: none;
 }
 
 .icons {
@@ -157,9 +139,7 @@ h3,
 h4,
 .button,
 .place,
-.console-card strong,
-.next-grid strong,
-.ahead b {
+.next-grid strong {
     font-family: "Rounded", system-ui, sans-serif;
     font-weight: normal;
 }
@@ -174,9 +154,12 @@ h4 {
     text-wrap: balance;
 }
 
-h1,
+h1 {
+    font-size: var(--page-title);
+}
+
 .step-head h2 {
-    font-size: clamp(1.55rem, 1.2rem + 1.7vw, 2.2rem);
+    font-size: var(--section-title);
 }
 
 h3 {
@@ -208,10 +191,12 @@ code {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    min-height: 44px;
     padding: 0.6rem 1.25rem;
     border: 1px solid var(--line-strong);
-    border-radius: 14px;
+    border-radius: var(--control-radius);
     background: var(--panel-raised);
     color: var(--bright);
     font-size: 1rem;
@@ -267,9 +252,8 @@ body .site-header {
     flex-direction: column;
     max-height: calc(100vh - 2rem);
     border: 1px solid var(--line);
-    border-radius: 24px;
+    border-radius: var(--panel-radius);
     background: var(--panel);
-    box-shadow: var(--shadow);
 }
 
 .map {
@@ -280,48 +264,13 @@ body .site-header {
     padding: 0.7rem;
 }
 
-.map-part,
-.map-home {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 46px;
-    padding: 0.3rem 0.6rem 0.3rem 0.4rem;
-    border-radius: 12px;
-    color: var(--bright);
-    font-family: "Rounded", system-ui, sans-serif;
-    font-size: 1.02rem;
-    text-decoration: none;
-}
-
-.map-home {
-    color: var(--link);
-}
-
-.part-number {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 50%;
-    color: var(--soft);
-    font-size: 0.95rem;
-    line-height: 1;
-}
-
-.map-part[aria-current] .part-number {
-    border-color: var(--main);
-    background: var(--main);
-    color: var(--on-main);
-}
-
 .map ol {
-    margin: 0.15rem 0 0.5rem 1.33rem;
-    padding: 0 0 0 0.6rem;
-    border-left: 2px solid var(--line);
-    list-style: none;
+    margin: 0;
+    padding-left: 1.6rem;
+}
+
+.map li::marker {
+    color: var(--main);
 }
 
 .map ol a {
@@ -341,11 +290,6 @@ body .site-header {
     color: var(--bright);
 }
 
-.layout-wide {
-    display: block;
-    container: start / inline-size;
-}
-
 main > * + * {
     margin-top: 1.5rem;
 }
@@ -354,20 +298,15 @@ main > * + * {
     padding-inline: 0.5rem;
 }
 
-.part-count {
-    color: var(--main);
-    font-family: "Rounded", system-ui, sans-serif;
-}
-
 .part-head h1 {
     margin-bottom: 0.4rem;
 }
 
-.layout:not(.layout-wide) main {
+.layout main {
     counter-reset: step;
 }
 
-.layout:not(.layout-wide) .step-head h2::before {
+.layout .step-head h2::before {
     content: counter(step) ". ";
     color: var(--main);
 }
@@ -380,18 +319,15 @@ main {
     counter-increment: step;
     padding: 2rem 2.2rem;
     border: 1px solid var(--line);
-    border-radius: 24px;
+    border-radius: var(--panel-radius);
     background: var(--panel);
-    box-shadow: var(--shadow);
 }
 
-.step > * + *,
-.start > * + *,
-#sd-format > h3 + div > * + * {
+.step > * + * {
     margin-top: 1.35rem;
 }
 
-.step > :is(p, .plain) {
+.step > p {
     max-width: 44rem;
 }
 
@@ -416,19 +352,14 @@ main {
     align-self: start;
     width: 4.2rem;
     height: 4.2rem;
-    border: 1.5px solid currentColor;
-    border-radius: 20px;
-    background: var(--wii-back);
     color: var(--wii);
 }
 
 .step-icon-computer {
-    background: var(--computer-back);
     color: var(--computer);
 }
 
-.step-icon svg,
-.ahead svg {
+.step-icon svg {
     width: 2.4rem;
     height: 2.4rem;
     fill: none;
@@ -491,12 +422,6 @@ main {
 
 .step > .sources {
     max-width: none;
-}
-
-.links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
 }
 
 /* ---- Warnings ---- */
@@ -628,23 +553,8 @@ main {
     margin-top: 0.5rem;
 }
 
-.tasks > li > :is(figure, table, .tree, .button, pre) {
+.tasks > li > :is(figure, .tree) {
     margin-top: 0.8rem;
-}
-
-/* Commands to type: the box scrolls sideways, not the page. */
-.tasks > li > pre {
-    overflow-x: auto;
-    padding: 0.8rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--panel-raised);
-}
-
-.tasks > li > pre code {
-    padding: 0;
-    background: none;
-    white-space: pre;
 }
 
 /* With room for it, the picture stands beside its words. */
@@ -658,30 +568,6 @@ main {
         grid-row: 1 / span 6;
         margin: 0 0 0 1.3rem;
     }
-
-    .tasks-downloads > li {
-        grid-template-columns: 1.4rem minmax(0, 1fr) auto;
-        grid-template-rows: auto;
-        align-items: center;
-    }
-
-    .tasks-downloads > li > .button {
-        grid-column: 3;
-        margin: 0;
-    }
-}
-
-.plain {
-    padding-left: 1.5rem;
-}
-
-.plain li + li {
-    margin-top: 0.5rem;
-}
-
-.plain li::marker {
-    color: var(--link);
-    font-family: "Rounded", system-ui, sans-serif;
 }
 
 /* ---- Pictures ---- */
@@ -695,13 +581,9 @@ figure {
     width: min(100%, 34rem);
     height: auto;
     border: 1px solid var(--line-strong);
-    border-radius: 14px;
+    border-radius: var(--control-radius);
     background: #000;
     cursor: zoom-in;
-}
-
-.screen-small img {
-    width: min(100%, 15rem);
 }
 
 .screen figcaption {
@@ -710,190 +592,8 @@ figure {
     font-size: 0.95rem;
 }
 
-/* ---- Text beside a picture ---- */
-
-.split {
-    display: grid;
-    gap: 1.35rem 1.8rem;
-}
-
-.split > div > * + * {
-    margin-top: 0.8rem;
-}
-
-@media (min-width: 48rem) {
-    .split {
-        grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, 24rem));
-    }
-}
-
-/* Console links */
-.consoles {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
-}
-
-/* A console looks like a channel on the Wii Menu, in light and dark: the photos
-   have a white background. */
-.console-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    overflow: hidden;
-    border: 3px solid #a3b7cd;
-    border-radius: 24px;
-    background: #fff;
-    box-shadow: var(--shadow);
-    color: #43546b;
-    font: inherit;
-    line-height: 1.4;
-    text-align: left;
-    text-decoration: none;
-}
-
-.console-card:hover {
-    border-color: #22b4e6;
-}
-
-.console-photo {
-    display: grid;
-    place-items: center;
-    height: 12rem;
-    padding: 1rem;
-}
-
-.console-photo img {
-    width: 100%;
-    height: 10rem;
-    object-fit: contain;
-}
-
-.console-words {
-    flex: 1;
-    display: block;
-    padding: 0.85rem 1.1rem 1.05rem;
-    border-top: 1px solid #ccd8e4;
-    background: linear-gradient(#f3f7fb, #dfe8f1);
-}
-
-.console-card strong {
-    display: block;
-    margin-bottom: 0.15rem;
-    color: #10233f;
-    font-size: 1.25rem;
-}
-
-.start {
-    padding-top: 1rem;
-}
-
-.start > h1 {
-    font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem);
-}
-
-.start > .lead {
-    max-width: 44rem;
-    color: var(--text);
-    font-size: 1.2rem;
-}
-
 #console > .lead {
     margin-top: 0.5rem;
-}
-
-#consoleQuestion {
-    font-size: 1.5rem;
-}
-
-#console > .consoles {
-    margin-top: 1rem;
-}
-
-.start > .sources {
-    background: var(--panel);
-    padding: 0.9rem 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-}
-
-.ahead {
-    background: var(--panel);
-    padding: 1.5rem 1.7rem 1.7rem;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-}
-
-.ahead ol {
-    display: grid;
-    gap: 1.1rem;
-    margin-top: 1.1rem;
-    padding: 0;
-    list-style: none;
-}
-
-.ahead li {
-    position: relative;
-    display: grid;
-    grid-template-columns: 3.4rem minmax(0, 1fr);
-    column-gap: 0.9rem;
-    line-height: 1.4;
-}
-
-.ahead svg {
-    grid-row: 1 / span 2;
-    width: 3.4rem;
-    height: 3.4rem;
-    padding: 0.7rem;
-    border-radius: 50%;
-    background: var(--wii-back);
-    color: var(--wii);
-}
-
-.ahead b {
-    align-self: end;
-    font-size: 1.08rem;
-}
-
-.ahead span {
-    color: var(--soft);
-    font-size: 0.97rem;
-}
-
-@container start (min-width: 56rem) {
-    .consoles {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-@container start (min-width: 48rem) {
-    .ahead ol {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 1.2rem;
-    }
-
-    .ahead li {
-        display: block;
-    }
-
-    .ahead :is(b, span) {
-        display: block;
-    }
-
-    .ahead b {
-        margin-top: 0.7rem;
-    }
-
-    /* The path from one icon to the next. */
-    .ahead li + li::before {
-        content: "";
-        position: absolute;
-        right: calc(100% + 0.2rem);
-        top: 1.65rem;
-        width: calc(100% - 3.6rem);
-        border-top: 2px dashed var(--line-strong);
-    }
 }
 
 /* ---- Downloads ---- */
@@ -903,13 +603,12 @@ figure {
     align-items: center;
     flex-wrap: wrap;
     gap: 0.9rem 1.25rem;
-    padding: 1.2rem 1.3rem;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: var(--panel-raised);
+    padding-block: 1.2rem;
+    border-block: 1px solid var(--line);
 }
 
 .download > div {
+    min-width: 0;
     flex: 1 1 16rem;
 }
 
@@ -1037,105 +736,14 @@ figure {
     vertical-align: top;
 }
 
+/* Whole words set the width of a column, or a phone breaks "Homebrew" in two. */
+.facts a {
+    overflow-wrap: break-word;
+}
+
 .facts th {
     color: var(--soft);
     font-weight: normal;
-}
-
-/* ---- The four rounds ---- */
-
-.rounds {
-    scroll-margin-top: 1rem;
-    padding: 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--panel-raised);
-}
-
-.round {
-    display: grid;
-    gap: 1.1rem;
-}
-
-.round + .round {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line-strong);
-}
-
-.round-name {
-    font-size: 1.3rem;
-}
-
-.round-done {
-    color: var(--good);
-}
-
-@media (min-width: 48rem) {
-    .round {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
-        column-gap: 1.4rem;
-    }
-
-    .round > figure {
-        grid-column: 2;
-        grid-row: 1 / span 3;
-    }
-}
-
-.values {
-    margin: 0;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--panel);
-    overflow: hidden;
-}
-
-.values > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.6rem 1.1rem;
-}
-
-.values > div + div {
-    border-top: 1px solid var(--line);
-}
-
-.values dd {
-    margin: 0;
-    color: var(--bright);
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-}
-
-/* The two lines that differ from round to round. */
-.values .changes {
-    background: var(--wii-back);
-}
-
-.values .changes dd {
-    color: var(--main);
-    font-size: 1.7rem;
-    line-height: 1.2;
-}
-
-/* ---- Protection, next steps ---- */
-
-.kit > div {
-    padding: 1.2rem 0;
-    border-top: 1px solid var(--line);
-}
-
-.kit > div:first-child {
-    border-top: 0;
-    padding-top: 0;
-}
-
-.kit p {
-    max-width: 44rem;
-    margin-top: 0.35rem;
 }
 
 .next-grid {
@@ -1176,22 +784,6 @@ figure {
     display: block;
     color: var(--link);
     font-size: 1.15rem;
-}
-
-.term {
-    background: var(--panel);
-    padding: 1rem 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    color: var(--soft);
-}
-
-.term:not(.split) > * + * {
-    margin-top: 0.6rem;
-}
-
-.term ul {
-    padding-left: 1.3rem;
 }
 
 /* ---- Folded help ---- */
@@ -1264,29 +856,8 @@ details.help > :is(ul, ol) {
     padding-left: 1.3rem;
 }
 
-details.help li + li,
-.thanks li + li {
+details.help li + li {
     margin-top: 0.35rem;
-}
-
-.thanks {
-    font-size: 0.95rem;
-}
-
-/* ---- Previous and Next ---- */
-
-.pager {
-    justify-content: space-between;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.6rem 1rem;
-    margin-top: 1rem;
-    padding: 0.7rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 22px;
-    background: var(--panel);
-    box-shadow: var(--shadow);
 }
 
 @media (max-width: 64rem) {
@@ -1311,7 +882,6 @@ details.help li + li,
 
     .step {
         padding: 1.2rem 1.05rem 1.3rem;
-        border-radius: 20px;
     }
 
     .step-head {
@@ -1321,48 +891,11 @@ details.help li + li,
     .step-icon {
         width: 3rem;
         height: 3rem;
-        border-radius: 14px;
     }
 
     .step-icon svg {
         width: 1.8rem;
         height: 1.8rem;
-    }
-
-    .start > :is(h1, .lead, h2) {
-        padding-inline: 0.3rem;
-    }
-
-    .consoles {
-        gap: 0.7rem;
-    }
-
-    .console-card {
-        border-radius: 20px;
-    }
-
-    .console-photo {
-        height: 7.6rem;
-        padding: 0.7rem;
-    }
-
-    .console-photo img {
-        height: 6.2rem;
-    }
-
-    .console-words {
-        padding: 0.65rem 0.8rem 0.8rem;
-        font-size: 0.95rem;
-    }
-
-    .console-card strong {
-        font-size: 1.1rem;
-        line-height: 1.25;
-    }
-
-    .ahead {
-        padding: 1.2rem 1.05rem 1.3rem;
-        border-radius: 20px;
     }
 
     .compare,
@@ -1385,9 +918,7 @@ details.help li + li,
         padding-left: 2.1rem;
     }
 
-    .download .button,
-    .tasks-downloads .button,
-    .links .button {
+    .download .button {
         width: 100%;
     }
 
@@ -1395,21 +926,8 @@ details.help li + li,
         column-gap: 0.4rem;
     }
 
-    .tasks > li > :is(figure, .tree, table) {
+    .tasks > li > :is(figure, .tree) {
         grid-column: 1 / -1;
-    }
-
-    .rounds {
-        padding: 0.8rem;
-    }
-
-    .values > div {
-        padding: 0.5rem;
-        gap: 0.4rem;
-    }
-
-    .pager .button {
-        width: 100%;
     }
 
     details.help > :not(summary) {
@@ -1445,9 +963,4 @@ details.help li + li,
     body #motionToggle {
         display: none;
     }
-}
-
-.page-pressed .part-number {
-    border-color: currentColor;
-    color: inherit;
 }

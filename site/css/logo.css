@@ -27,6 +27,8 @@
     z-index: 6;
 }
 
+/* The animated logo uses the original gradient on each letter. */
+/* avoid-ai-design-ignore: C6 */
 .letter-face {
     position: relative;
     display: inline-block;

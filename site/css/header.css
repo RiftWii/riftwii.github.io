@@ -101,7 +101,7 @@ html body a.page-pressed {
     transition: none !important;
 }
 
-/* These have that color already. */
+/* Keep download links distinct while the next page loads. */
 html body a:is(.site-download, .hero-primary, .button-main, .download-page .download-button).page-pressed {
     background: color-mix(in srgb, var(--bar-accent) 35%, white) !important;
 }
@@ -130,6 +130,8 @@ html body a:is(.site-download, .hero-primary, .button-main, .download-page .down
 
 /* ---- The sky ---- */
 
+/* The haze and stars are the original moving sky. */
+/* avoid-ai-design-ignore: C11 */
 .background {
     position: fixed;
     inset: 0;
@@ -312,6 +314,10 @@ body.reduced-motion .star {
 }
 
 :root {
+    --page-title: clamp(1.9rem, 3.6vw, 2.75rem);
+    --section-title: clamp(1.4rem, 2.5vw, 2rem);
+    --panel-radius: 18px;
+    --control-radius: 12px;
     --bar: #081430;
     --bar-line: #2c4570;
     --bar-raised: #14305a;
@@ -356,10 +362,9 @@ html {
     box-sizing: border-box;
 }
 
-.site-header :focus-visible,
-.site-footer :focus-visible {
+:focus-visible {
     outline: 3px solid var(--bar-focus);
-    outline-offset: 2px;
+    outline-offset: 3px;
 }
 
 .site-header {
@@ -388,8 +393,11 @@ html {
     text-decoration: none;
 }
 
+/* Keep the two colors of the RiftWii wordmark. */
+/* avoid-ai-design-ignore: C6 */
 .site-logo span {
     color: transparent;
+    /* avoid-ai-design-ignore: C1 */
     background: linear-gradient(100deg, var(--logo-a), var(--logo-b));
     background-clip: text;
     -webkit-background-clip: text;
@@ -467,10 +475,10 @@ html {
     justify-content: center;
     min-height: 44px;
     padding: 0 1.2rem;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    background: var(--bar-accent);
-    color: var(--bar-on-accent);
+    border: 1px solid var(--bar-accent);
+    border-radius: var(--control-radius);
+    background: transparent;
+    color: var(--bar-accent);
     font: 1rem/1.2 "Rounded", system-ui, sans-serif;
     white-space: nowrap;
     text-decoration: none;

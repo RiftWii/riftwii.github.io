@@ -17,7 +17,6 @@
     const searchEl = document.getElementById("appsSearch");
     const tabsEl = document.getElementById("appsTabs");
     const platformEl = document.getElementById("appsPlatform");
-    const controlsEl = document.getElementById("appsControls");
     const sortEl = document.getElementById("appsSort");
 
     if (!listEl || !detailEl || !listView || !countEl || !searchEl) {
@@ -143,7 +142,6 @@
     function matches(app, q) {
         if (category !== "all" && app.category !== category) return false;
         if (platformEl.value !== "all" && !(app.platforms || []).includes(platformEl.value)) return false;
-        if (controlsEl.value !== "all" && !(app.controllers || []).includes(controlsEl.value)) return false;
         if (!q) return true;
         return [app.name, app.author, app.description, app.id]
             .some((v) => String(v || "").toLowerCase().includes(q));
@@ -183,11 +181,10 @@
             ? apps.length + (apps.length === 1 ? " app" : " apps")
             : found.length + " of " + apps.length + " apps";
 
-        if (searchEl.value || category !== "all" || platformEl.value !== "all" || controlsEl.value !== "all") {
+        if (searchEl.value || category !== "all" || platformEl.value !== "all") {
             addClearButton(countEl, searchEl, () => {
                 category = "all";
                 platformEl.value = "all";
-                controlsEl.value = "all";
                 renderTabs();
             });
         }
@@ -228,7 +225,6 @@
         const head = el("div", "app-head");
         head.appendChild(icon(app, true));
         const titles = el("div", "app-head-text");
-        titles.appendChild(el("span", "box-kicker", label(CATEGORIES, app.category).toUpperCase()));
         titles.appendChild(el("h2", null, app.name));
         titles.appendChild(el("p", "app-by", "by " + (app.author || "unknown")));
         head.appendChild(titles);
@@ -239,6 +235,9 @@
 
         const dl = app.download || {};
         const facts = el("dl", "app-facts");
+        if (app.category) {
+            facts.appendChild(fact("Category", label(CATEGORIES, app.category)));
+        }
         if (app.version) facts.appendChild(fact("Version", app.version));
         if (app.released) facts.appendChild(fact("Released", formatDate(app.released)));
         const size = formatSize(dl.size);
@@ -254,7 +253,7 @@
         const actions = el("div", "themes-actions");
         const dlUrl = httpsUrl(dl.url);
         if (dlUrl) {
-            const a = el("a", "download-button", "Download");
+            const a = el("a", "download-button hero-primary", "Download");
             a.href = dlUrl;
             a.rel = "noopener noreferrer";
             actions.appendChild(a);
@@ -336,15 +335,6 @@
         }
         loadedOk = true;
 
-        const seen = new Set();
-        apps.forEach((a) => (a.controllers || []).forEach((c) => seen.add(c)));
-        Object.keys(CONTROLLERS).concat([...seen].filter((c) => !CONTROLLERS[c])).forEach((c) => {
-            if (!seen.has(c)) return;
-            const o = el("option", null, label(CONTROLLERS, c));
-            o.value = c;
-            controlsEl.appendChild(o);
-        });
-
         browser.hidden = false;
         renderTabs();
         renderList();
@@ -353,7 +343,6 @@
 
     searchEl.addEventListener("input", renderList);
     platformEl.addEventListener("change", renderList);
-    controlsEl.addEventListener("change", renderList);
     sortEl.addEventListener("change", renderList);
     window.addEventListener("hashchange", route);
     keepListAnchor(load(), ["#install"]);
