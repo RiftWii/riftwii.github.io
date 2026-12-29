@@ -16,6 +16,103 @@
         document.head.append(wait);
     }
 
+    const root = document.documentElement;
+    let pressed, loading, expiry, pending;
+
+    function clearPress() {
+        clearTimeout(loading);
+        clearTimeout(expiry);
+        pressed?.classList.remove("page-pressed");
+        pressed = null;
+        pending = null;
+        root.classList.remove("page-loading");
+    }
+
+    function destination(event) {
+        const link = event.target.closest?.("a[href]");
+        if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+            (link.target && link.target !== "_self") || link.hasAttribute("download") ||
+            link.origin !== location.origin || !/(\/|\.html)$/.test(link.pathname) ||
+            (link.pathname === location.pathname && link.search === location.search)) return null;
+        return link;
+    }
+
+    // Touch :active can arrive late. Paint on contact, then keep the color
+    // through a real click, without intercepting the browser's navigation.
+    document.addEventListener("pointerdown", (event) => {
+        clearPress();
+        pressed = destination(event);
+        pressed?.classList.add("page-pressed");
+    }, true);
+    document.addEventListener("pointercancel", clearPress);
+    document.addEventListener("pointerup", () => {
+        if (pressed) expiry = setTimeout(clearPress, 400);
+    });
+    document.addEventListener("click", (event) => {
+        clearPress();
+        pressed = destination(event);
+        if (!pressed) return;
+        pressed.classList.add("page-pressed");
+        loading = setTimeout(() => root.classList.add("page-loading"), 300);
+        // A server can return 204 or an attachment for a page URL without
+        // sending the old document a cancellation event.
+        expiry = setTimeout(clearPress, 10000);
+        setTimeout(() => { if (event.defaultPrevented && !pending) clearPress(); }, 0);
+    }, true);
+    window.navigation?.addEventListener("navigate", (event) => {
+        if (!pressed) return;
+        if (event.downloadRequest != null || event.hashChange) return clearPress();
+        pending = event;
+        event.signal.addEventListener("abort", () => {
+            if (pending === event) clearPress();
+        }, { once: true });
+    });
+    window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") clearPress();
+    });
+    window.addEventListener("pagehide", clearPress);
+    window.addEventListener("pageshow", clearPress);
+
+    function canMove(transition) {
+        if (!transition) return false;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.body?.classList.contains("reduced-motion")) {
+            transition.skipTransition();
+            return false;
+        }
+        return true;
+    }
+
+    window.addEventListener("pageswap", (event) => {
+        clearPress();
+        if (!canMove(event.viewTransition)) return;
+        // Separate names preserve each snapshot's own scroll offset and size.
+        root.dataset.swap = "out";
+        const target = event.activation?.entry?.url;
+        const toGuide = target && new URL(target).pathname.includes("/guide/");
+        root.classList.toggle("switch-theme", !!toGuide !== root.hasAttribute("data-theme"));
+        event.viewTransition.finished.then(() => {
+            if (root.dataset.swap === "out") delete root.dataset.swap;
+            root.classList.remove("switch-theme");
+        });
+    });
+
+    window.addEventListener("pagereveal", (event) => {
+        delete root.dataset.swap;
+        if (!canMove(event.viewTransition)) return;
+        const from = window.navigation?.activation?.from;
+        const previous = from?.url && new URL(from.url).pathname;
+        const parts = Array.from(document.querySelectorAll(".map-part"), link => link.pathname);
+        const before = parts.indexOf(previous);
+        const after = parts.indexOf(location.pathname);
+        root.dataset.swap = before >= 0 && after >= 0 && before !== after
+            ? (before < after ? "next" : "previous") : "in";
+        event.viewTransition.finished.then(() => {
+            // A rapid second navigation may already be taking its snapshot.
+            if (root.dataset.swap !== "out") delete root.dataset.swap;
+        });
+    });
+
     const PAGES = ["/", "/*.html", "/guide/", "/guide/*.html", "/tutorials/*.html"];
 
     // Chrome and Edge build the page behind the scenes while the pointer rests

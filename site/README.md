@@ -20,6 +20,7 @@ Copy header and footer edits to every page, including guide and tutorial pages. 
 ## Styles and scripts
 
 - `css/header.css` and `java/header.js` handle the bar, footer, sky and motion settings. `java/pages.js` prepares the next page and shares the latest release. Keep it in the head and keep `#pageEnd` last in the body.
+- `pageswap` and `pagereveal` in `java/pages.js` identify the outgoing and incoming content. Keep the main content in a top-level `main` or the guide's `.layout`. The order of `.map-part` links determines which side the next guide part enters from. The shared variables in `css/header.css` set a 65 ms fade out followed by a 185 ms fade in over 18 px with ease-out.
 - `css/style.css` holds common styles for the top-level pages. `css/home.css` also styles Features, Tutorials and Credits. The animated title uses `css/logo.css` and `java/home.js`.
 - `java/features.js`, `java/tutorial-list.js` and `java/credits.js` load the three lists. The last two have matching stylesheets. `css/tutorials.css` styles the individual tutorials.
 - Themes, Apps, Compatibility and Rooms share `css/catalogue.css`. Apps and Rooms have extra stylesheets. Their scripts use the page names. `java/script.js` contains shared list helpers. Themes, Apps and Compatibility read data under `/themes/`, `/apps/` and `/compatibility/`. RiftPlay tests use `riftplay.json`.

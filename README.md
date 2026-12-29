@@ -8,7 +8,8 @@ The code is in [KakarottoCake/Riftwii](https://github.com/KakarottoCake/Riftwii)
 
 - Everything the site serves is in `site/`, as plain HTML, CSS, JavaScript and images. Nothing is built or generated.
 - The bar at the top and the footer are the same on every page. There is no build step to share them, so a change to either goes into every page: the ones in `site/`, the guide and the tutorials. `site/css/header.css` styles them, together with the sky and the font, and `site/java/header.js` runs the sky, the Animations button and the menu on a phone.
-- Pages switch as soon as the next document is ready. `site/java/pages.js` comes first in every page's head and gets the next page ready early; the last element of every page is `<i id="pageEnd" hidden></i>`, which tells the browser the page is complete. A new page needs both, and the sky's markup from an existing page.
+- Each page is a separate document. Put `site/java/pages.js` first in the head to prepare linked pages early. Keep `<i id="pageEnd" hidden></i>` last in the body so the browser knows when the page is complete. Copy the sky markup from an existing page.
+- A tap changes the link color immediately. A thin line appears after 300 ms if the visitor is still waiting. Browsers with cross-document view transitions fade the old content out before bringing the new content in. The bar and sky stay in place. Reduced motion and the footer's Animations setting can each turn the transition off.
 - **check** runs on every pull request, using `scripts/check_site.py`. It fails when:
   - a page links to a file in `site/` that doesn't exist;
   - a file is over 5 MB;

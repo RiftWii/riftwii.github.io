@@ -22,20 +22,97 @@
 
 /* ---- From page to page ---- */
 
-/* Keep the previous frame until the new page is ready. */
 @view-transition {
     navigation: auto;
 }
 
-::view-transition-group(*),
+:root {
+    --page-out: 65ms;
+    --page-in: 185ms;
+    --page-ease: ease-out;
+    --page-step: 18px;
+    --page-offset: 0 var(--page-step);
+}
+
+:root[data-swap="next"] { --page-offset: var(--page-step) 0; }
+:root[data-swap="previous"] { --page-offset: calc(-1 * var(--page-step)) 0; }
+
+::view-transition { pointer-events: none; }
+
+[data-swap] .site-header { view-transition-name: bar; }
+[data-swap] body > main, [data-swap] .layout { view-transition-name: content; }
+[data-swap] .site-footer { view-transition-name: foot; }
+[data-swap="out"] body > main, [data-swap="out"] .layout { view-transition-name: old-content; }
+[data-swap="out"] .site-footer { view-transition-name: old-foot; }
+[data-swap="out"].switch-theme .background { view-transition-name: old-sky; }
+
+::view-transition-group(root),
+::view-transition-group(old-sky),
+::view-transition-group(bar),
+::view-transition-group(content),
+::view-transition-group(old-content),
+::view-transition-group(foot),
+::view-transition-group(old-foot),
 ::view-transition-old(*),
 ::view-transition-new(*) {
     animation: none;
     mix-blend-mode: normal;
 }
 
-::view-transition-old(*) {
+::view-transition-old(root),
+::view-transition-old(bar),
+::view-transition-old(marker) {
     display: none;
+}
+
+/* Keep the old backdrop behind its text when entering or leaving light mode. */
+::view-transition-group(root) { z-index: -2; }
+::view-transition-group(old-sky) { z-index: -1; }
+::view-transition-group(bar) { z-index: 1; }
+::view-transition-group(marker) {
+    z-index: 2;
+    animation-duration: calc(var(--page-out) + var(--page-in));
+    animation-timing-function: var(--page-ease);
+}
+
+::view-transition-old(old-sky),
+::view-transition-old(old-content),
+::view-transition-old(old-foot) {
+    animation: page-leave var(--page-out) var(--page-ease) both;
+}
+
+::view-transition-new(content),
+::view-transition-new(foot) {
+    animation: page-enter var(--page-in) var(--page-ease) var(--page-out) both;
+}
+
+@keyframes page-leave {
+    to { opacity: 0; }
+}
+
+@keyframes page-enter {
+    from { opacity: 0; translate: var(--page-offset); }
+}
+
+html body a.page-pressed {
+    -webkit-tap-highlight-color: transparent;
+    background: var(--bar-focus) !important;
+    color: var(--bar) !important;
+    transition: none !important;
+}
+
+.page-loading .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--bar-accent);
+}
+
+/* The guide's bar scrolls away on long steps. */
+.page-loading[data-theme] .site-header::after {
+    position: fixed;
+    inset: 0 0 auto;
 }
 
 :where(a, button, input, select, summary, [role="button"]) {
@@ -348,6 +425,23 @@ html {
     background: var(--bar-raised);
     color: var(--bar-bright);
     box-shadow: inset 0 -3px 0 var(--bar-accent);
+}
+
+@media (min-width: 1000px) {
+    .site-nav a:has(.site-marker) {
+        position: relative;
+        box-shadow: none;
+    }
+
+    .site-marker {
+        position: absolute;
+        inset: auto 8px 0;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--bar-accent);
+    }
+
+    [data-swap] .site-marker { view-transition-name: marker; }
 }
 
 /* The logo, the Download button and the footer lead there on a wide screen. */
