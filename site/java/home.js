@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: 2026 RiftWii contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-let updateOrbitMotion;
-
 const riftwii = document.querySelector(".riftwii");
 
 if (riftwii) {
@@ -14,7 +12,7 @@ if (riftwii) {
     riftwii.setAttribute("aria-label", fullText);
     riftwii.textContent = "";
 
-    function makeLetter(letter, index, groupClass) {
+    function makeLetter(letter, groupClass) {
         const letterWrapper = document.createElement("span");
         letterWrapper.classList.add("rift-letter", groupClass);
         letterWrapper.setAttribute("aria-hidden", "true");
@@ -31,13 +29,12 @@ if (riftwii) {
 
         letterWrapper.appendChild(glow);
         letterWrapper.appendChild(face);
-        letterWrapper.style.animationDelay = `${index * 0.18}s`;
 
         return letterWrapper;
     }
 
-    leftText.split("").forEach((letter, index) => {
-        riftwii.appendChild(makeLetter(letter, index, "left-group"));
+    leftText.split("").forEach(letter => {
+        riftwii.appendChild(makeLetter(letter, "left-group"));
     });
 
     const riftDivider = document.createElement("span");
@@ -48,173 +45,215 @@ if (riftwii) {
     riftImg.src = "resources/img/rift.png";
     riftImg.alt = "";
 
-    const emberWrap = document.createElement("span");
-    emberWrap.className = "rift-embers";
-
-    for (let i = 0; i < 14; i++) {
-        const ember = document.createElement("span");
-        ember.className = "ember";
-        ember.style.setProperty("--size", `${(Math.random() * 4 + 2).toFixed(2)}px`);
-        ember.style.setProperty("--dur", `${(Math.random() * 1.8 + 1.8).toFixed(2)}s`);
-        ember.style.setProperty("--delay", `${(-Math.random() * 3).toFixed(2)}s`);
-        ember.style.setProperty("--x0", `${(Math.random() * 18 - 9).toFixed(2)}px`);
-        ember.style.setProperty("--y0", `${(Math.random() * 40 - 20).toFixed(2)}px`);
-        ember.style.setProperty("--x1", `${(Math.random() * 64 - 32).toFixed(2)}px`);
-        ember.style.setProperty("--y1", `${(-Math.random() * 90 - 20).toFixed(2)}px`);
-        emberWrap.appendChild(ember);
-    }
-
-    riftDivider.appendChild(emberWrap);
-    riftDivider.appendChild(riftImg);
+    const light = riftImg.cloneNode();
+    light.classList.add("rift-light");
+    riftDivider.append(riftImg, light);
     riftwii.appendChild(riftDivider);
-
-    rightText.split("").forEach((letter, index) => {
-        riftwii.appendChild(makeLetter(letter, index + leftText.length, "right-group"));
+    rightText.split("").forEach(letter => {
+        riftwii.appendChild(makeLetter(letter, "right-group"));
     });
 
-    const orbit = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    orbit.setAttribute("viewBox", "0 0 560 220");
-    orbit.setAttribute("aria-hidden", "true");
-    orbit.classList.add("rift-orbit");
-    riftwii.appendChild(orbit);
-
-    const traceCount = 3;
-    const orbitDuration = 7;
-    const spacing = 100 / traceCount;
-
-    function buildDefs() {
-        return `
-            <defs>
-                <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#26d9ff" stop-opacity="0"/>
-                    <stop offset="16%" stop-color="#47e8ff" stop-opacity="0.48"/>
-                    <stop offset="48%" stop-color="#a7ffff" stop-opacity="0.92"/>
-                    <stop offset="82%" stop-color="#45e2ff" stop-opacity="0.54"/>
-                    <stop offset="100%" stop-color="#26d9ff" stop-opacity="0"/>
-                </linearGradient>
-
-                <linearGradient id="purpleGradient" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#8d35ff" stop-opacity="0"/>
-                    <stop offset="20%" stop-color="#b659ff" stop-opacity="0.44"/>
-                    <stop offset="52%" stop-color="#f09cff" stop-opacity="0.90"/>
-                    <stop offset="84%" stop-color="#aa55ff" stop-opacity="0.52"/>
-                    <stop offset="100%" stop-color="#8d35ff" stop-opacity="0"/>
-                </linearGradient>
-
-                <filter id="blueOrbitGlow" x="-150%" y="-150%" width="400%" height="400%">
-                    <feGaussianBlur stdDeviation="2.5" result="blueBlur"/>
-                    <feColorMatrix
-                        in="blueBlur"
-                        type="matrix"
-                        values="
-                            1 0 0 0 0
-                            0 1 0 0 0
-                            0 0 1 0 0
-                            0 0 0 1.55 0
-                        "
-                        result="blueBloom"
-                    />
-                    <feMerge>
-                        <feMergeNode in="blueBloom"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-
-                <filter id="purpleOrbitGlow" x="-150%" y="-150%" width="400%" height="400%">
-                    <feGaussianBlur stdDeviation="2.4" result="purpleBlur"/>
-                    <feColorMatrix
-                        in="purpleBlur"
-                        type="matrix"
-                        values="
-                            1 0 0 0 0
-                            0 1 0 0 0
-                            0 0 1 0 0
-                            0 0 0 1.45 0
-                        "
-                        result="purpleBloom"
-                    />
-                    <feMerge>
-                        <feMergeNode in="purpleBloom"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-            </defs>
-        `;
+    // Start in a quiet part of the lap with both colors in view.
+    const animations = [];
+    function cycle(element, frames) {
+        const animation = element.animate(frames, { duration: 8400, delay: -1960, iterations: Infinity });
+        animation.pause();
+        animation.currentTime = 0;
+        animations.push(animation);
     }
 
-    function makeTrace({ cls, cx, cy, rx, ry, dash, offset }) {
-        return `
-            <ellipse
-                class="${cls}"
-                cx="${cx}"
-                cy="${cy}"
-                rx="${rx}"
-                ry="${ry}"
-                pathLength="100"
-                stroke-dasharray="${dash} ${100 - dash}"
-                stroke-dashoffset="${offset}"
-                data-base-offset="${offset}"
-            />
-        `;
+    const layers = [false, true].map(near => {
+        const layer = document.createElement("span");
+        layer.className = near ? "rift-orbit near" : "rift-orbit";
+        layer.setAttribute("aria-hidden", "true");
+        riftwii.appendChild(layer);
+        return layer;
+    });
+
+    // A narrow, long tail and shorter, wider bands share the same head.
+    // Stroke the ellipse at its final aspect ratio, so a six-pixel stroke
+    // stays six pixels wide even at the turns. Repaint only on resize.
+    const bands = [];
+    function addBand(purple, paths, width, tail, near = false) {
+        const band = document.createElement("span");
+        band.className = "orbit-band";
+        const plane = document.createElement("span");
+        plane.className = purple ? "orbit-plane purple" : "orbit-plane";
+        plane.style.setProperty("--tail", tail + "deg");
+        for (const path of paths) {
+            const color = document.createElement("span");
+            color.className = width === 2 ? "orbit-color tail" : "orbit-color";
+            plane.appendChild(color);
+            cycle(color, width === 2 ? path.tail : path.body);
+        }
+        band.appendChild(plane);
+        layers[near ? 1 : 0].appendChild(band);
+        bands.push({ band, purple, width, near });
     }
 
-    function renderOrbit() {
-        let svg = buildDefs();
+    let lastWidth;
+    function paintBands() {
+        const size = layers[0].offsetWidth;
+        if (!size || size === lastWidth) return;
+        lastWidth = size;
+        const canvas = document.createElement("canvas");
+        const ratio = 2;
+        canvas.width = size * ratio;
+        canvas.height = Math.round(layers[0].offsetHeight * ratio);
+        if (!canvas.width || !canvas.height) return;
+        const ctx = canvas.getContext("2d");
+        const x = canvas.width / 2;
+        const y = canvas.height / 2;
+        const unit = x / 282;
+        const weight = Math.min(1, Math.max(0.82, unit / ratio * 1.56));
+        for (const { band, purple, width, near } of bands) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.ellipse(x, y, (purple ? 218 : 258) * unit, (purple ? 48 : 62) * unit, 0, 0, 2 * Math.PI);
+            ctx.lineWidth = width * weight * ratio;
+            ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+            ctx.shadowBlur = width === 7 ? 5 * ratio : 0;
+            ctx.stroke();
+            if (near) {
+                // Feather the foreground pass over a continuous orbit.
+                const fade = ctx.createLinearGradient(0, y, 0, y + 35 * unit);
+                fade.addColorStop(0, "transparent");
+                fade.addColorStop(1, "black");
+                ctx.globalCompositeOperation = "destination-in";
+                ctx.fillStyle = fade;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.globalCompositeOperation = "source-over";
+            }
+            band.style.maskImage = "url(" + canvas.toDataURL() + ")";
+        }
+    }
 
-        for (let i = 0; i < traceCount; i++) {
-            const offset = i * spacing;
+    // Sample once, then let the compositor run the whole lap. The cosine
+    // speeds up the near pass. The sine brings the two lights together at
+    // the bolt, which sits a little to the right of the center of the name.
+    const hits = [];
+    function pathFor(purple, start) {
+        const body = [], tail = [], point = [], front = [];
+        const rx = (purple ? 218 : 258) * 3.08 / 282;
+        const ry = (purple ? 48 : 62) * 3.08 / 282;
+        for (let i = 0; i <= 120; i++) {
+            const phase = (start + 3 * i) * Math.PI / 180;
+            const angle = phase - 0.18 * Math.cos(phase) - 0.096 * Math.sin(phase);
+            const depth = Math.sin(angle);
+            const x = rx * Math.cos(angle);
+            const y = ry * depth;
+            const transform = "translate(" + x + "em," + y + "em) scale(" + (1 + 0.13 * depth) + ")";
+            point.push({ transform, opacity: 0.91 + 0.09 * depth });
+            front.push({ transform, opacity: Math.max(0, depth) * 0.64 });
+            body.push({ transform: "rotate(" + angle + "rad)", opacity: 0.82 + 0.12 * depth });
+            // Stretch the fading end back as the light picks up speed.
+            tail.push({ transform: "rotate(" + (angle - 0.29 * depth) + "rad)", opacity: 0.65 + 0.15 * depth });
+        }
+        for (const [index, frames] of [point, front].entries()) {
+            const spark = document.createElement("span");
+            spark.className = purple ? "orbit-point purple" : "orbit-point";
+            layers[index].appendChild(spark);
+            cycle(spark, frames);
+        }
+        return { body, tail };
+    }
 
-            svg += makeTrace({
-                cls: "orbit-trace orbit-blue-trace",
-                cx: 280,
-                cy: 110,
-                rx: 258,
-                ry: 62,
-                dash: 18,
-                offset
-            });
-
-            svg += makeTrace({
-                cls: "orbit-trace orbit-purple-trace",
-                cx: 280,
-                cy: 110,
-                rx: 218,
-                ry: 48,
-                dash: 14,
-                offset
+    function orbit(purple, start) {
+        const paths = [pathFor(purple, start), pathFor(purple, start + 180)];
+        addBand(purple, paths, 2, 30);
+        addBand(purple, paths, 4, 55);
+        addBand(purple, paths, 7, 96);
+        addBand(purple, paths, 5, 62, true);
+        // At phases 88 and 268 degrees the tilted paths cross the bolt.
+        for (const phase of [88, 268]) {
+            hits.push({
+                offset: (phase - start) / 360,
+                height: purple ? 0.52 : 0.67,
+                strength: (purple ? 0.86 : 1) * (phase === 88 ? 1 : 0.8)
             });
         }
+    }
+    orbit(false, 48);
+    orbit(true, -42);
+    paintBands();
+    new ResizeObserver(paintBands).observe(layers[0]);
+    hits.sort((a, b) => a.offset - b.offset);
 
-        orbit.innerHTML = svg;
+    // All offsets are fractions of one lap. Leave a quiet gap between passes.
+    // Light the bolt first at the two points of contact, then its middle.
+    for (const side of [-1, 1]) {
+        const contact = document.createElement("span");
+        contact.className = "rift-contact";
+        riftDivider.appendChild(contact);
+        cycle(contact, hits.flatMap(({ offset, height, strength }) => {
+            const transform = "translateY(" + (side * height - 0.03) + "em)";
+            return [
+                { offset: offset - 0.005, transform, opacity: 0 },
+                { offset, transform, opacity: strength * 0.8 },
+                { offset: offset + 0.033, transform, opacity: 0 }
+            ];
+        }));
     }
 
-    renderOrbit();
+    cycle(light, hits.flatMap(({ offset, strength }) => [
+        { offset, opacity: 0 },
+        { offset: offset + 0.009, opacity: 0.66 * strength },
+        { offset: offset + 0.021, opacity: 0.36 * strength },
+        { offset: offset + 0.032, opacity: 0.43 * strength },
+        { offset: offset + 0.071, opacity: 0 }
+    ]));
 
-    const traces = [...orbit.querySelectorAll(".orbit-trace")];
-    const speed = 100 / orbitDuration;
+    riftwii.querySelectorAll(".rift-letter").forEach((letter, index) => {
+        const side = index < 4 ? -1 : 1;
+        const distance = index < 4 ? 3 - index : index - 4;
+        const rest = "translateX(0)";
+        cycle(letter, hits.flatMap(({ offset, strength }) => {
+            const begin = offset + distance * 0.007;
+            const shift = side * strength * (0.045 - distance * 0.006);
+            return [
+                { offset: begin, transform: rest, easing: "ease-out" },
+                { offset: begin + 0.027, transform: "translateX(" + shift + "em)", easing: "ease-in-out" },
+                { offset: begin + 0.081, transform: rest }
+            ];
+        }));
+    });
 
-    function animateOrbit(timestamp) {
-        const elapsed = timestamp / 1000;
-
-        traces.forEach((trace) => {
-            const baseOffset = parseFloat(trace.dataset.baseOffset || "0");
-            const currentOffset = (baseOffset + elapsed * speed) % 100;
-            trace.setAttribute("stroke-dashoffset", currentOffset);
-        });
-
-        frame = requestAnimationFrame(animateOrbit);
+    for (const side of [-1, 1]) {
+        const spark = document.createElement("span");
+        spark.className = "ember";
+        riftDivider.appendChild(spark);
+        cycle(spark, hits.flatMap(({ offset, strength }, index) => {
+            const begin = offset + (side === 1 ? 0.009 : 0);
+            const x = side * (index % 2 ? 0.28 : 0.19);
+            return [
+                { offset: begin, opacity: 0, transform: "translate(0, -0.1em)" },
+                { offset: begin + 0.013, opacity: 0.8 * strength, transform: "translate(" + x / 2 + "em, -0.29em)" },
+                { offset: begin + 0.069, opacity: 0, transform: "translate(" + x + "em, -0.72em)" }
+            ];
+        }));
     }
 
-    let frame = null;
-    updateOrbitMotion = () => {
-        if (document.body.classList.contains("reduced-motion")) {
-            cancelAnimationFrame(frame);
-            frame = null;
-        } else if (frame === null) {
-            frame = requestAnimationFrame(animateOrbit);
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    function syncMotion() {
+        const still = preference.matches || document.body.classList.contains("reduced-motion");
+        for (const animation of animations) {
+            if (still || !visible || document.hidden) {
+                animation.pause();
+                if (still) animation.currentTime = 0;
+            } else {
+                animation.play();
+            }
         }
-    };
-    updateOrbitMotion();
+    }
+
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncMotion();
+    }).observe(riftwii);
+    document.addEventListener("visibilitychange", syncMotion);
+    document.addEventListener("motionchange", syncMotion);
+    preference.addEventListener("change", syncMotion);
 }
 
 async function loadLatestRelease() {
@@ -244,7 +283,3 @@ async function loadLatestRelease() {
 }
 
 loadLatestRelease();
-// The Animations button in the footer (java/header.js).
-document.addEventListener("motionchange", () => {
-    if (updateOrbitMotion) updateOrbitMotion();
-});
