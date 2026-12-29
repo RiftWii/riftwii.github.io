@@ -1,0 +1,57 @@
+/* SPDX-FileCopyrightText: 2026 RiftWii contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.download-page .content-shell {
+    max-width: 960px;
+    padding-top: 2rem;
+}
+
+.download-page .content-box {
+    margin-bottom: 1.5rem;
+    overflow-wrap: anywhere;
+}
+
+.download-page h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+}
+
+.download-page .content-box :is(p, li) {
+    color: #d5e5fa;
+    font: 1rem/1.6 "Rounded", sans-serif;
+}
+
+.download-page a:not(.download-button) {
+    color: #90eaff;
+    text-underline-offset: 4px;
+}
+
+.download-page .download-button {
+    margin: 1rem 0;
+    background: #8feaff;
+    color: #081936;
+}
+
+.download-page .download-button:hover {
+    background: #c4f5ff;
+}
+
+#changes > *, #changes li {
+    margin: 0 0 0.85rem;
+}
+
+#changes :is(h2, h3, h4) {
+    margin-top: 1.5rem;
+}
+
+#changes img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
+
+/* The countdown is the first thing to read after the version. */
+.download-page .content-box p.download-status {
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+}

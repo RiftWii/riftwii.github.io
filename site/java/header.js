@@ -100,15 +100,23 @@
         button.setAttribute("aria-expanded", String(open));
     }
 
+    const current = menu.querySelector('[aria-current="page"]');
+    if (current) {
+        const marker = document.createElement("span");
+        marker.className = "site-marker";
+        current.append(marker);
+    }
+
     const isOpen = () => menu.classList.contains("is-open");
 
     button.addEventListener("click", () => setOpen(!isOpen()));
     menu.addEventListener("click", (event) => {
-        if (event.target.closest("a")) setOpen(false);
+        if (event.target.closest("a:not(.page-pressed)")) setOpen(false);
     });
     document.addEventListener("click", (event) => {
         if (isOpen() && !header.contains(event.target)) setOpen(false);
     });
+    window.addEventListener("pagehide", () => setOpen(false));
     // Tabbing past the last link would leave the menu open over the page.
     document.addEventListener("focusin", (event) => {
         if (isOpen() && !header.contains(event.target)) setOpen(false);

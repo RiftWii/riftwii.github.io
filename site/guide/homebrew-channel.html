@@ -1,0 +1,339 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261229-5"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Install the Homebrew Channel - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="Install the Homebrew Channel and BootMii on a Wii with Contentbomb.">
+    <meta property="og:title" content="Install the Homebrew Channel - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="Install the Homebrew Channel and BootMii on a Wii with Contentbomb.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/guide/homebrew-channel.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../resources/img/servericon.png?v=20261128">
+    <link rel="stylesheet" href="../css/lightbox.css?v=20261229-4">
+    <link rel="stylesheet" href="../css/guide.css?v=20261229-8">
+    <link rel="stylesheet" href="../css/header.css?v=20261229-6">
+    <script>
+        // Before the first paint, so a light page never flashes dark.
+        try {
+            if (localStorage.getItem("riftwii-guide-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
+            }
+        } catch (error) { /* no storage: the site's dark look stays */ }
+    </script>
+</head>
+<body>
+    <!-- Line icons, used beside the headings. -->
+    <svg class="icons" aria-hidden="true" focusable="false">
+        <symbol id="icon-wii" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="2.2"/><path d="M12 5.2v3.6M10.2 7h3.6"/><circle cx="12" cy="12" r="1.1"/><path d="M12 15.5v2.6"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#step-area">Skip to the guide</a>
+
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
+                    <a class="only-in-menu" href="../index.html">Home</a>
+                    <a class="only-in-menu" href="../download.html">Download</a>
+                    <a href="../features.html">Features</a>
+                    <a href="../tutorials.html">Tutorials</a>
+                    <a class="only-in-menu" href="../index.html#socials">Community</a>
+                    <a class="only-in-menu" href="../credits.html">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="./" aria-current="page">Wii Hacking Guide</a>
+                    <a href="../themes.html">Themes</a>
+                    <a href="../apps.html">Apps</a>
+                    <a href="../compatibility.html">Compatibility</a>
+                    <a href="../rooms.html">Rooms</a>
+                </div>
+            </nav>
+            <button class="site-tool" id="themeToggle" type="button" hidden>Light mode</button>
+            <a class="site-download" href="../download.html">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="rail map" aria-label="Parts of the guide">
+            <a class="map-home" href="./">Wii Hacking Guide</a>
+            <a class="map-part" href="sd-card.html"><span class="part-number">1</span>Prepare an SD card</a>
+            <a class="map-part" href="homebrew-channel.html" aria-current="page"><span class="part-number">2</span>Install the Homebrew Channel</a>
+            <ol>
+                <li><a href="#open-sd-screen">Open the SD card screen</a></li>
+                <li><a href="#run-contentbomb">Start the installer</a></li>
+                <li><a href="#install-hbc">Install the Homebrew Channel</a></li>
+                <li><a href="#install-bootmii">Install BootMii</a></li>
+            </ol>
+            <a class="map-part" href="backup.html"><span class="part-number">3</span>Protect your Wii</a>
+            <a class="map-part" href="cios.html"><span class="part-number">4</span>Add a cIOS</a>
+            <a class="map-part" href="riftwii.html"><span class="part-number">5</span>Start RiftWii</a>
+        </nav>
+        <main id="step-area" tabindex="-1">
+            <header class="part-head">
+                <p class="part-count">Part 2 of 5</p>
+                <h1>Install the Homebrew Channel</h1>
+                <p>For the Wii and the Wii Family Edition only. Never use these steps on a Wii U or Wii mini.</p>
+            </header>
+
+            <section class="step grid-image" id="open-sd-screen" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Open the SD card screen</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">You'll use the Wii's own settings to find the files you just copied.</p>
+                <ol class="tasks">
+                    <li>
+                        <p>Open the small flap on the front of the Wii and push the SD card in.</p>
+                        <figure class="screen screen-small">
+                            <img class="tutorial-image" src="img/sd-slot.webp" width="440" height="504" loading="lazy" alt="An SD card in the slot behind the Wii's front flap">
+                            <figcaption>The original Wii.</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <p>On the Wii Menu, point at the round <b>Wii</b> button in the bottom left corner. Press <b>A</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/open-options.webp" width="854" height="467" loading="lazy" alt="The Wii Menu with the pointer on the round Wii Options button"></figure>
+                    </li>
+                    <li>
+                        <p>Choose <b>Data Management</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/data-management.webp" width="854" height="467" loading="lazy" alt="Two buttons: Data Management and Wii Settings"></figure>
+                    </li>
+                    <li>
+                        <p>Choose <b>Channels</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/channels.webp" width="854" height="467" loading="lazy" alt="Two buttons: Save Data and Channels"></figure>
+                    </li>
+                    <li>
+                        <p>Choose the <b>SD Card</b> tab at the top right.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/sd-card-tab.webp" width="854" height="467" loading="lazy" alt="The pointer on the SD Card tab"></figure>
+                    </li>
+                    <li>
+                        <p>You see orange <b>CONTENTBOMB</b> tiles. Don't press them.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/contentbomb-tiles.webp" width="854" height="467" loading="lazy" alt="Three orange Contentbomb tiles and the pointer on Back">
+                            <figcaption>You need at least two on the screen.</figcaption>
+                        </figure>
+                    </li>
+                </ol>
+                <details class="help">
+                    <summary>I only see one tile, or other channels</summary>
+                    <p>Your card has other channels on it. Press the arrow to go right until you see at least two CONTENTBOMB tiles.</p>
+                </details>
+                <details class="help">
+                    <summary>I don't see any tiles</summary>
+                    <ul>
+                        <li>Check on your computer that the card has <code>private/wii/title/A000</code>, <code>A001</code> and <code>A002</code>.</li>
+                        <li>Check that the card is FAT32 and that its lock switch is off.</li>
+                        <li>If your Wii Menu is older than 4.0, the card must be 2 GB or smaller.</li>
+                        <li>If your Wii Menu starts with 2, copy the files again on a <b>Windows</b> computer. That version skips files that lost a hidden setting.</li>
+                    </ul>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/ioncodes/wii-exploits#contentbomb">Contentbomb</a> and the <a href="https://wii.hacks.guide/contentbomb">Wii Hacks Guide</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="run-contentbomb" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Start the installer</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">The tiles make the Wii ask a question it normally never asks.</p>
+                <ol class="tasks">
+                    <li><p>With the CONTENTBOMB tiles on screen, choose <b>Back</b>.</p></li>
+                    <li>
+                        <p>The Wii asks <b>Run Contentbomb?</b> Choose <b>Yes</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/run-contentbomb.webp" width="854" height="467" loading="lazy" alt="Run Contentbomb? with the buttons Yes and No"></figure>
+                    </li>
+                    <li>
+                        <p>A warning about scams appears. Wait about <b>30 seconds</b> until it says <b>Press 1 to continue</b>. Then press <b>1</b> on the Wii Remote.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/hackmii-scam.webp" width="760" height="427" loading="lazy" alt="A black screen: This software must not be sold. Press 1 to continue.">
+                            <figcaption>This is meant to be here. It means these tools are free.</figcaption>
+                        </figure>
+                    </li>
+                </ol>
+                <details class="help">
+                    <summary>I chose No</summary>
+                    <p>The Wii Menu restarts and nothing changes. Go back one step and try again.</p>
+                </details>
+                <details class="help">
+                    <summary>No question appeared</summary>
+                    <p>Fewer than two tiles were on the screen. Go back to the SD Card tab and move right until you see at least two. Then choose Back again.</p>
+                </details>
+                <details class="help">
+                    <summary>"Press 1 to continue" never shows up</summary>
+                    <p>Wait five minutes. Don't turn the Wii off yet, because the installer may be working.</p>
+                    <p>If it's still stuck, ask on the <a href="https://discord.gg/C29hYvh">Nintendo Homebrew Discord</a> what to do. An old "mod pack" on a second-hand Wii can cause this.</p>
+                </details>
+                <div class="term">
+                    <h3>What just happened?</h3>
+                    <p>The Wii Menu makes a small mistake when it draws a specially made channel picture. Contentbomb uses that mistake to start a program from your SD card. The program is the HackMii Installer, made by the people behind the Homebrew Channel.</p>
+                </div>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/ioncodes/wii-exploits">Contentbomb</a> and the <a href="http://hbc.hackmii.com/faq/">HackMii questions page</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="install-hbc" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Install the Homebrew Channel</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">Use the <b>+Control Pad</b> to move and <b>A</b> to choose.</p>
+                <div class="note note-danger"><h3>Don't turn the Wii off</h3><p>Leave it alone until you see <b>SUCCESS</b>.</p></div>
+                <ol class="tasks">
+                    <li>
+                        <p>The test results should say the Homebrew Channel <b>can be installed</b>. Choose <b>Continue</b>.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/hackmii-results.webp" width="760" height="427" loading="lazy" alt="Test results: The Homebrew Channel can be installed. BootMii can only be installed as an IOS.">
+                            <figcaption>"Can only be installed as an IOS" is normal for most Wiis.</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <p>Choose <b>Install The Homebrew Channel</b>. Confirm if it asks.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/hackmii-hbc.webp" width="753" height="480" loading="lazy" alt="Main menu with Install The Homebrew Channel selected"></figure>
+                    </li>
+                    <li>
+                        <p>Wait for the green <b>SUCCESS</b>. Choose <b>Continue</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/hackmii-hbc-done.webp" width="757" height="478" loading="lazy" alt="Installing The Homebrew Channel... SUCCESS"></figure>
+                    </li>
+                </ol>
+                <p>Stay in this menu. The next step uses it too.</p>
+                <details class="help">
+                    <summary>It says the Homebrew Channel can't be installed</summary>
+                    <p>Don't try to force it. Usually an old "mod pack" changed this Wii before. Take a photo of the screen and ask on the <a href="https://discord.gg/C29hYvh">Nintendo Homebrew Discord</a>.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with the <a href="https://bootmii.org/download/">HackMii Installer's</a> own notes and the <a href="https://wii.hacks.guide/hbc">Wii Hacks Guide</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="install-bootmii" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Install BootMii</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">BootMii is a rescue tool. It's in the same menu.</p>
+                <div class="note note-danger"><h3>Don't turn the Wii off</h3><p>Leave it alone until you see <b>SUCCESS</b>.</p></div>
+                <ol class="tasks">
+                    <li>
+                        <p>Choose <b>BootMii...</b></p>
+                        <figure class="screen"><img class="tutorial-image" src="img/hackmii-bootmii.webp" width="760" height="427" loading="lazy" alt="Main menu with BootMii... selected"></figure>
+                    </li>
+                    <li>
+                        <p>Choose <b>Install BootMii as IOS</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/hackmii-bootmii-ios.webp" width="760" height="427" loading="lazy" alt="BootMii menu with Install BootMii as IOS selected"></figure>
+                    </li>
+                    <li>
+                        <p>It wants to write some files to the SD card. Choose <b>Yes, continue</b>. Your other files stay.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/hackmii-bootmii-sd.webp" width="760" height="427" loading="lazy" alt="A BootMii install requires a SD card. Yes, continue is selected."></figure>
+                    </li>
+                    <li>
+                        <p>It asks <b>Install BootMii/IOS now?</b> Choose <b>Yes, continue</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/hackmii-bootmii-go.webp" width="760" height="427" loading="lazy" alt="Install BootMii/IOS now? Yes, continue is selected."></figure>
+                    </li>
+                    <li>
+                        <p>Wait for <b>SUCCESS</b>. Choose <b>Continue</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/hackmii-bootmii-done.webp" width="760" height="427" loading="lazy" alt="Installing BootMii/IOS... SUCCESS"></figure>
+                    </li>
+                    <li>
+                        <p><b>Original Wii:</b> Look for <b>Install BootMii as boot2</b>. If it's there, choose it too, and don't touch the power until you see <b>SUCCESS</b>. If it isn't there, go on.</p>
+                    </li>
+                    <li><p>Choose <b>Return to the main menu</b>, then <b>Exit</b>.</p></li>
+                    <li>
+                        <p>The Homebrew Channel opens. It lists the apps you copied. Press <b>HOME</b> and check that you see <b>Launch BootMii</b>, then choose <b>Back</b>.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/hbc-bootmii.webp" width="854" height="480" loading="lazy" alt="The Homebrew Channel's HOME menu with Launch BootMii">
+                            <figcaption>You now have homebrew on your Wii.</figcaption>
+                        </figure>
+                    </li>
+                </ol>
+                <div class="term">
+                    <h3>What is "boot2", and why only on some Wiis? (original Wii only)</h3>
+                    <p>It's a place that starts before everything else, so BootMii can help even when nothing else works. Only early Wiis allow it. Nintendo closed that door in 2008.</p>
+                    <p>Its makers call this install slightly risky, because a power cut in the wrong second could break the Wii. The Wii Hacks Guide still recommends it wherever it's offered.</p>
+                </div>
+                <details class="help">
+                    <summary>Now BootMii opens every time I turn on the Wii (original Wii only)</summary>
+                    <p>That's normal after a boot2 install with this SD card in. To go straight to the Wii Menu:</p>
+                    <ol>
+                        <li>On your computer, open <code>bootmii/bootmii.ini</code> on the SD card with a text editor.</li>
+                        <li>Change <code>#AUTOBOOT=SYSMENU</code> to <code>AUTOBOOT=SYSMENU</code>.</li>
+                        <li>Change <code>#BOOTDELAY=5</code> to <code>BOOTDELAY=1</code>. Save the file.</li>
+                    </ol>
+                </details>
+                <details class="help">
+                    <summary>I don't see "Launch BootMii"</summary>
+                    <p>BootMii didn't install. <a href="#open-sd-screen">Open the SD card screen</a> again and repeat only this step.</p>
+                    <p><b>Original Wii:</b> If you installed it <b>only</b> as boot2, the button isn't there. Restart the Wii instead.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://bootmii.org/faq/">BootMii's questions page</a>, its notes in the <a href="https://bootmii.org/download/">HackMii Installer</a>, and the <a href="https://wii.hacks.guide/hbc">Wii Hacks Guide</a>.</p>
+            </section>
+
+            <nav class="pager" aria-label="Other parts">
+                <a class="button" href="sd-card.html">Back: Prepare an SD card</a>
+                <a class="button button-main" href="backup.html">Next: Protect your Wii</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="../download.html">Download</a></li>
+                        <li><a href="../features.html">Features</a></li>
+                        <li><a href="../tutorials.html">Tutorials</a></li>
+                        <li><a href="../credits.html">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="./">Wii Hacking Guide</a></li>
+                        <li><a href="../themes.html">Themes</a></li>
+                        <li><a href="../apps.html">Apps</a></li>
+                        <li><a href="../compatibility.html">Compatibility</a></li>
+                        <li><a href="../rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="../tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../java/header.js?v=20261229-5"></script>
+    <script src="../java/guide.js?v=20261229-4"></script>
+    <script src="../java/lightbox.js?v=20261229-4"></script>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>

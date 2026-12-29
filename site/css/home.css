@@ -11,6 +11,21 @@
     font-family: "Rounded", sans-serif;
 }
 
+/* The three sections that have their own pages. */
+.info-page > .page-section:first-child {
+    padding-top: 1rem;
+}
+
+.info-page .box-kicker {
+    margin-top: 0;
+    font-weight: normal;
+}
+
+.info-page p a {
+    color: #90eaff;
+    text-underline-offset: 4px;
+}
+
 /* ---- First screen ---- */
 
 .hero {

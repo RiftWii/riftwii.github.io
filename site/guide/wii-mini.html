@@ -1,0 +1,190 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261229-5"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Homebrew on a Wii mini - Wii mini - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="Install the Homebrew Channel, a backup and Priiloader on a Wii mini. RiftWii itself needs an SD card and does not run on it.">
+    <meta property="og:title" content="Homebrew on a Wii mini - Wii mini - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="Install the Homebrew Channel, a backup and Priiloader on a Wii mini. RiftWii itself needs an SD card and does not run on it.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/guide/wii-mini.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../resources/img/servericon.png?v=20261128">
+    <link rel="stylesheet" href="../css/lightbox.css?v=20261229-4">
+    <link rel="stylesheet" href="../css/guide.css?v=20261229-8">
+    <link rel="stylesheet" href="../css/header.css?v=20261229-6">
+    <script>
+        // Before the first paint, so a light page never flashes dark.
+        try {
+            if (localStorage.getItem("riftwii-guide-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
+            }
+        } catch (error) { /* no storage: the site's dark look stays */ }
+    </script>
+</head>
+<body>
+    <!-- Line icons, used beside the headings. -->
+    <svg class="icons" aria-hidden="true" focusable="false">
+        <symbol id="icon-card" viewBox="0 0 24 24"><path d="M7 3h8.5L19 6.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3.2V7"/></symbol>
+        <symbol id="icon-channel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8.5 21h7M10.5 8.8l4 2.7-4 2.7z"/></symbol>
+        <symbol id="icon-choice" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c0-4-5-3.5-5-8.5M12 14c0-4 5-3.5 5-8.5"/><path d="M4.5 7.5 7 5l2.5 2.5M14.5 7.5 17 5l2.5 2.5"/></symbol>
+        <symbol id="icon-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6a6 6 0 0 1 6 6"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.6z"/><path d="M9 11.8l2.2 2.2 4-4.2"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#step-area">Skip to the guide</a>
+
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
+                    <a class="only-in-menu" href="../index.html">Home</a>
+                    <a class="only-in-menu" href="../download.html">Download</a>
+                    <a href="../features.html">Features</a>
+                    <a href="../tutorials.html">Tutorials</a>
+                    <a class="only-in-menu" href="../index.html#socials">Community</a>
+                    <a class="only-in-menu" href="../credits.html">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="./" aria-current="page">Wii Hacking Guide</a>
+                    <a href="../themes.html">Themes</a>
+                    <a href="../apps.html">Apps</a>
+                    <a href="../compatibility.html">Compatibility</a>
+                    <a href="../rooms.html">Rooms</a>
+                </div>
+            </nav>
+            <button class="site-tool" id="themeToggle" type="button" hidden>Light mode</button>
+            <a class="site-download" href="../download.html">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="rail map" aria-label="Parts of the guide">
+            <a class="map-home" href="wii-mini.html" aria-current="page">Wii mini guide</a>
+            <ol>
+                <li><a href="#wii-mini">RiftWii doesn't run on a Wii mini</a></li>
+                <li><a href="#mini-ready">Before you begin</a></li>
+            </ol>
+            <a class="map-part" href="wii-mini-usb.html"><span class="part-number">1</span>Prepare a USB drive</a>
+            <a class="map-part" href="wii-mini-homebrew-channel.html"><span class="part-number">2</span>Install the Homebrew Channel</a>
+            <a class="map-part" href="wii-mini-protect.html"><span class="part-number">3</span>Protect your Wii mini</a>
+            <a class="map-part" href="wii-mini-cios.html"><span class="part-number">4</span>Add a cIOS and apps</a>
+        </nav>
+        <main id="step-area" tabindex="-1">
+            <header class="part-head">
+                <p class="part-count">Wii mini</p>
+                <h1>Homebrew on a Wii mini</h1>
+                <p>For the Wii mini only. Never use these steps on a Wii or Wii U.</p>
+            </header>
+
+            <section class="step grid-image" id="wii-mini">
+                <header class="step-head">
+                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-choice"></use></svg></span>
+                    <div><h2>RiftWii doesn't run on a Wii mini</h2></div>
+                </header>
+                <p class="lead">RiftWii needs an SD card, and the Wii mini has no slot for one. A USB drive doesn't replace it.</p>
+                <p>This guide still helps you run other homebrew: games, emulators and tools made by fans. If you only came for RiftWii, you need a Wii or a Wii U.</p>
+                <div class="split"><div><h3>Is it really a Wii mini?</h3><p>Turn the console over. The label says <b>RVL-201</b>. It is small, black and red, and you open the lid on top by hand.</p><p>Something else? <a href="./">Choose your console again</a>.</p></div><figure class="screen"><img class="tutorial-image" src="img/console-mini.webp" width="520" height="337" alt="A black and red Wii mini with its lid on top and a red Wii Remote"></figure></div>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with <a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/2650">Nintendo's page on Wii models</a> and <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#what-you-need">RiftWii's guide</a>.</p>
+            </section>
+            <section class="step grid-image" id="mini-ready">
+                <header class="step-head">
+                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+                    <div><h2>Before you begin</h2></div>
+                </header>
+                <p class="lead">The Wii mini is harder to set up than the other consoles. Take your time.</p>
+                <div class="note note-danger"><h3>Keep your Wii mini safe</h3><ul><li><b>Never turn it off while something is installing.</b> Not during a storm, either.</li><li><b>Only use files made for the Wii mini.</b> It has no Wi-Fi, and system files from a Wii look for it. They can break the console for good.</li><li><b>Don't follow videos.</b> Many are old, and a wrong step does more harm here than on a Wii.</li></ul></div>
+                <h3>Get these ready</h3>
+                <ol class="tasks">
+                    <li><p>Your Wii mini and its <b>Wii Remote</b> with fresh batteries.</p></li>
+                    <li><p>A <b>USB drive</b> with at least 1 GB free.</p></li>
+                    <li><p>A <b>computer</b>.</p></li>
+                    <li><p><b>One of these three</b>, to open the door. You only need one:</p><table class="facts"><thead><tr><th scope="col">What you have</th><th scope="col">Good to know</th></tr></thead><tbody><tr><td>A computer that can start <b>Linux</b> from a USB drive</td><td>Costs nothing if you have a second USB drive. The computer needs Bluetooth.</td></tr><tr><td>A <b>Raspberry Pi Pico W</b> or <b>Pico 2 W</b></td><td>A small, cheap board. Easy to use, also from Windows or a Mac.</td></tr><tr><td>A second Wii, Wii U or Wii mini that already has the <b>Homebrew Channel</b></td><td>The easiest way if you have one.</td></tr></tbody></table></li>
+                </ol>
+                <div class="term"><h3>What does "homebrew" mean?</h3><p>Programs made by fans instead of companies. A normal Wii mini refuses to run them. The Homebrew Channel lets you start them from a USB drive.</p></div>
+                <p>Stuck somewhere? The people on the <a href="https://discord.gg/6ryxnkS">Wii mini Hacking Discord</a> know this console best.</p>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://wii.hacks.guide/bluebomb">Wii Hacks Guide</a> and its <a href="https://wii.hacks.guide/bricks">page on bricks</a>.</p>
+            </section>
+            <div class="ahead">
+                <h2>The four parts</h2>
+                <ol>
+                    <li><svg aria-hidden="true"><use href="#icon-card"/></svg><b><a href="wii-mini-usb.html">Prepare a USB drive</a></b><span>Get the files and copy them over.</span></li>
+                    <li><svg aria-hidden="true"><use href="#icon-channel"/></svg><b><a href="wii-mini-homebrew-channel.html">Homebrew Channel</a></b><span>Your console can then run apps.</span></li>
+                    <li><svg aria-hidden="true"><use href="#icon-shield"/></svg><b><a href="wii-mini-protect.html">Protect your Wii mini</a></b><span>Make a backup and add a rescue menu.</span></li>
+                    <li><svg aria-hidden="true"><use href="#icon-disc"/></svg><b><a href="wii-mini-cios.html">Add a cIOS and apps</a></b><span>What some apps need, and where to find them.</span></li>
+                </ol>
+            </div>
+
+            <nav class="pager" aria-label="Other parts">
+                <a class="button" href="./">Back: Start of the guide</a>
+                <a class="button button-main" href="wii-mini-usb.html">Next: Prepare a USB drive</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="../download.html">Download</a></li>
+                        <li><a href="../features.html">Features</a></li>
+                        <li><a href="../tutorials.html">Tutorials</a></li>
+                        <li><a href="../credits.html">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="./">Wii Hacking Guide</a></li>
+                        <li><a href="../themes.html">Themes</a></li>
+                        <li><a href="../apps.html">Apps</a></li>
+                        <li><a href="../compatibility.html">Compatibility</a></li>
+                        <li><a href="../rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="../tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../java/header.js?v=20261229-5"></script>
+    <script src="../java/guide.js?v=20261229-4"></script>
+    <script src="../java/lightbox.js?v=20261229-4"></script>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261229-5"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Install the Homebrew Channel - Wii mini - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="Start the HackMii Installer on a Wii mini with BlueBomb and install the Homebrew Channel.">
+    <meta property="og:title" content="Install the Homebrew Channel - Wii mini - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="Start the HackMii Installer on a Wii mini with BlueBomb and install the Homebrew Channel.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/guide/wii-mini-homebrew-channel.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../resources/img/servericon.png?v=20261128">
+    <link rel="stylesheet" href="../css/lightbox.css?v=20261229-4">
+    <link rel="stylesheet" href="../css/guide.css?v=20261229-8">
+    <link rel="stylesheet" href="../css/header.css?v=20261229-6">
+    <script>
+        // Before the first paint, so a light page never flashes dark.
+        try {
+            if (localStorage.getItem("riftwii-guide-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
+            }
+        } catch (error) { /* no storage: the site's dark look stays */ }
+    </script>
+</head>
+<body>
+    <!-- Line icons, used beside the headings. -->
+    <svg class="icons" aria-hidden="true" focusable="false">
+        <symbol id="icon-choice" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c0-4-5-3.5-5-8.5M12 14c0-4 5-3.5 5-8.5"/><path d="M4.5 7.5 7 5l2.5 2.5M14.5 7.5 17 5l2.5 2.5"/></symbol>
+        <symbol id="icon-computer" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19.5h19"/></symbol>
+        <symbol id="icon-wii" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="2.2"/><path d="M12 5.2v3.6M10.2 7h3.6"/><circle cx="12" cy="12" r="1.1"/><path d="M12 15.5v2.6"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#step-area">Skip to the guide</a>
+
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
+                    <a class="only-in-menu" href="../index.html">Home</a>
+                    <a class="only-in-menu" href="../download.html">Download</a>
+                    <a href="../features.html">Features</a>
+                    <a href="../tutorials.html">Tutorials</a>
+                    <a class="only-in-menu" href="../index.html#socials">Community</a>
+                    <a class="only-in-menu" href="../credits.html">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="./" aria-current="page">Wii Hacking Guide</a>
+                    <a href="../themes.html">Themes</a>
+                    <a href="../apps.html">Apps</a>
+                    <a href="../compatibility.html">Compatibility</a>
+                    <a href="../rooms.html">Rooms</a>
+                </div>
+            </nav>
+            <button class="site-tool" id="themeToggle" type="button" hidden>Light mode</button>
+            <a class="site-download" href="../download.html">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="rail map" aria-label="Parts of the guide">
+            <a class="map-home" href="wii-mini.html">Wii mini guide</a>
+            <a class="map-part" href="wii-mini-usb.html"><span class="part-number">1</span>Prepare a USB drive</a>
+            <a class="map-part" href="wii-mini-homebrew-channel.html" aria-current="page"><span class="part-number">2</span>Install the Homebrew Channel</a>
+            <ol>
+                <li><a href="#mini-letter">Read your console's letter</a></li>
+                <li><a href="#mini-ways">Pick one way</a></li>
+                <li><a href="#mini-bluemii">Way 1: Another Wii</a></li>
+                <li><a href="#mini-pico">Way 2: A Pico W</a></li>
+                <li><a href="#mini-linux">Way 3: Linux</a></li>
+                <li><a href="#mini-channel">Install the Homebrew Channel</a></li>
+            </ol>
+            <a class="map-part" href="wii-mini-protect.html"><span class="part-number">3</span>Protect your Wii mini</a>
+            <a class="map-part" href="wii-mini-cios.html"><span class="part-number">4</span>Add a cIOS and apps</a>
+        </nav>
+        <main id="step-area" tabindex="-1">
+            <header class="part-head">
+                <p class="part-count">Wii mini, part 2 of 4</p>
+                <h1>Install the Homebrew Channel</h1>
+                <p>For the Wii mini only. Never use these steps on a Wii or Wii U.</p>
+            </header>
+
+            <section class="step grid-image" id="mini-letter">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Read your console's letter</h2></div>
+                </header>
+                <p class="lead">You need to know which version of the Wii mini you have.</p>
+                <ol class="tasks">
+                    <li><p>Turn on the Wii mini. Choose the round <b>Wii</b> button in the bottom left corner, then <b>Wii Settings</b>.</p></li>
+                    <li><p>Look at the top right corner. The version ends with a letter. Write it down.</p><table class="facts"><thead><tr><th scope="col">Letter</th><th scope="col">Your console</th></tr></thead><tbody><tr><td><b>U</b></td><td>North America. Other names for it: <b>USA</b>, <b>NTSC</b></td></tr><tr><td><b>E</b></td><td>Europe. Another name for it: <b>PAL</b></td></tr></tbody></table></li>
+                    <li><p>Turn the Wii mini off. Leave the USB drive in the back.</p></li>
+                </ol>
+                <div class="note note-danger"><h3>Don't guess</h3><p>Only the letter counts, not the language and not the country you live in.</p></div>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://wii.hacks.guide/bluebomb">Wii Hacks Guide</a>.</p>
+            </section>
+            <section class="step grid-image" id="mini-ways">
+                <header class="step-head">
+                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-choice"></use></svg></span>
+                    <div><h2>Pick one way</h2></div>
+                </header>
+                <p class="lead">BlueBomb sends a small program to the Wii mini over Bluetooth. Three things can send it.</p>
+                <table class="facts"><thead><tr><th scope="col">You have</th><th scope="col">Go to</th></tr></thead><tbody><tr><td>A second console with the Homebrew Channel</td><td><a href="#mini-bluemii">Way 1: Another Wii</a></td></tr><tr><td>A Raspberry Pi Pico W or Pico 2 W</td><td><a href="#mini-pico">Way 2: A Pico W</a></td></tr><tr><td>A computer with Bluetooth</td><td><a href="#mini-linux">Way 3: Linux</a></td></tr></tbody></table>
+                <p>Follow only one. All three end with the same screen, and then you go on to <a href="#mini-channel">Install the Homebrew Channel</a>.</p>
+                <div class="note note-caution"><h3>For every way</h3><ul><li>Put the two devices close together, less than 3 feet (1 meter) apart.</li><li><b>Don't turn on or connect a Wii Remote</b> to the Wii mini until the installer is open.</li><li>You can leave the Wii mini on its first screen, the health and safety warning.</li></ul></div>
+                <div class="term"><h3>What is BlueBomb?</h3><p>The Wii mini makes a mistake when it talks to Bluetooth devices. BlueBomb uses that mistake to start <b>boot.elf</b> from your USB drive. It was made by Fullmetal5.</p></div>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://wii.hacks.guide/bluebomb">Wii Hacks Guide</a> and <a href="https://github.com/GaryOderNichts/bluebomb_micro">BlueBomb Micro</a>.</p>
+            </section>
+            <section class="step grid-image" id="mini-bluemii" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Way 1: Another Wii</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p>The second console can be a Wii, a Wii U or another Wii mini. It needs the Homebrew Channel and its <b>own</b> SD card or USB drive.</p>
+                <div class="download"><div><h4>BlueMii 1.1</h4><p>Copy the folder <b>apps</b> from the ZIP to the top of the <b>second</b> console's card or drive.</p></div><a class="button button-main" href="https://github.com/Zarithya/BlueMii/releases/download/v1.1/BlueMii.v1.1.zip">Download BlueMii.v1.1.zip</a></div>
+                <ol class="tasks">
+                    <li><p>On the <b>second</b> console, open the Homebrew Channel. Choose <b>BlueMii</b>, then <b>Load</b>.</p><figure class="screen"><img class="tutorial-image" src="img/mini-bluemii.webp" width="760" height="428" loading="lazy" alt="BlueMii in the Homebrew Channel"></figure></li>
+                    <li><p>Press <b>Left</b> or <b>Right</b> until it shows your Wii mini.</p><ul><li>Letter <b>U</b>: <b>Wii Mini System Menu (NTSC)</b></li><li>Letter <b>E</b>: <b>Wii Mini System Menu (PAL)</b></li></ul></li>
+                    <li><p>Turn on the <b>Wii mini</b>. Don't connect a Wii Remote to it.</p></li>
+                    <li><p>On the <b>second</b> console, press <b>A</b>. It says <b>Waiting to accept</b>.</p></li>
+                    <li><p>Press the <b>SYNC</b> button on the Wii mini. Press it again and again until the second console says <b>Got connection handle</b>. This can take many tries. Then wait.</p></li>
+                    <li><p>The Wii mini shows <b>Thanks, from Fullmetal5</b>, and the installer opens. Go on to <a href="#mini-channel">Install the Homebrew Channel</a>.</p></li>
+                </ol>
+                <details class="help"><summary>It keeps saying "Waiting to accept"</summary><p>Move the consoles closer together and press SYNC again.</p></details>
+                <details class="help"><summary>It stops at "Awaiting response from stage0"</summary><p>Check that you chose the right version for your letter, and that no Wii Remote is connected to the Wii mini.</p></details>
+                <details class="help"><summary>It stops at "Uploading payload"</summary><p>Press <b>SYNC</b> on the second console to cancel. Turn the Wii mini off and on, and try again.</p></details>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with <a href="https://github.com/Zarithya/BlueMii">BlueMii</a> and the <a href="https://wii.hacks.guide/bluebomb">Wii Hacks Guide</a>.</p>
+            </section>
+            <section class="step grid-image" id="mini-pico" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-computer"><svg aria-hidden="true"><use href="#icon-computer"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-computer">On your computer</span></p><h2>Way 2: A Pico W</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p>It has to be a <b>Pico W</b> or a <b>Pico 2 W</b>. A Pico without the W has no Bluetooth.</p>
+                <ol class="tasks">
+                    <li><p>Download the file for your board and unzip it.</p><table class="facts"><thead><tr><th scope="col">Board</th><th scope="col">File</th></tr></thead><tbody><tr><td><b>Pico W</b></td><td><a href="https://github.com/GaryOderNichts/bluebomb_micro/releases/download/v1.1/bluebomb_micro_pico_w_v1.1.zip">Download for the Pico W</a></td></tr><tr><td><b>Pico 2 W</b></td><td><a href="https://github.com/GaryOderNichts/bluebomb_micro/releases/download/v1.1/bluebomb_micro_pico2_w_v1.1.zip">Download for the Pico 2 W</a></td></tr></tbody></table></li>
+                    <li><p>Hold the <b>BOOTSEL</b> button on the Pico while you plug it into your computer. It shows up as a drive.</p><figure class="screen"><img class="tutorial-image" src="img/mini-pico-button.webp" width="760" height="428" loading="lazy" alt="A Raspberry Pi Pico W with the BOOTSEL button circled"></figure></li>
+                    <li><p>In the unzipped folder, open <b>ports</b>, then <b>pico_w</b>, then the folder that starts with <b>build</b>. Copy <b>one</b> file to the Pico:</p><table class="facts"><thead><tr><th scope="col">Letter</th><th scope="col">File</th></tr></thead><tbody><tr><td><b>U</b></td><td><code>bluebomb_MINI_SM_NTSC.uf2</code></td></tr><tr><td><b>E</b></td><td><code>bluebomb_MINI_SM_PAL.uf2</code></td></tr></tbody></table></li>
+                    <li><p>The drive disappears by itself and a green light blinks slowly. The Pico is ready. It can stay plugged in.</p><figure class="screen"><img class="tutorial-image" src="img/mini-pico-ready.webp" width="760" height="428" loading="lazy" alt="The Pico W with its green light on"></figure></li>
+                    <li><p>Turn on the <b>Wii mini</b>. Don't connect a Wii Remote to it.</p></li>
+                    <li><p>Press the <b>SYNC</b> button on the Wii mini. Press it again and again until the green light blinks fast. This can take many tries. Then wait.</p></li>
+                    <li><p>The Wii mini shows <b>Thanks, from Fullmetal5</b>, and the installer opens. Go on to <a href="#mini-channel">Install the Homebrew Channel</a>.</p></li>
+                </ol>
+                <details class="help"><summary>It says "Exception 0700 occurred!"</summary><p>Turn the Wii mini off and on and try again. If it keeps happening, ask on the <a href="https://discord.gg/6ryxnkS">Wii mini Hacking Discord</a>.</p></details>
+                <details class="help"><summary>I have an ESP32 board</summary><p>That works too if it has classic Bluetooth, but you have to build the program yourself. Its <a href="https://github.com/GaryOderNichts/bluebomb_micro/tree/main/ports/esp32">own page</a> explains how.</p></details>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with <a href="https://github.com/GaryOderNichts/bluebomb_micro/tree/main/ports/pico_w">BlueBomb Micro</a> 1.1 and the <a href="https://wii.hacks.guide/bluebomb">Wii Hacks Guide</a>.</p>
+            </section>
+            <section class="step grid-image" id="mini-linux" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-computer"><svg aria-hidden="true"><use href="#icon-computer"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-computer">On your computer</span></p><h2>Way 3: Linux</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p>You start Linux from a <b>second</b> USB drive. Your computer's own system stays as it is. It needs Bluetooth, built in or as a USB adapter, and an internet connection.</p>
+                <div class="note note-caution"><h3>This doesn't work on every computer</h3><p>Macs with an Apple chip (M1 or newer) can't do it. Linux inside Windows (WSL) and Linux on a Chromebook can't, either.</p></div>
+                <ol class="tasks">
+                    <li><p>Put <b>Ubuntu</b> on the second USB drive. This erases that drive. Ubuntu has a <a href="https://ubuntu.com/tutorials/tutorial-create-a-usb-stick-on-windows">step-by-step page for it</a>.</p></li>
+                    <li><p>Start the computer from that drive and choose to <b>try</b> Ubuntu, not to install it. Connect it to the internet.</p></li>
+                    <li><p>Open the app <b>Terminal</b>. Type these three lines and press <b>Enter</b> after each:</p><pre><code>wget https://wii.hacks.guide/assets/files/bluebomb-helper.sh
+chmod +x bluebomb-helper.sh
+./bluebomb-helper.sh</code></pre></li>
+                    <li><p>It asks for the console type. Type <b>2</b> for <b>Wii mini</b> and press <b>Enter</b>.</p><figure class="screen"><img class="tutorial-image" src="img/mini-type.webp" width="654" height="470" loading="lazy" alt="BlueBomb Helper asks: What is the console type? 1 Wii, 2 Wii mini"></figure></li>
+                    <li><p>It asks for the region. Type <b>1</b> for <b>USA</b> (letter <b>U</b>) or <b>2</b> for <b>PAL</b> (letter <b>E</b>).</p><figure class="screen"><img class="tutorial-image" src="img/mini-region.webp" width="654" height="470" loading="lazy" alt="BlueBomb Helper asks: What is the region of your Wii Mini console? 1 USA, 2 PAL"></figure></li>
+                    <li><p>Turn on the <b>Wii mini</b>. Don't connect a Wii Remote to it. On the computer, type <b>yes</b> and wait for the line <b>Waiting to accept</b>.</p></li>
+                    <li><p>Press the <b>SYNC</b> button on the Wii mini. Press it again and again until the computer says <b>Got connection handle</b>. This can take many tries. Then wait.</p><figure class="screen"><img class="tutorial-image" src="img/mini-handle.webp" width="654" height="470" loading="lazy" alt="The terminal shows Got connection handle and Uploading payload"></figure></li>
+                    <li><p>The Wii mini shows <b>Thanks, from Fullmetal5</b>, and the installer opens.</p></li>
+                    <li><p>The computer asks if you want to turn Bluetooth back on. Type <b>yes</b>. If it didn't work, type <b>no</b> and start again with the last of the three lines.</p></li>
+                </ol>
+                <details class="help"><summary>It says the address or socket is already in use</summary><p>Something else on the computer uses Bluetooth. Type <code>sudo systemctl disable --now bluetooth</code> and start the last line again.</p></details>
+                <details class="help"><summary>What does this script do?</summary><p>It downloads BlueBomb 1.5 from its maker, asks about your console, turns the computer's own Bluetooth service off and starts BlueBomb. It may ask for your password. You can <a href="https://wii.hacks.guide/assets/files/bluebomb-helper.sh">read it</a> first.</p></details>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://wii.hacks.guide/bluebomb">Wii Hacks Guide</a> and the helper script itself, version 0.1.3.</p>
+            </section>
+            <section class="step grid-image" id="mini-channel" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Install the Homebrew Channel</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">The HackMii Installer is open now. You can use a Wii Remote again.</p>
+                <figure class="screen"><img class="tutorial-image" src="img/mini-thanks.webp" width="680" height="230" loading="lazy" alt="White text on black: Thanks, from Fullmetal5"><figcaption>You saw this just before.</figcaption></figure>
+                <div class="note note-danger"><h3>Don't turn the Wii mini off</h3><p>Leave it alone until you see <b>SUCCESS</b>.</p></div>
+                <ol class="tasks">
+                    <li><p>A warning about scams appears. Wait about <b>30 seconds</b> until it says <b>Press 1 to continue</b>. Then press <b>1</b>.</p><figure class="screen"><img class="tutorial-image" src="img/hackmii-scam.webp" width="760" height="427" loading="lazy" alt="A black screen: This software must not be sold. Press 1 to continue."><figcaption>This is meant to be here. It means these tools are free.</figcaption></figure></li>
+                    <li><p>It shows test results. Choose <b>Continue</b>.</p></li>
+                    <li><p>Choose <b>Install The Homebrew Channel</b>. Confirm if it asks.</p><figure class="screen"><img class="tutorial-image" src="img/hackmii-hbc.webp" width="753" height="480" loading="lazy" alt="Main menu with Install The Homebrew Channel selected"></figure></li>
+                    <li><p>Wait for the green <b>SUCCESS</b>. Choose <b>Continue</b>.</p><figure class="screen"><img class="tutorial-image" src="img/hackmii-hbc-done.webp" width="757" height="478" loading="lazy" alt="Installing The Homebrew Channel... SUCCESS"></figure></li>
+                    <li><p>Choose <b>Exit</b>. The Homebrew Channel opens and lists your apps.</p><figure class="screen"><img class="tutorial-image" src="img/hbc-empty.webp" width="817" height="480" loading="lazy" alt="The Homebrew Channel: blue water with rising bubbles"><figcaption>Yours lists the apps from your USB drive.</figcaption></figure></li>
+                </ol>
+                <div class="note note-danger"><h3>Don't install BootMii</h3><p>It needs an SD card slot, which the Wii mini doesn't have.</p></div>
+                <details class="help"><summary>I don't see my apps</summary><p>Press <b>1</b> on the Wii Remote and choose the USB drive.</p></details>
+                <details class="help"><summary>It says the Homebrew Channel can't be installed</summary><p>Don't try to force it. Take a photo of the screen and ask on the <a href="https://discord.gg/6ryxnkS">Wii mini Hacking Discord</a>.</p></details>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://wii.hacks.guide/hbc">Wii Hacks Guide</a> and the <a href="https://bootmii.org/download/">HackMii Installer</a>.</p>
+            </section>
+
+            <nav class="pager" aria-label="Other parts">
+                <a class="button" href="wii-mini-usb.html">Back: Prepare a USB drive</a>
+                <a class="button button-main" href="wii-mini-protect.html">Next: Protect your Wii mini</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="../download.html">Download</a></li>
+                        <li><a href="../features.html">Features</a></li>
+                        <li><a href="../tutorials.html">Tutorials</a></li>
+                        <li><a href="../credits.html">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="./">Wii Hacking Guide</a></li>
+                        <li><a href="../themes.html">Themes</a></li>
+                        <li><a href="../apps.html">Apps</a></li>
+                        <li><a href="../compatibility.html">Compatibility</a></li>
+                        <li><a href="../rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="../tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../java/header.js?v=20261229-5"></script>
+    <script src="../java/guide.js?v=20261229-4"></script>
+    <script src="../java/lightbox.js?v=20261229-4"></script>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>

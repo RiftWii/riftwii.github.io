@@ -1,0 +1,335 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261229-5"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Protect your Wii - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="Back up your Wii and install Priiloader, so you can rescue it if something goes wrong.">
+    <meta property="og:title" content="Protect your Wii - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="Back up your Wii and install Priiloader, so you can rescue it if something goes wrong.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/guide/backup.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../resources/img/servericon.png?v=20261128">
+    <link rel="stylesheet" href="../css/lightbox.css?v=20261229-4">
+    <link rel="stylesheet" href="../css/guide.css?v=20261229-8">
+    <link rel="stylesheet" href="../css/header.css?v=20261229-6">
+    <script>
+        // Before the first paint, so a light page never flashes dark.
+        try {
+            if (localStorage.getItem("riftwii-guide-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
+            }
+        } catch (error) { /* no storage: the site's dark look stays */ }
+    </script>
+</head>
+<body>
+    <!-- Line icons, used beside the headings. -->
+    <svg class="icons" aria-hidden="true" focusable="false">
+        <symbol id="icon-wii" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="2.2"/><path d="M12 5.2v3.6M10.2 7h3.6"/><circle cx="12" cy="12" r="1.1"/><path d="M12 15.5v2.6"/></symbol>
+        <symbol id="icon-computer" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19.5h19"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.6z"/><path d="M9 11.8l2.2 2.2 4-4.2"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#step-area">Skip to the guide</a>
+
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
+                    <a class="only-in-menu" href="../index.html">Home</a>
+                    <a class="only-in-menu" href="../download.html">Download</a>
+                    <a href="../features.html">Features</a>
+                    <a href="../tutorials.html">Tutorials</a>
+                    <a class="only-in-menu" href="../index.html#socials">Community</a>
+                    <a class="only-in-menu" href="../credits.html">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="./" aria-current="page">Wii Hacking Guide</a>
+                    <a href="../themes.html">Themes</a>
+                    <a href="../apps.html">Apps</a>
+                    <a href="../compatibility.html">Compatibility</a>
+                    <a href="../rooms.html">Rooms</a>
+                </div>
+            </nav>
+            <button class="site-tool" id="themeToggle" type="button" hidden>Light mode</button>
+            <a class="site-download" href="../download.html">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="rail map" aria-label="Parts of the guide">
+            <a class="map-home" href="./">Wii Hacking Guide</a>
+            <a class="map-part" href="sd-card.html"><span class="part-number">1</span>Prepare an SD card</a>
+            <a class="map-part" href="homebrew-channel.html"><span class="part-number">2</span>Install the Homebrew Channel</a>
+            <a class="map-part" href="backup.html" aria-current="page"><span class="part-number">3</span>Protect your Wii</a>
+            <ol>
+                <li><a href="#protect">What keeps your Wii safe</a></li>
+                <li><a href="#nand-backup">Make a backup</a></li>
+                <li><a href="#nand-store">Put the backup somewhere safe</a></li>
+                <li><a href="#priiloader">Install Priiloader</a></li>
+                <li><a href="#priiloader-settings">Block Wii updates</a></li>
+            </ol>
+            <a class="map-part" href="cios.html"><span class="part-number">4</span>Add a cIOS</a>
+            <a class="map-part" href="riftwii.html"><span class="part-number">5</span>Start RiftWii</a>
+        </nav>
+        <main id="step-area" tabindex="-1">
+            <header class="part-head">
+                <p class="part-count">Part 3 of 5</p>
+                <h1>Protect your Wii</h1>
+                <p>For the Wii and the Wii Family Edition only. Never use these steps on a Wii U or Wii mini.</p>
+            </header>
+
+            <section class="step grid-image" id="protect">
+                <header class="step-head">
+                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+                    <div><h2>What keeps your Wii safe</h2></div>
+                </header>
+                <p class="lead">Think of these as a first aid kit. You'll probably never open it. It only works if you pack it now.</p>
+                <div class="kit">
+                    <div>
+                        <h3>A backup</h3>
+                        <p>A full copy of your Wii's memory, kept on your computer.</p>
+                        <p><b>Helps:</b> when the memory is damaged. It's the last resort.</p>
+                        <p><b>Original Wii:</b> <b>Limit:</b> putting it back needs BootMii, an SD card and a GameCube controller. It only fits this one Wii.</p>
+                        <p><b>Wii Family Edition:</b> <b>Limit:</b> a Family Edition can't put it back by itself, because BootMii wants a GameCube controller. Someone who repairs consoles still can. It only fits this one Wii.</p>
+                    </div>
+                    <div>
+                        <h3>Priiloader</h3>
+                        <p>A small menu that can open before the Wii Menu.</p>
+                        <p><b>Helps:</b> when the Wii Menu won't start, for example after a bad theme or channel.</p>
+                        <p><b>Limit:</b> it can't help if the software under the Wii Menu is damaged. A Wii system update removes it.</p>
+                    </div>
+                    <div>
+                        <h3>BootMii</h3>
+                        <p>The tool that puts a backup back.</p>
+                        <p><b>Helps:</b> as long as you can open the Homebrew Channel or Priiloader.</p>
+                        <p><b>Original Wii:</b> <b>Limit:</b> the normal install can't start by itself. Only the "boot2" install on early Wiis can.</p>
+                        <p><b>Wii Family Edition:</b> <b>Limit:</b> it can't start by itself, and it can't restore a backup on a Family Edition.</p>
+                    </div>
+                </div>
+                <p>You need both of the next two: the backup and Priiloader.</p>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/DacoTaco/priiloader">Priiloader</a>, <a href="https://bootmii.org/faq/">BootMii</a> and the <a href="https://wii.hacks.guide/bootmiirecover">Wii Hacks Guide's restore page</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="nand-backup" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Make a backup</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">This only reads your Wii. It takes about 5 minutes and needs 512 MB free on the SD card.</p>
+                <ol class="tasks">
+                    <li>
+                        <p>In the Homebrew Channel, choose <b>nanddumper@IOS</b>, then <b>Load</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/hbc-nanddumper.webp" width="854" height="480" loading="lazy" alt="nanddumper@IOS in the Homebrew Channel"></figure>
+                    </li>
+                    <li>
+                        <p>It asks <b>Start the NAND backup now?</b> Press <b>A</b>.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/nand-start.webp" width="854" height="226" loading="lazy" alt="Start the NAND backup now? Press HOME, START or EJECT to cancel. Press any other button to continue.">
+                            <figcaption>If it first asks for a device, choose your SD card. HOME cancels.</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <p>Wait until the bar is full and says <b>4096 / 4096</b>. Lines about a "corrected page" are normal.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/nand-done.webp" width="854" height="137" loading="lazy" alt="A full green bar at 4096 of 4096. Press any button to exit."></figure>
+                    </li>
+                    <li><p>Press <b>A</b> to leave. In the Homebrew Channel, press <b>HOME</b> and choose <b>Shutdown</b>.</p></li>
+                </ol>
+                <details class="help">
+                    <summary>I don't see nanddumper@IOS</summary>
+                    <p>Press <b>1</b> in the Homebrew Channel and choose the SD card. If it's still missing, check that the card has <code>apps/nanddumper_ios/boot.dol</code>.</p>
+                </details>
+                <details class="help">
+                    <summary>"Exception occurred" or "No storage devices are attached"</summary>
+                    <p>Restart the Wii and try again. Make sure the card sits firmly in the slot.</p>
+                </details>
+                <details class="help">
+                    <summary>"Not enough space available"</summary>
+                    <p>Delete or move files until the card has at least 512 MB free.</p>
+                </details>
+                <div class="term">
+                    <h3>What is NAND?</h3>
+                    <p>The memory chip inside the Wii. It holds the Wii Menu, your saves, channels and settings.</p>
+                </div>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/Naim2000/nanddumper_ios">nanddumper@IOS</a> and the <a href="https://wii.hacks.guide/nand-backup">Wii Hacks Guide</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="nand-store">
+                <header class="step-head">
+                    <span class="step-icon step-icon-computer"><svg aria-hidden="true"><use href="#icon-computer"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-computer">On your computer</span></p><h2>Put the backup somewhere safe</h2></div>
+                </header>
+                <div class="note note-danger">
+                    <h3>This backup only fits this Wii</h3>
+                    <p>Restoring it on another Wii breaks that Wii, most likely for good.</p>
+                </div>
+                <ol class="tasks">
+                    <li><p>Put the SD card in your computer. Open the folder <b>wii</b>, then <b>backups</b>.</p></li>
+                    <li>
+                        <p>Make a folder on your computer called <b>Wii backup</b>. Copy all four files into it.</p>
+                        <div class="tree">
+                            <p class="tree-root">SD card / wii / backups</p>
+                            <ul>
+                                <li class="file">…_nand_00.bin <em>the backup, over 500 MB</em></li>
+                                <li class="file">…_nand_00.bin.sha1</li>
+                                <li class="file">…_keys.bin <em>your Wii's own keys, very small</em></li>
+                                <li class="file">sha1sums.txt</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><p>In your <b>Wii backup</b> folder, rename the file ending in <code>_nand_00.bin</code> to <b>nand.bin</b>.</p></li>
+                    <li><p>Rename the file ending in <code>_keys.bin</code> to <b>keys.bin</b>. BootMii looks for exactly these two names.</p></li>
+                    <li><p>Keep a <b>second copy</b> somewhere else, like a USB stick or your cloud storage.</p></li>
+                </ol>
+                <div class="note note-caution"><h3>Don't share these files</h3><p>They hold your Wii's own keys and your data.</p></div>
+                <p>Short on space? Once both copies are safe, you can delete the <b>backups</b> folder from the SD card.</p>
+                <details class="help">
+                    <summary>How do I use the backup one day?</summary>
+                    <p>First try to open the Homebrew Channel or Priiloader. Most problems can be fixed from there. Ask for help before you restore anything.</p>
+                    <p><b>Original Wii:</b> The steps are on the <a href="https://wii.hacks.guide/bootmiirecover">Wii Hacks Guide's restore page</a>.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with the <a href="https://wii.hacks.guide/nand-backup">Wii Hacks Guide</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="priiloader" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Install Priiloader</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">Put the SD card back in the Wii and open the Homebrew Channel.</p>
+                <div class="note note-danger"><h3>Don't turn the Wii off</h3><p>Leave it alone until it says <b>Install done!</b></p></div>
+                <ol class="tasks">
+                    <li>
+                        <p>Choose <b>Priiloader Installer</b>, then <b>Load</b>.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/hbc-priiloader.webp" width="817" height="480" loading="lazy" alt="Priiloader Installer in the Homebrew Channel">
+                            <figcaption>You won't have "Load Priiloader". You don't need it.</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <p>Wait until it tells you which buttons to press. Then press <b>+</b> on the Wii Remote.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/priiloader-installer.webp" width="640" height="480" loading="lazy" alt="Press + or A to install or update Priiloader. Press - or Y to remove it. Press HOME or Start to quit.">
+                            <figcaption>Press + only. The − button removes Priiloader.</figcaption>
+                        </figure>
+                    </li>
+                    <li><p>Wait for <b>Install done!</b> Then press <b>A</b>.</p></li>
+                    <li><p>Back in the Homebrew Channel, press <b>HOME</b> and choose <b>Exit to System Menu</b>. Priiloader's text menu opens.</p></li>
+                </ol>
+                <details class="help">
+                    <summary>It shows an error</summary>
+                    <p>Leave the Wii on and take a photo of the message. Ask on the <a href="https://discord.gg/C29hYvh">Nintendo Homebrew Discord</a> before you restart it.</p>
+                </details>
+                <details class="help">
+                    <summary>The normal Wii Menu opened instead</summary>
+                    <p>Turn the Wii off. Hold <b>RESET</b> on the console and turn it on again. Priiloader opens.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/DacoTaco/priiloader">Priiloader's source and release notes</a>, version 0.10.0.</p>
+            </section>
+
+            <section class="step grid-image" id="priiloader-settings" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Block Wii updates</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">A Wii system update would remove Priiloader. Two settings stop that.</p>
+                <ol class="tasks">
+                    <li>
+                        <p>In Priiloader's menu, move down to <b>System Menu Hacks</b> and press <b>A</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="img/priiloader-menu.webp" width="640" height="480" loading="lazy" alt="Priiloader's menu with System Menu Hacks highlighted"></figure>
+                    </li>
+                    <li>
+                        <p>Move to <b>Block Disc Updates</b> and press <b>A</b> so it says <b>enabled</b>. Do the same for <b>Block Online Updates</b>.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/priiloader-hacks.webp" width="640" height="123" loading="lazy" alt="Block Disc Updates enabled, Block Online Updates enabled, everything else disabled">
+                            <figcaption>Leave all the others as they are.</figcaption>
+                        </figure>
+                    </li>
+                    <li><p>Move down to <b>save settings</b> and press <b>A</b>. Wait for <b>settings saved</b>.</p></li>
+                    <li><p>Press <b>B</b> to go back. Choose <b>System Menu</b> to open the Wii Menu.</p></li>
+                    <li><p>Now test it. Turn the Wii off. Hold <b>RESET</b> on the console while you turn it on. You should see Priiloader again.</p></li>
+                </ol>
+                <div class="note note-good">
+                    <h3>Remember this for later</h3>
+                    <p>If the Wii Menu ever stops working, hold <b>RESET</b> while you turn the Wii on. From there you can open the Homebrew Channel.</p>
+                </div>
+                <details class="help">
+                    <summary>The list of hacks is empty or missing</summary>
+                    <p>Priiloader reads it from the SD card. Check that the card is in the Wii and has <code>apps/priiloader/hacks_hash.ini</code>.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/DacoTaco/priiloader/blob/master/docs/HACKSLIST.md">Priiloader's list of hacks</a> and the <a href="https://wii.hacks.guide/priiloader">Wii Hacks Guide</a>.</p>
+            </section>
+
+            <nav class="pager" aria-label="Other parts">
+                <a class="button" href="homebrew-channel.html">Back: Install the Homebrew Channel</a>
+                <a class="button button-main" href="cios.html">Next: Add a cIOS</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="../download.html">Download</a></li>
+                        <li><a href="../features.html">Features</a></li>
+                        <li><a href="../tutorials.html">Tutorials</a></li>
+                        <li><a href="../credits.html">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="./">Wii Hacking Guide</a></li>
+                        <li><a href="../themes.html">Themes</a></li>
+                        <li><a href="../apps.html">Apps</a></li>
+                        <li><a href="../compatibility.html">Compatibility</a></li>
+                        <li><a href="../rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="../tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../java/header.js?v=20261229-5"></script>
+    <script src="../java/guide.js?v=20261229-4"></script>
+    <script src="../java/lightbox.js?v=20261229-4"></script>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>

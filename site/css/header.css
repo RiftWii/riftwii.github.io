@@ -2,7 +2,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
 /* What every page shares: the font, the sky, the bar at the top, the footer and
-   the fade from page to page. Loaded last, and on its own: the guide and the
+   page navigation. Loaded last, and on its own: the guide and the
    tutorials don't use style.css. */
 
 @font-face {
@@ -22,27 +22,110 @@
 
 /* ---- From page to page ---- */
 
-/* The browser keeps the old page on screen until the next one is ready, then
-   fades between them. The sky is the same on both, so it doesn't seem to change,
-   and the bar is left out of the fade. */
 @view-transition {
     navigation: auto;
 }
 
-.site-header {
-    view-transition-name: site-header;
+:root {
+    --page-out: 65ms;
+    --page-in: 185ms;
+    --page-ease: ease-out;
+    --page-step: 18px;
+    --page-offset: 0 var(--page-step);
 }
 
-::view-transition-group(*),
+:root[data-swap="next"] { --page-offset: var(--page-step) 0; }
+:root[data-swap="previous"] { --page-offset: calc(-1 * var(--page-step)) 0; }
+
+::view-transition { pointer-events: none; }
+
+[data-swap] .site-header { view-transition-name: bar; }
+[data-swap] body > main, [data-swap] .layout { view-transition-name: content; }
+[data-swap] .site-footer { view-transition-name: foot; }
+[data-swap="out"] body > main, [data-swap="out"] .layout { view-transition-name: old-content; }
+[data-swap="out"] .site-footer { view-transition-name: old-foot; }
+[data-swap="out"].switch-theme .background { view-transition-name: old-sky; }
+
+::view-transition-group(root),
+::view-transition-group(old-sky),
+::view-transition-group(bar),
+::view-transition-group(content),
+::view-transition-group(old-content),
+::view-transition-group(foot),
+::view-transition-group(old-foot),
 ::view-transition-old(*),
 ::view-transition-new(*) {
-    animation-duration: 0.2s;
+    animation: none;
+    mix-blend-mode: normal;
 }
 
-html:has(body.reduced-motion)::view-transition-group(*),
-html:has(body.reduced-motion)::view-transition-old(*),
-html:has(body.reduced-motion)::view-transition-new(*) {
-    animation: none;
+::view-transition-old(root),
+::view-transition-old(bar),
+::view-transition-old(marker) {
+    display: none;
+}
+
+/* Keep the old backdrop behind its text when entering or leaving light mode. */
+::view-transition-group(root) { z-index: -2; }
+::view-transition-group(old-sky) { z-index: -1; }
+::view-transition-group(bar) { z-index: 1; }
+::view-transition-group(marker) {
+    z-index: 2;
+    animation-duration: calc(var(--page-out) + var(--page-in));
+    animation-timing-function: var(--page-ease);
+}
+
+::view-transition-old(old-sky),
+::view-transition-old(old-content),
+::view-transition-old(old-foot) {
+    animation: page-leave var(--page-out) var(--page-ease) both;
+}
+
+::view-transition-new(content),
+::view-transition-new(foot) {
+    animation: page-enter var(--page-in) var(--page-ease) var(--page-out) both;
+}
+
+@keyframes page-leave {
+    to { opacity: 0; }
+}
+
+@keyframes page-enter {
+    from { opacity: 0; translate: var(--page-offset); }
+}
+
+html body a.page-pressed {
+    -webkit-tap-highlight-color: transparent;
+    background: var(--bar-accent) !important;
+    color: var(--bar) !important;
+    transition: none !important;
+}
+
+/* These have that color already. */
+html body a:is(.site-download, .hero-primary, .button-main, .download-page .download-button).page-pressed {
+    background: color-mix(in srgb, var(--bar-accent) 35%, white) !important;
+}
+
+:root[data-theme="light"] body a:is(.site-download, .button-main).page-pressed {
+    background: color-mix(in srgb, var(--bar-accent) 70%, black) !important;
+}
+
+.page-loading .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--bar-accent);
+}
+
+/* The guide's bar scrolls away on long steps. */
+.page-loading[data-theme] .site-header::after {
+    position: fixed;
+    inset: 0 0 auto;
+}
+
+:where(a, button, input, select, summary, [role="button"]) {
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 /* ---- The sky ---- */
@@ -351,6 +434,23 @@ html {
     background: var(--bar-raised);
     color: var(--bar-bright);
     box-shadow: inset 0 -3px 0 var(--bar-accent);
+}
+
+@media (min-width: 1000px) {
+    .site-nav a:has(.site-marker) {
+        position: relative;
+        box-shadow: none;
+    }
+
+    .site-marker {
+        position: absolute;
+        inset: auto 8px 0;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--bar-accent);
+    }
+
+    [data-swap] .site-marker { view-transition-name: marker; }
 }
 
 /* The logo, the Download button and the footer lead there on a wide screen. */

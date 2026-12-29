@@ -4,14 +4,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script src="java/pages.js?v=20261228-1"></script>
+    <script src="java/pages.js?v=20261229-5"></script>
     <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compatibility - RiftWii</title>
     <meta name="description" content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled.">
-    <link rel="stylesheet" href="css/lightbox.css?v=20261021-6">
-    <link rel="stylesheet" href="css/style.css?v=20261229-1">
-    <link rel="stylesheet" href="css/header.css?v=20261229-1">
+    <link rel="stylesheet" href="css/lightbox.css?v=20261229-4">
+    <link rel="stylesheet" href="css/style.css?v=20261229-4">
+    <link rel="stylesheet" href="css/catalogue.css?v=20261229-4">
+    <link rel="stylesheet" href="css/header.css?v=20261229-6">
 
     <meta property="og:title" content="RiftWii Compatibility">
     <meta
@@ -39,7 +40,6 @@
         href="https://riftwii.com/resources/img/servericon.png"
     >
 </head>
-<!-- "loaded" from the start: this page has no title intro, so the panels are there at once. -->
 <body class="loaded catalogue compatibility-page">
     <div class="background">
         <div class="haze-main"></div>
@@ -53,13 +53,13 @@
             <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
             <nav class="site-nav" id="siteMenu" aria-label="Main menu">
                 <div role="group" aria-labelledby="menuHome">
-                    <span class="site-nav-heading" id="menuHome">Home page</span>
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
                     <a class="only-in-menu" href="index.html">Home</a>
-                    <a class="only-in-menu" href="index.html#download">Download</a>
-                    <a href="index.html#features">Features</a>
-                    <a href="index.html#tutorials">Tutorials</a>
+                    <a class="only-in-menu" href="download.html">Download</a>
+                    <a href="features.html">Features</a>
+                    <a href="tutorials.html">Tutorials</a>
                     <a class="only-in-menu" href="index.html#socials">Community</a>
-                    <a class="only-in-menu" href="index.html#credits">Credits</a>
+                    <a class="only-in-menu" href="credits.html">Credits</a>
                 </div>
                 <div role="group" aria-labelledby="menuPages">
                     <span class="site-nav-heading" id="menuPages">Pages</span>
@@ -70,7 +70,7 @@
                     <a href="rooms.html">Rooms</a>
                 </div>
             </nav>
-            <a class="site-download" href="index.html#download">Download</a>
+            <a class="site-download" href="download.html">Download</a>
             <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
         </div>
     </header>
@@ -91,7 +91,7 @@
 
         <section class="page-section" id="list">
             <div class="content-shell">
-                <article class="content-box section-box box-visible">
+                <article class="content-box section-box">
                     <nav id="riftplay" class="compat-modes" aria-label="Compatibility lists">
                         <a id="regularMode" href="#list" aria-current="page">Regular play</a>
                         <a id="playMode" href="#riftplay">RiftPlay</a>
@@ -140,7 +140,7 @@
 
         <section class="page-section" id="report">
             <div class="content-shell">
-                <article class="content-box section-box reveal-box">
+                <article class="content-box section-box">
                     <h2>Report a problem</h2>
                     <p><strong>RiftPlay went out of sync?</strong> Send a <a href="tutorials/send-a-problem-report.html">problem report</a> from every console in the room. Include the game and what happened in the <a href="https://discord.gg/gGsTdjjQaK">RiftWii Discord</a>.</p>
                     <p>For <strong>regular play</strong>, <a href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml">submit one report</a> for each game and setup.</p>
@@ -182,10 +182,10 @@
                 <nav aria-labelledby="footerRiftWii">
                     <h2 id="footerRiftWii">RiftWii</h2>
                     <ul>
-                        <li><a href="index.html#download">Download</a></li>
-                        <li><a href="index.html#features">Features</a></li>
-                        <li><a href="index.html#tutorials">Tutorials</a></li>
-                        <li><a href="index.html#credits">Credits</a></li>
+                        <li><a href="download.html">Download</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="tutorials.html">Tutorials</a></li>
+                        <li><a href="credits.html">Credits</a></li>
                     </ul>
                 </nav>
                 <nav aria-labelledby="footerPages">
@@ -215,9 +215,10 @@
         </div>
     </footer>
 
-    <script src="java/header.js?v=20261229-1"></script>
-    <script src="java/script.js?v=20261229-1"></script>
-<script src="java/lightbox.js?v=20261228-3"></script>
+    <script src="java/header.js?v=20261229-5"></script>
+    <script src="java/script.js?v=20261229-4"></script>
+    <script src="java/compatibility.js?v=20261229-4"></script>
+    <script src="java/lightbox.js?v=20261229-4"></script>
     <i id="pageEnd" hidden></i>
 </body>
 </html>

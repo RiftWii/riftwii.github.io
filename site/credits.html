@@ -1,0 +1,173 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="java/pages.js?v=20261229-5"></script>
+    <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credits - RiftWii</title>
+    <meta name="description" content="The people who make RiftWii.">
+    <link rel="stylesheet" href="css/style.css?v=20261229-4">
+    <link rel="stylesheet" href="css/credits.css?v=20261229-4">
+    <link rel="stylesheet" href="css/home.css?v=20261229-3">
+    <link rel="stylesheet" href="css/header.css?v=20261229-6">
+
+    <meta property="og:title" content="Credits - RiftWii">
+    <meta
+        property="og:description"
+        content="The people who make RiftWii."
+    >
+    <meta property="og:type" content="website">
+    <meta
+        property="og:image"
+        content="https://riftwii.com/resources/img/home/social.png"
+    >
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Credits - RiftWii">
+    <meta
+        name="twitter:description"
+        content="The people who make RiftWii."
+    >
+    <meta
+        name="twitter:image"
+        content="https://riftwii.com/resources/img/home/social.png"
+    >
+    <link
+        rel="icon"
+        type="image/png"
+        href="https://riftwii.com/resources/img/servericon.png"
+    >
+</head>
+<body class="loaded">
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
+                    <a class="only-in-menu" href="index.html">Home</a>
+                    <a class="only-in-menu" href="download.html">Download</a>
+                    <a href="features.html">Features</a>
+                    <a href="tutorials.html">Tutorials</a>
+                    <a class="only-in-menu" href="index.html#socials">Community</a>
+                    <a class="only-in-menu" href="credits.html" aria-current="page">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="guide/">Wii Hacking Guide</a>
+                    <a href="themes.html">Themes</a>
+                    <a href="apps.html">Apps</a>
+                    <a href="compatibility.html">Compatibility</a>
+                    <a href="rooms.html">Rooms</a>
+                </div>
+            </nav>
+            <a class="site-download" href="download.html">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
+
+    <main class="page-content info-page">
+<section class="page-section" id="credits">
+    <div class="content-shell">
+        <article class="content-box section-box">
+
+            <h1 class="box-kicker">CREDITS</h1>
+
+            <div id="mainDevelopers" hidden>
+                <h2>Main Developers</h2>
+                <div id="developerGrid" class="credits-grid"></div>
+            </div>
+
+            <h2>Contributors</h2>
+
+            <div
+                id="creditsGrid"
+                class="credits-grid"
+                aria-live="polite"
+            >
+                <div class="credits-status">
+                    Loading credits...
+                </div>
+            </div>
+
+            <button
+                id="creditsToggle" aria-controls="creditsGrid" aria-expanded="false"
+                class="credits-toggle"
+                type="button"
+                hidden
+            >
+                Show more
+            </button>
+<p class="credits-notice">
+    RiftWii also uses third-party code and libraries.
+    Their authors and licenses are listed in:
+    <a
+        href="https://github.com/KakarottoCake/Riftwii/blob/main/NOTICE.md"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        FULL CREDITS
+    </a>.
+</p>
+        </article>
+    </div>
+</section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="download.html">Download</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="tutorials.html">Tutorials</a></li>
+                        <li><a href="credits.html">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="guide/">Wii Hacking Guide</a></li>
+                        <li><a href="themes.html">Themes</a></li>
+                        <li><a href="apps.html">Apps</a></li>
+                        <li><a href="compatibility.html">Compatibility</a></li>
+                        <li><a href="rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="java/header.js?v=20261229-5"></script>
+    <script src="java/credits.js?v=20261229-4"></script>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>
