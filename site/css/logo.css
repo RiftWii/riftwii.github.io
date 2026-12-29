@@ -126,14 +126,14 @@
     pointer-events: none;
 }
 
-/* The stationary masks set the width across the actual ellipse. Only
-   the color inside each mask rotates. */
+/* The comets are drawn on canvases: their shine and themselves behind the
+   letters, and their near side in front of them (java/home.js). */
 .rift-orbit {
     position: absolute;
     left: 50%;
     top: 50%;
     width: 6.16em;
-    height: 1.72em;
+    height: 2em;
     transform: translate(-50%, -50%) rotate(12deg);
     pointer-events: none;
     user-select: none;
@@ -144,69 +144,22 @@
     z-index: 5;
 }
 
-.rift-orbit.near .orbit-band {
-    opacity: 0.32;
-}
-
-.orbit-band {
+.rift-orbit canvas {
     position: absolute;
     inset: 0;
-    mask-size: 100% 100%;
-    mask-repeat: no-repeat;
-    overflow: hidden;
-}
-
-.orbit-plane {
-    --color: #26d9ff;
-    --head: #a7ffff;
-    position: absolute;
-    left: 0;
     width: 100%;
-    aspect-ratio: 1;
-    top: 50%;
-    transform: translateY(-50%) scaleY(calc(62 / 258));
+    height: 100%;
 }
 
-.orbit-plane.purple {
-    --color: #b659ff;
-    --head: #f09cff;
-    transform: translateY(-50%) scaleY(calc(48 / 218));
+.orbit-shine {
+    filter: blur(0.085em);
 }
 
-.orbit-color {
-    position: absolute;
-    inset: 0;
-    background: conic-gradient(from 270deg, transparent var(--tail),
-        var(--color) 150deg, var(--head) 177deg, transparent 181deg);
-}
-
-.orbit-color.tail {
-    background: conic-gradient(from 270deg, transparent var(--tail),
-        var(--color) 113deg, transparent 159deg);
-}
-
-.orbit-point, .rift-contact {
+.rift-contact {
     position: absolute;
     width: clamp(16px, 0.36em, 25px);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(closest-side, white 13%, #edffff 24%,
-        #85f6ff 33%, #38daff66 49%, transparent 100%);
-}
-
-.orbit-point {
-    left: 50%;
-    top: 50%;
-    translate: -50% -50%;
-    z-index: 1;
-}
-
-.orbit-point.purple {
-    background: radial-gradient(closest-side, white 13%, #fff2ff 24%,
-        #f5b4ff 33%, #b659ff66 49%, transparent 100%);
-}
-
-.rift-contact {
     opacity: 0;
     pointer-events: none;
     background: radial-gradient(closest-side, white, #cef5ff70 36%, transparent);

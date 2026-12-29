@@ -70,100 +70,41 @@ if (riftwii) {
         return layer;
     });
 
-    // A narrow, long tail and shorter, wider bands share the same head.
-    // Stroke the ellipse at its final aspect ratio, so a six-pixel stroke
-    // stays six pixels wide even at the turns. Repaint only on resize.
-    const bands = [];
-    function addBand(purple, paths, width, tail, near = false) {
-        const band = document.createElement("span");
-        band.className = "orbit-band";
-        const plane = document.createElement("span");
-        plane.className = purple ? "orbit-plane purple" : "orbit-plane";
-        plane.style.setProperty("--tail", tail + "deg");
-        for (const path of paths) {
-            const color = document.createElement("span");
-            color.className = width === 2 ? "orbit-color tail" : "orbit-color";
-            plane.appendChild(color);
-            cycle(color, width === 2 ? path.tail : path.body);
-        }
-        band.appendChild(plane);
-        layers[near ? 1 : 0].appendChild(band);
-        bands.push({ band, purple, width, near });
-    }
-
-    let lastWidth;
-    function paintBands() {
-        const size = layers[0].offsetWidth;
-        if (!size || size === lastWidth) return;
-        lastWidth = size;
+    // Each comet is one shape, from its sharp white tip to the end of its
+    // tail, so the light and the trail can't come apart. It is drawn twice:
+    // whole behind the letters, and its near side again in front of them.
+    // A small, blurred copy under all of it is the shine.
+    const HALF = 282;
+    function addCanvas(layer, name) {
         const canvas = document.createElement("canvas");
-        const ratio = 2;
-        canvas.width = size * ratio;
-        canvas.height = Math.round(layers[0].offsetHeight * ratio);
-        if (!canvas.width || !canvas.height) return;
-        const ctx = canvas.getContext("2d");
-        const x = canvas.width / 2;
-        const y = canvas.height / 2;
-        const unit = x / 282;
-        const weight = Math.min(1, Math.max(0.82, unit / ratio * 1.56));
-        for (const { band, purple, width, near } of bands) {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.beginPath();
-            ctx.ellipse(x, y, (purple ? 218 : 258) * unit, (purple ? 48 : 62) * unit, 0, 0, 2 * Math.PI);
-            ctx.lineWidth = width * weight * ratio;
-            ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
-            ctx.shadowBlur = width === 7 ? 5 * ratio : 0;
-            ctx.stroke();
-            if (near) {
-                // Feather the foreground pass over a continuous orbit.
-                const fade = ctx.createLinearGradient(0, y, 0, y + 35 * unit);
-                fade.addColorStop(0, "transparent");
-                fade.addColorStop(1, "black");
-                ctx.globalCompositeOperation = "destination-in";
-                ctx.fillStyle = fade;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.globalCompositeOperation = "source-over";
-            }
-            band.style.maskImage = "url(" + canvas.toDataURL() + ")";
-        }
+        canvas.className = name;
+        layer.appendChild(canvas);
+        return canvas;
     }
-
-    // Sample once, then let the compositor run the whole lap. The cosine
-    // speeds up the near pass. The sine brings the two lights together at
-    // the bolt, which sits a little to the right of the center of the name.
+    const shine = addCanvas(layers[0], "orbit-shine");
+    const behind = addCanvas(layers[0], "orbit-comets");
+    const inFront = addCanvas(layers[1], "orbit-comets");
+    const comets = [];
     const hits = [];
-    function pathFor(purple, start) {
-        const body = [], tail = [], point = [], front = [];
-        const rx = (purple ? 218 : 258) * 3.08 / 282;
-        const ry = (purple ? 48 : 62) * 3.08 / 282;
-        for (let i = 0; i <= 120; i++) {
-            const phase = (start + 3 * i) * Math.PI / 180;
-            const angle = phase - 0.18 * Math.cos(phase) - 0.096 * Math.sin(phase);
-            const depth = Math.sin(angle);
-            const x = rx * Math.cos(angle);
-            const y = ry * depth;
-            const transform = "translate(" + x + "em," + y + "em) scale(" + (1 + 0.13 * depth) + ")";
-            point.push({ transform, opacity: 0.91 + 0.09 * depth });
-            front.push({ transform, opacity: Math.max(0, depth) * 0.64 });
-            body.push({ transform: "rotate(" + angle + "rad)", opacity: 0.82 + 0.12 * depth });
-            // Stretch the fading end back as the light picks up speed.
-            tail.push({ transform: "rotate(" + (angle - 0.29 * depth) + "rad)", opacity: 0.65 + 0.15 * depth });
-        }
-        for (const [index, frames] of [point, front].entries()) {
-            const spark = document.createElement("span");
-            spark.className = purple ? "orbit-point purple" : "orbit-point";
-            layers[index].appendChild(spark);
-            cycle(spark, frames);
-        }
-        return { body, tail };
+
+    // Where a light is at a point of its lap, in radians around its ellipse.
+    // The cosine speeds up the near pass. The sine brings the two lights
+    // together at the bolt, a little to the right of the name's center.
+    function angleAt(phase) {
+        return phase - 0.18 * Math.cos(phase) - 0.096 * Math.sin(phase);
     }
 
     function orbit(purple, start) {
-        const paths = [pathFor(purple, start), pathFor(purple, start + 180)];
-        addBand(purple, paths, 2, 30);
-        addBand(purple, paths, 4, 55);
-        addBand(purple, paths, 7, 96);
-        addBand(purple, paths, 5, 62, true);
+        for (const from of [start, start + 180]) {
+            comets.push({
+                start: from * Math.PI / 180,
+                rx: purple ? 218 : 258,
+                ry: purple ? 48 : 62,
+                width: purple ? 11 : 12,
+                color: purple ? "182, 89, 255" : "38, 217, 255",
+                head: purple ? "240, 170, 255" : "175, 255, 255"
+            });
+        }
         // At phases 88 and 268 degrees the tilted paths cross the bolt.
         for (const phase of [88, 268]) {
             hits.push({
@@ -175,8 +116,119 @@ if (riftwii) {
     }
     orbit(false, 48);
     orbit(true, -42);
-    paintBands();
-    new ResizeObserver(paintBands).observe(layers[0]);
+
+    // The places the light has just been to, from the tip back.
+    const TAIL = 150 * Math.PI / 180;
+    const NOSE = 40;
+    function trace(comet, phase) {
+        const points = [];
+        let length = 0;
+        for (let back = 0; back < TAIL; back += back < 0.35 ? 0.012 : 0.04) {
+            const angle = angleAt(phase - back);
+            const x = comet.rx * Math.cos(angle);
+            const y = comet.ry * Math.sin(angle);
+            const last = points.at(-1);
+            if (last) length += Math.hypot(x - last.x, y - last.y);
+            const dx = -comet.rx * Math.sin(angle);
+            const dy = comet.ry * Math.cos(angle);
+            const size = Math.hypot(dx, dy);
+            points.push({ x, y, angle, length, nx: -dy / size, ny: dx / size });
+        }
+        return points;
+    }
+
+    // Half the width at a distance from the tip: a long point that swells
+    // smoothly into the trail, which then thins out to nothing.
+    function halfWidth(comet, point, total) {
+        const nose = Math.min(1, point.length / NOSE);
+        const tail = 1 - Math.max(0, point.length - NOSE) / (total - NOSE);
+        const near = 1 + 0.16 * Math.sin(point.angle);
+        return comet.width / 2 * near * Math.sin(nose * Math.PI / 2) ** 0.85 * tail ** 0.8;
+    }
+
+    // One outline, one fill. The color follows the ellipse, so the fill has
+    // no joints. Flatten only the gradient: the outline is already traced.
+    function fillComet(ctx, unit, comet, points, spread, stops, reach = 1) {
+        const total = points.at(-1).length;
+        const used = points.filter(point => point.length <= total * reach);
+        const outline = used.map(point => {
+            const half = halfWidth(comet, point, total) * spread * (reach < 1 ? 1 - point.length / (total * reach) : 1);
+            return [point.x + point.nx * half, point.y + point.ny * half, point.x - point.nx * half, point.y - point.ny * half];
+        });
+        ctx.beginPath();
+        for (const [x, y] of outline) ctx.lineTo(x * unit, y * unit);
+        for (const [, , x, y] of outline.reverse()) ctx.lineTo(x * unit, y * unit);
+        ctx.closePath();
+        const tip = points[0].angle;
+        const end = used.at(-1).angle;
+        const part = (tip - end) / (2 * Math.PI);
+        const gradient = ctx.createConicGradient(end, 0, 0);
+        for (const [place, color] of stops) gradient.addColorStop(part * place, color);
+        gradient.addColorStop(Math.min(1, part + 0.05), stops.at(-1)[1]);
+        gradient.addColorStop(Math.min(1, part + 0.051), "transparent");
+        ctx.save();
+        ctx.scale(1, comet.ry / comet.rx);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function drawComet(ctx, unit, comet, phase, onlyShine) {
+        const points = trace(comet, phase);
+        const { color, head } = comet;
+        if (onlyShine) {
+            ctx.globalAlpha = 0.85 + 0.15 * Math.sin(points[0].angle);
+            fillComet(ctx, unit, comet, points, 1.9, [
+                [0, `rgba(${color}, 0)`], [0.5, `rgba(${color}, 0.35)`], [1, `rgba(${color}, 0.95)`]
+            ]);
+            return;
+        }
+        fillComet(ctx, unit, comet, points, 1, [
+            [0, `rgba(${color}, 0)`], [0.3, `rgba(${color}, 0.5)`], [0.62, `rgba(${color}, 0.95)`],
+            [0.84, `rgb(${head})`], [0.95, "white"], [1, "white"]
+        ]);
+        // The white heart runs back into the color.
+        fillComet(ctx, unit, comet, points, 0.62, [
+            [0, "rgba(255, 255, 255, 0)"], [0.4, "rgba(255, 255, 255, 0.08)"], [0.7, "rgba(255, 255, 255, 0.55)"], [0.88, "rgba(255, 255, 255, 0.95)"], [1, "white"]
+        ], 0.5);
+    }
+
+    function draw() {
+        const width = layers[0].offsetWidth;
+        const height = layers[0].offsetHeight;
+        if (!width || !height) return;
+        const sharp = Math.min(3, Math.max(2, devicePixelRatio));
+        const lap = ((animations[0].currentTime + 1960) % 8400) / 8400;
+        for (const canvas of [shine, behind, inFront]) {
+            const ratio = canvas === shine ? 1 : sharp;
+            const wide = Math.round(width * ratio);
+            const high = Math.round(height * ratio);
+            if (canvas.width !== wide || canvas.height !== high) {
+                canvas.width = wide;
+                canvas.height = high;
+            }
+            const ctx = canvas.getContext("2d");
+            const unit = wide / 2 / HALF;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, wide, high);
+            ctx.translate(wide / 2, high / 2);
+            for (const comet of comets) drawComet(ctx, unit, comet, comet.start + lap * 2 * Math.PI, canvas === shine);
+            if (canvas !== inFront) continue;
+            // In front: only the near side, and fading out before it turns
+            // back, where both drawings lie on top of each other.
+            ctx.globalAlpha = 1;
+            ctx.clearRect(-wide / 2, -high / 2, wide, high / 2);
+            ctx.globalCompositeOperation = "destination-in";
+            const edge = ctx.createLinearGradient(-wide / 2, 0, wide / 2, 0);
+            for (const [place, alpha] of [[0.08, 0], [0.24, 0.85], [0.76, 0.85], [0.92, 0]]) {
+                edge.addColorStop(place, `rgba(0, 0, 0, ${alpha})`);
+            }
+            ctx.fillStyle = edge;
+            ctx.fillRect(-wide / 2, -high / 2, wide, high);
+            ctx.globalCompositeOperation = "source-over";
+        }
+    }
+
     hits.sort((a, b) => a.offset - b.offset);
 
     // All offsets are fractions of one lap. Leave a quiet gap between passes.
@@ -235,6 +287,12 @@ if (riftwii) {
 
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
+    let frame = null;
+    function drawNext() {
+        draw();
+        frame = requestAnimationFrame(drawNext);
+    }
+
     function syncMotion() {
         const still = preference.matches || document.body.classList.contains("reduced-motion");
         for (const animation of animations) {
@@ -245,7 +303,11 @@ if (riftwii) {
                 animation.play();
             }
         }
+        cancelAnimationFrame(frame);
+        if (still || !visible || document.hidden) draw();
+        else drawNext();
     }
+    new ResizeObserver(draw).observe(layers[0]);
 
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
