@@ -7,17 +7,17 @@
     <script src="../java/pages.js?v=20261229-5"></script>
     <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Wii U - Wii Hacking Guide - RiftWii</title>
-    <meta name="description" content="RiftWii on a Wii U: get the Homebrew Channel in its Wii mode, then add RiftWii.">
-    <meta property="og:title" content="Wii U - Wii Hacking Guide - RiftWii">
-    <meta property="og:description" content="RiftWii on a Wii U: get the Homebrew Channel in its Wii mode, then add RiftWii.">
+    <title>Set up RiftWii on a Wii U - Wii U - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="Go from an untouched Wii U to playing in its Wii mode with RiftWii, one step at a time.">
+    <meta property="og:title" content="Set up RiftWii on a Wii U - Wii U - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="Go from an untouched Wii U to playing in its Wii mode with RiftWii, one step at a time.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://riftwii.com/guide/wii-u.html">
     <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="../resources/img/servericon.png?v=20261128">
     <link rel="stylesheet" href="../css/lightbox.css?v=20261229-4">
-    <link rel="stylesheet" href="../css/guide.css?v=20261229-6">
+    <link rel="stylesheet" href="../css/guide.css?v=20261229-8">
     <link rel="stylesheet" href="../css/header.css?v=20261229-6">
     <script>
         // Before the first paint, so a light page never flashes dark.
@@ -31,6 +31,11 @@
 <body>
     <!-- Line icons, used beside the headings. -->
     <svg class="icons" aria-hidden="true" focusable="false">
+        <symbol id="icon-card" viewBox="0 0 24 24"><path d="M7 3h8.5L19 6.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3.2V7"/></symbol>
+        <symbol id="icon-channel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8.5 21h7M10.5 8.8l4 2.7-4 2.7z"/></symbol>
+        <symbol id="icon-choice" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c0-4-5-3.5-5-8.5M12 14c0-4 5-3.5 5-8.5"/><path d="M4.5 7.5 7 5l2.5 2.5M14.5 7.5 17 5l2.5 2.5"/></symbol>
+        <symbol id="icon-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6a6 6 0 0 1 6 6"/></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.3l5.5 3.7-5.5 3.7z"/></symbol>
         <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.6z"/><path d="M9 11.8l2.2 2.2 4-4.2"/></symbol>
     </svg>
 
@@ -71,44 +76,72 @@
         </div>
     </header>
 
-    <div class="layout layout-wide">
+    <div class="layout">
+        <nav class="rail map" aria-label="Parts of the guide">
+            <a class="map-home" href="wii-u.html" aria-current="page">Wii U guide</a>
+            <ol>
+                <li><a href="#wii-u">Before you begin</a></li>
+                <li><a href="#u-route">What do you have already?</a></li>
+            </ol>
+            <a class="map-part" href="wii-u-sd-card.html"><span class="part-number">1</span>Prepare an SD card</a>
+            <a class="map-part" href="wii-u-aroma.html"><span class="part-number">2</span>Back up and start Aroma</a>
+            <a class="map-part" href="wii-u-homebrew-channel.html"><span class="part-number">3</span>Install the Homebrew Channel</a>
+            <a class="map-part" href="wii-u-protect.html"><span class="part-number">4</span>Protect the Wii mode</a>
+            <a class="map-part" href="wii-u-cios.html"><span class="part-number">5</span>Add a cIOS</a>
+            <a class="map-part" href="riftwii.html"><span class="part-number">6</span>Start RiftWii</a>
+        </nav>
         <main id="step-area" tabindex="-1">
+            <header class="part-head">
+                <p class="part-count">Wii U</p>
+                <h1>Set up RiftWii on a Wii U</h1>
+                <p>For the Wii U only. Never use these steps on a Wii or Wii mini.</p>
+            </header>
+
             <section class="step grid-image" id="wii-u">
                 <header class="step-head">
                     <span class="step-icon"><svg aria-hidden="true"><use href="#icon-shield"></use></svg></span>
-                    <div><h1>Get the Homebrew Channel for Wii U first</h1></div>
+                    <div><h2>Before you begin</h2></div>
                 </header>
-                <p class="lead">RiftWii runs in the Wii U's Wii mode. Our own Wii U setup steps aren't ready yet.</p>
-                <div class="note note-danger">
-                    <h2>Don't follow Wii steps on a Wii U</h2>
-                    <p>A Wii U needs different files. Wii files can break its Wii mode.</p>
-                </div>
-                <div class="split">
-                    <div>
-                        <p>Open <b>Wii Menu</b> on your Wii U and look through the channels for one called <b>The Homebrew Channel</b>. It looks like this when you open it:</p>
-                        <p>If it's missing, look for the row that says <b>Wii U (vWii)</b> on the Wii Hacks Guide.</p>
-                        <p><a class="button button-main" href="https://wii.hacks.guide/get-started">Open the Wii U steps</a></p>
-                        <p>Come back when you can open the Homebrew Channel. We'll take it from there.</p>
-                    </div>
-                    <figure class="screen">
-                        <img class="tutorial-image" src="img/hbc-empty.webp" width="817" height="480" alt="The Homebrew Channel: blue water with rising bubbles">
-                        <figcaption>The Homebrew Channel. Yours may list some apps.</figcaption>
-                    </figure>
-                </div>
-                <div class="note note-caution">
-                    <h2>Wii U: game files need a cIOS too</h2>
-                    <p>Wii game files, and anything on USB, need a d2x cIOS <b>made for the Wii U</b>. Only use the <a href="https://wii.hacks.guide/cios-vwii">vWii cIOS page</a>. Never use the Wii version.</p>
-                </div>
-                <div class="term">
-                    <h2>What is vWii?</h2>
-                    <p>"Virtual Wii": the Wii mode built into every Wii U. You enter it with the <b>Wii Menu</b> icon.</p>
-                </div>
-                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with the <a href="https://wii.hacks.guide/get-started">Wii Hacks Guide</a>.</p>
+                <p class="lead">RiftWii runs in the Wii mode that is built into every Wii U. This guide gets you there in six parts.</p>
+                <div class="note note-danger"><h3>Keep your Wii U safe</h3><ul><li><b>Never turn the Wii U off while something is installing.</b> Not during a storm, either.</li><li><b>Only use files made for the Wii U.</b> Wii and Wii mini files can break its Wii mode.</li><li><b>If a screen looks different from our picture, stop.</b> Open the help on that page before you press anything.</li></ul></div>
+                <h3>Get these ready</h3>
+                <ol class="tasks">
+                    <li><p>Your Wii U with its <b>GamePad</b>, and a <b>Wii Remote</b>. The Wii mode needs the Wii Remote.</p></li>
+                    <li><p>An <b>SD card</b>. 32 GB is plenty, and a microSD card in an adapter works too. Leave it in the Wii U later on: RiftWii needs it.</p></li>
+                    <li><p>The Wii U connected to the <b>internet</b>.</p></li>
+                    <li><p>A <b>computer</b> that can read SD cards.</p></li>
+                </ol>
+                <div class="split"><div><p>Any Wii U works, in every region, on version <b>5.5.6</b> or older for North America and <b>5.5.5</b> or older everywhere else. Those are the newest versions there are.</p><p>You don&#39;t need to update it.</p></div><figure class="screen"><img class="tutorial-image" src="img/console-wiiu.webp" width="520" height="352" alt="A black Wii U console, lying flat"></figure></div>
+                <div class="term"><h3>What is vWii?</h3><p>"Virtual Wii": the Wii mode built into every Wii U. You enter it with the <b>Wii Menu</b> icon. It has its own settings, saves and channels.</p></div>
+                <div class="term"><h3>What can go wrong?</h3><p>If the console's own software gets damaged, it may not start any more. People call that a "brick". It's rare when you follow every step. Part 2 makes a backup first, before anything is changed.</p><p>Nintendo doesn't make or support any of this.</p></div>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://wiiu.hacks.guide/">Wii U Hacks Guide</a> and the <a href="https://wii.hacks.guide/bricks">Wii Hacks Guide's page on bricks</a>.</p>
             </section>
+            <section class="step grid-image" id="u-route">
+                <header class="step-head">
+                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-choice"></use></svg></span>
+                    <div><h2>What do you have already?</h2></div>
+                </header>
+                <p>A second-hand Wii U may have some of this. Start at the first thing that is missing.</p>
+                <table class="facts"><thead><tr><th scope="col">What you see</th><th scope="col">Where to start</th></tr></thead><tbody><tr><td>Nothing, or you're not sure</td><td><a href="wii-u-sd-card.html">Part 1: Prepare an SD card</a></td></tr><tr><td>A tile called <b>vWii Compat Installer</b>, or other homebrew, on the Wii U Menu</td><td>Aroma is there. Get the <a href="wii-u-sd-card.html#u-files">files</a> you're missing, then go to <a href="wii-u-homebrew-channel.html">part 3</a>. Never made a backup? Do <a href="wii-u-aroma.html">part 2</a> first.</td></tr><tr><td><b>The Homebrew Channel</b> in the Wii Menu</td><td><a href="wii-u-protect.html">Part 4: Protect the Wii mode</a></td></tr><tr><td>Wii games already start from SD or USB</td><td><a href="riftwii.html">Part 6: Start RiftWii</a></td></tr></tbody></table>
+                <div class="note note-caution"><h3>If it works, leave it alone</h3><p>Don't replace a setup that already runs your games. RiftWii tells you if something is too old for it.</p></div>
+                <div class="term"><h3>What is Aroma?</h3><p>Aroma lets a Wii U run homebrew: programs made by fans instead of companies. You need it to put the Homebrew Channel into the Wii mode.</p></div>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://wii.hacks.guide/vwii-homebrew-channel">Wii Hacks Guide</a> and the <a href="https://wiiu.hacks.guide/aroma/getting-started">Wii U Hacks Guide</a>.</p>
+            </section>
+            <div class="ahead">
+                <h2>The six parts</h2>
+                <ol>
+                    <li><svg aria-hidden="true"><use href="#icon-card"/></svg><b><a href="wii-u-sd-card.html">Prepare an SD card</a></b><span>Get the files and copy them over.</span></li>
+                    <li><svg aria-hidden="true"><use href="#icon-shield"/></svg><b><a href="wii-u-aroma.html">Back up and start Aroma</a></b><span>Your Wii U can then run apps.</span></li>
+                    <li><svg aria-hidden="true"><use href="#icon-channel"/></svg><b><a href="wii-u-homebrew-channel.html">Homebrew Channel</a></b><span>For the Wii mode.</span></li>
+                    <li><svg aria-hidden="true"><use href="#icon-shield"/></svg><b><a href="wii-u-protect.html">Protect the Wii mode</a></b><span>Its own backup and a rescue menu.</span></li>
+                    <li><svg aria-hidden="true"><use href="#icon-disc"/></svg><b><a href="wii-u-cios.html">Add a cIOS</a></b><span>For games from SD or USB.</span></li>
+                    <li><svg aria-hidden="true"><use href="#icon-play"/></svg><b><a href="riftwii.html">Start RiftWii</a></b><span>Pick a game and play.</span></li>
+                </ol>
+            </div>
 
-            <nav class="pager" aria-label="Guide">
+            <nav class="pager" aria-label="Other parts">
                 <a class="button" href="./">Back: Start of the guide</a>
-                <a class="button button-main" href="riftwii.html">I have the Homebrew Channel now</a>
+                <a class="button button-main" href="wii-u-sd-card.html">Next: Prepare an SD card</a>
             </nav>
         </main>
     </div>

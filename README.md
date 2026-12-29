@@ -26,7 +26,9 @@ Each page loads the styles and scripts it needs from `site/css/` and `site/java/
 
 ## The Wii Hacking Guide
 
-Start at `site/guide/index.html`. The console links lead to the Wii and Wii Family Edition introduction or the separate Wii U and Wii mini pages. The five parts are `sd-card.html`, `homebrew-channel.html`, `backup.html`, `cios.html` and `riftwii.html`. Only the last part also applies to Wii U.
+Start at `site/guide/index.html`. The console links lead to the Wii and Wii Family Edition introduction or the separate Wii U and Wii mini pages. The five parts are `sd-card.html`, `homebrew-channel.html`, `backup.html`, `cios.html` and `riftwii.html`. Only the last part also applies to the Wii U.
+
+The Wii U guide starts at `wii-u.html` and goes on in the pages that begin with `wii-u-`. The Wii mini guide starts at `wii-mini.html` and goes on in the pages that begin with `wii-mini-`. RiftWii needs an SD card slot, so it does not run on a Wii mini, and that guide says so first. Never let a file name, version or slot number of one console into the pages of another. `wii-u-sd-card.html` links to version 2.1.1 of vWii Compat Installer on purpose: the steps describe the menu of that version.
 
 The instructions and navigation work without JavaScript. Keep step IDs and the old link redirects in the start page together when moving steps. `site/css/guide.css` styles the guide. `site/java/guide.js` handles the theme button and the latest RiftWii ZIP link.
 

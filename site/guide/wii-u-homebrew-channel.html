@@ -1,0 +1,184 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261229-5"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Install the Homebrew Channel - Wii U - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="Put the Homebrew Channel into the Wii mode of a Wii U with vWii Compat Installer.">
+    <meta property="og:title" content="Install the Homebrew Channel - Wii U - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="Put the Homebrew Channel into the Wii mode of a Wii U with vWii Compat Installer.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/guide/wii-u-homebrew-channel.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../resources/img/servericon.png?v=20261128">
+    <link rel="stylesheet" href="../css/lightbox.css?v=20261229-4">
+    <link rel="stylesheet" href="../css/guide.css?v=20261229-8">
+    <link rel="stylesheet" href="../css/header.css?v=20261229-6">
+    <script>
+        // Before the first paint, so a light page never flashes dark.
+        try {
+            if (localStorage.getItem("riftwii-guide-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
+            }
+        } catch (error) { /* no storage: the site's dark look stays */ }
+    </script>
+</head>
+<body>
+    <!-- Line icons, used beside the headings. -->
+    <svg class="icons" aria-hidden="true" focusable="false">
+        <symbol id="icon-wii" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="2.2"/><path d="M12 5.2v3.6M10.2 7h3.6"/><circle cx="12" cy="12" r="1.1"/><path d="M12 15.5v2.6"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#step-area">Skip to the guide</a>
+
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
+                    <a class="only-in-menu" href="../index.html">Home</a>
+                    <a class="only-in-menu" href="../download.html">Download</a>
+                    <a href="../features.html">Features</a>
+                    <a href="../tutorials.html">Tutorials</a>
+                    <a class="only-in-menu" href="../index.html#socials">Community</a>
+                    <a class="only-in-menu" href="../credits.html">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="./" aria-current="page">Wii Hacking Guide</a>
+                    <a href="../themes.html">Themes</a>
+                    <a href="../apps.html">Apps</a>
+                    <a href="../compatibility.html">Compatibility</a>
+                    <a href="../rooms.html">Rooms</a>
+                </div>
+            </nav>
+            <button class="site-tool" id="themeToggle" type="button" hidden>Light mode</button>
+            <a class="site-download" href="../download.html">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="rail map" aria-label="Parts of the guide">
+            <a class="map-home" href="wii-u.html">Wii U guide</a>
+            <a class="map-part" href="wii-u-sd-card.html"><span class="part-number">1</span>Prepare an SD card</a>
+            <a class="map-part" href="wii-u-aroma.html"><span class="part-number">2</span>Back up and start Aroma</a>
+            <a class="map-part" href="wii-u-homebrew-channel.html" aria-current="page"><span class="part-number">3</span>Install the Homebrew Channel</a>
+            <ol>
+                <li><a href="#u-channel">Install it from the Wii U Menu</a></li>
+                <li><a href="#u-open">Open the Wii mode</a></li>
+            </ol>
+            <a class="map-part" href="wii-u-protect.html"><span class="part-number">4</span>Protect the Wii mode</a>
+            <a class="map-part" href="wii-u-cios.html"><span class="part-number">5</span>Add a cIOS</a>
+            <a class="map-part" href="riftwii.html"><span class="part-number">6</span>Start RiftWii</a>
+        </nav>
+        <main id="step-area" tabindex="-1">
+            <header class="part-head">
+                <p class="part-count">Wii U, part 3 of 6</p>
+                <h1>Install the Homebrew Channel</h1>
+                <p>For the Wii U only. Never use these steps on a Wii or Wii mini.</p>
+            </header>
+
+            <section class="step grid-image" id="u-channel" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Install it from the Wii U Menu</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">The Homebrew Channel starts everything else in the Wii mode, RiftWii too.</p>
+                <div class="note note-danger"><h3>Only use the first line of the menu</h3><p>This installer can do much more. Some choices <b>erase the Wii mode or change its region</b>. Don't open <b>Region Change Wizard</b>, <b>Manage setting.txt</b> or <b>Decaf Menu</b>.</p></div>
+                <ol class="tasks">
+                    <li><p>With Aroma running, open <b>vWii Compat Installer</b> on the Wii U Menu.</p></li>
+                    <li><p>The first line is already selected: <b>Install the Homebrew Channel to the Wii Menu</b>. Check that the arrow <code>-></code> points to it.</p><p>Press <b>A</b>. It starts right away, without asking again.</p></li>
+                    <li><p>Don't touch anything until it says <b>Install succeeded!</b></p></li>
+                    <li><p>Press <b>HOME</b> to leave.</p></li>
+                </ol>
+                <details class="help"><summary>My installer has no menu, only "Press A to install"</summary><p>You have an older version. That works too: press <b>A</b> and wait for <b>Install succeeded!</b></p></details>
+                <details class="help"><summary>It says "Install failed" or "Failed to mount"</summary><p>Leave the console on, take a photo of the message and ask on the <a href="https://discord.gg/C29hYvh">Nintendo Homebrew Discord</a> before you try anything else.</p></details>
+                <details class="help"><summary>It says "Mocha not found"</summary><p>Aroma isn't running. <a href="wii-u-aroma.html#u-aroma">Start Aroma</a> and open the installer again.</p></details>
+                <details class="help"><summary>The screen freezes after "Install succeeded!"</summary><p>Hold the console's power button until it's off, then turn it on. The channel is already there.</p></details>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://github.com/Xpl0itU/vwii-compat-installer/blob/v2.1.1/src/main.cpp">source of vWii Compat Installer 2.1.1</a> and the <a href="https://wii.hacks.guide/vwii-homebrew-channel">Wii Hacks Guide</a>.</p>
+            </section>
+            <section class="step grid-image" id="u-open">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Open the Wii mode</h2></div>
+                </header>
+                <ol class="tasks">
+                    <li><p>On the Wii U Menu, open <b>Wii Menu</b>.</p><figure class="screen"><img class="tutorial-image" src="img/u-wii-menu.webp" width="854" height="480" loading="lazy" alt="The Wii U Menu with Wii Menu selected"></figure></li>
+                    <li><p>The Homebrew Channel is on it. Open it with the Wii Remote and choose <b>Start</b>.</p><figure class="screen"><img class="tutorial-image" src="img/u-hbc.webp" width="854" height="480" loading="lazy" alt="The Wii Menu in the Wii mode with the Homebrew Channel on it"></figure></li>
+                    <li><p>You see blue water with bubbles and your four apps.</p><figure class="screen"><img class="tutorial-image" src="img/hbc-empty.webp" width="817" height="480" loading="lazy" alt="The Homebrew Channel: blue water with rising bubbles"><figcaption>Yours lists the apps from your SD card.</figcaption></figure></li>
+                </ol>
+                <div class="note note-good"><h3>If a Wii app freezes later</h3><p>Hold the power button on the console for <b>4 seconds</b>. evWii makes that work, as long as you started Aroma since you last turned the console on.</p></div>
+                <details class="help"><summary>I don't see my apps</summary><p>Press <b>1</b> on the Wii Remote and choose the SD card. If the list stays empty, check that the folder <code>apps</code> is at the top of the card, not inside <code>wiiu</code>.</p></details>
+                <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with the <a href="https://wii.hacks.guide/vwii-homebrew-channel">Wii Hacks Guide</a> and <a href="https://github.com/GaryOderNichts/evwii">evWii</a>.</p>
+            </section>
+
+            <nav class="pager" aria-label="Other parts">
+                <a class="button" href="wii-u-aroma.html">Back: Back up and start Aroma</a>
+                <a class="button button-main" href="wii-u-protect.html">Next: Protect the Wii mode</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="../download.html">Download</a></li>
+                        <li><a href="../features.html">Features</a></li>
+                        <li><a href="../tutorials.html">Tutorials</a></li>
+                        <li><a href="../credits.html">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="./">Wii Hacking Guide</a></li>
+                        <li><a href="../themes.html">Themes</a></li>
+                        <li><a href="../apps.html">Apps</a></li>
+                        <li><a href="../compatibility.html">Compatibility</a></li>
+                        <li><a href="../rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="../tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../java/header.js?v=20261229-5"></script>
+    <script src="../java/guide.js?v=20261229-4"></script>
+    <script src="../java/lightbox.js?v=20261229-4"></script>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>

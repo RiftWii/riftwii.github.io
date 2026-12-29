@@ -628,8 +628,23 @@ main {
     margin-top: 0.5rem;
 }
 
-.tasks > li > :is(figure, table, .tree, .button) {
+.tasks > li > :is(figure, table, .tree, .button, pre) {
     margin-top: 0.8rem;
+}
+
+/* Commands to type: the box scrolls sideways, not the page. */
+.tasks > li > pre {
+    overflow-x: auto;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel-raised);
+}
+
+.tasks > li > pre code {
+    padding: 0;
+    background: none;
+    white-space: pre;
 }
 
 /* With room for it, the picture stands beside its words. */
