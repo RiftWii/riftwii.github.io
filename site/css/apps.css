@@ -59,12 +59,6 @@
     max-width: none;
 }
 
-@media (max-width: 600px) {
-    .apps-page .apps-filters .compat-filter:last-child {
-        grid-column: 1 / -1;
-    }
-}
-
 .apps-page .compat-filters {
     display: flex;
     flex-wrap: wrap;
