@@ -96,9 +96,18 @@
 
 html body a.page-pressed {
     -webkit-tap-highlight-color: transparent;
-    background: var(--bar-focus) !important;
+    background: var(--bar-accent) !important;
     color: var(--bar) !important;
     transition: none !important;
+}
+
+/* These have that color already. */
+html body a:is(.site-download, .hero-primary, .button-main, .download-page .download-button).page-pressed {
+    background: color-mix(in srgb, var(--bar-accent) 35%, white) !important;
+}
+
+:root[data-theme="light"] body a:is(.site-download, .button-main).page-pressed {
+    background: color-mix(in srgb, var(--bar-accent) 70%, black) !important;
 }
 
 .page-loading .site-header::after {

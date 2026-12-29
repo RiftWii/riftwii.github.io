@@ -1431,3 +1431,8 @@ details.help li + li,
         display: none;
     }
 }
+
+.page-pressed .part-number {
+    border-color: currentColor;
+    color: inherit;
+}
