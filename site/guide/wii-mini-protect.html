@@ -117,7 +117,7 @@
                     <li><p>Press <b>A</b> to leave. Turn the Wii mini off and take the USB drive out.</p></li>
                 </ol>
                 <details class="help"><summary>I don't see nanddumper@IOS</summary><p>Press <b>1</b> in the Homebrew Channel and choose the USB drive. If it's still missing, check that the drive has <code>apps/nanddumper_ios/boot.dol</code>.</p></details>
-                <details class="help"><summary>"Exception occurred" or "No storage devices are attached"</summary><p>Restart the Wii mini and try again. Plug the drive straight into the console, not into a hub.</p></details>
+                <details class="help"><summary>A message about an "Exception", or "No storage devices are attached"</summary><p>Restart the Wii mini and try again. Plug the drive straight into the console, not into a hub.</p></details>
                 <p class="sources">Checked on <time datetime="2026-12-29">December 29, 2026</time> with <a href="https://github.com/Naim2000/nanddumper_ios">nanddumper@IOS</a> and the <a href="https://wii.hacks.guide/nand-backup">Wii Hacks Guide</a>.</p>
             </section>
             <section class="step grid-image" id="mini-copy-store">
@@ -129,6 +129,7 @@
                 <ol class="tasks">
                     <li><p>Put the USB drive in your computer. Open the folder <b>wii</b>, then <b>backups</b>.</p></li>
                     <li><p>Make a folder on your computer called <b>Wii mini backup</b>. Copy all four files into it.</p><div class="tree"><p class="tree-root">USB drive / wii / backups</p><ul><li class="file">…_nand_00.bin <em>the backup, over 500 MB</em></li><li class="file">…_nand_00.bin.sha1</li><li class="file">…_keys.bin <em>your console's own keys, very small</em></li><li class="file">sha1sums.txt</li></ul></div></li>
+                    <li><p>In that new folder, rename the file ending in <code>_nand_00.bin</code> to <b>nand.bin</b>, and the one ending in <code>_keys.bin</code> to <b>keys.bin</b>. Repair tools look for exactly these names.</p></li>
                     <li><p>Keep a <b>second copy</b> somewhere else, like your cloud storage.</p></li>
                     <li><p>Put the USB drive back.</p></li>
                 </ol>
