@@ -13,7 +13,7 @@ Run `python -m http.server -d site 8000` from the repository root and open [the 
 
 The home page links to `features.html`, `tutorials.html` and `credits.html`. Keep the old section redirects in `index.html` working. The feature list comes from `features.md` and the credits come from `credits.md`.
 
-The guide starts at `guide/index.html`. Each part is a plain HTML page with links to the other parts. Pages that begin with `wii-u` or `wii-mini` belong to those consoles only. Keep the console warnings, source dates, step IDs and Draft notes intact. See the [guide review instructions](../README.md#the-wii-hacking-guide).
+The setup guide is `guide/index.html`. The other pages in `guide/` only lead old links to it. Hacking steps belong to the [Wii Hacks Guide](https://wii.hacks.guide/), not here. See the [notes on the setup guide](../README.md#the-setup-guide).
 
 Copy header and footer edits to every page, including guide and tutorial pages. When changing a CSS or JavaScript file, update its `?v=` on every page that loads it.
 

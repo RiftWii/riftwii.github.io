@@ -7,10 +7,10 @@
     <script src="../java/pages.js?v=20261229-5"></script>
     <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Wii Hacking Guide - RiftWii</title>
-    <meta name="description" content="Set up homebrew on your Wii: the Homebrew Channel, a backup, Priiloader, a cIOS and RiftWii. Made for complete beginners.">
-    <meta property="og:title" content="Wii Hacking Guide - RiftWii">
-    <meta property="og:description" content="Set up homebrew on your Wii: the Homebrew Channel, a backup, Priiloader, a cIOS and RiftWii. Made for complete beginners.">
+    <title>Set up RiftWii</title>
+    <meta name="description" content="Put RiftWii on your SD card, add your games and start it on your Wii or Wii U.">
+    <meta property="og:title" content="Set up RiftWii">
+    <meta property="og:description" content="Put RiftWii on your SD card, add your games and start it on your Wii or Wii U.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://riftwii.com/guide/">
     <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
@@ -31,12 +31,9 @@
 <body>
     <!-- Line icons, used beside the headings. -->
     <svg class="icons" aria-hidden="true" focusable="false">
-        <symbol id="icon-choice" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c0-4-5-3.5-5-8.5M12 14c0-4 5-3.5 5-8.5"/><path d="M4.5 7.5 7 5l2.5 2.5M14.5 7.5 17 5l2.5 2.5"/></symbol>
-        <symbol id="icon-card" viewBox="0 0 24 24"><path d="M7 3h8.5L19 6.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3.2V7"/></symbol>
-        <symbol id="icon-channel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8.5 21h7M10.5 8.8l4 2.7-4 2.7z"/></symbol>
-        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.6z"/><path d="M9 11.8l2.2 2.2 4-4.2"/></symbol>
-        <symbol id="icon-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6a6 6 0 0 1 6 6"/></symbol>
-        <symbol id="icon-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.3l5.5 3.7-5.5 3.7z"/></symbol>
+        <symbol id="icon-wii" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="2.2"/><path d="M12 5.2v3.6M10.2 7h3.6"/><circle cx="12" cy="12" r="1.1"/><path d="M12 15.5v2.6"/></symbol>
+        <symbol id="icon-computer" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2.5 19.5h19"/></symbol>
+        <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5c4-2.5 7 2.5 12 0v8c-5 2.5-8-2.5-12 0"/></symbol>
     </svg>
 
     <a class="skip-link" href="#step-area">Skip to the guide</a>
@@ -63,7 +60,7 @@
                 </div>
                 <div role="group" aria-labelledby="menuPages">
                     <span class="site-nav-heading" id="menuPages">Pages</span>
-                    <a href="./" aria-current="page">Wii Hacking Guide</a>
+                    <a href="./" aria-current="page">Setup Guide</a>
                     <a href="../themes.html">Themes</a>
                     <a href="../apps.html">Apps</a>
                     <a href="../compatibility.html">Compatibility</a>
@@ -76,181 +73,278 @@
         </div>
     </header>
 
-    <div class="layout layout-wide">
+    <div class="layout">
+        <nav class="rail map" aria-label="On this page">
+            <ol>
+                <li><a href="#console">Get your console ready</a></li>
+                <li><a href="#riftwii-copy">Put RiftWii on the SD card</a></li>
+                <li><a href="#riftwii-games">Add your games</a></li>
+                <li><a href="#riftwii-start">Start RiftWii</a></li>
+                <li><a href="#riftwii-channel">Put RiftWii on the Wii Menu</a></li>
+                <li><a href="#riftwii-power-on">Start RiftWii when the Wii turns on</a></li>
+                <li><a href="#ready">You're ready</a></li>
+            </ol>
+        </nav>
         <main id="step-area" tabindex="-1">
-            <section class="start grid-image" id="console">
-                <h1>Wii Hacking Guide</h1>
-                <p class="lead">Go from an untouched Wii to playing games through RiftWii. Follow the pictures one step at a time.</p>
+            <header class="part-head">
+                <h1>Set up RiftWii</h1>
+                <p>For the Wii, the Wii Family Edition and the Wii U. Follow only the directions for your console.</p>
+            </header>
 
-                <h2 id="consoleQuestion">Choose your console</h2>
-                <div class="consoles">
-                    <a class="console-card" href="#before">
-                        <span class="console-photo"><img src="img/console-wii.webp" width="520" height="520" alt=""></span>
-                        <span class="console-words">
-                            <strong>Wii</strong>
-                            <span>Has GameCube controller ports under a flap.</span>
-                        </span>
-                    </a>
-                    <a class="console-card" href="#before">
-                        <span class="console-photo"><img src="img/console-family.svg" width="354" height="191" alt=""></span>
-                        <span class="console-words">
-                            <strong>Wii Family Edition</strong>
-                            <span>Lies flat. No GameCube ports.</span>
-                        </span>
-                    </a>
-                    <a class="console-card" href="wii-u.html">
-                        <span class="console-photo"><img src="img/console-wiiu.webp" width="520" height="352" alt=""></span>
-                        <span class="console-words">
-                            <strong>Wii U</strong>
-                            <span>Rounded, and comes with a GamePad that has a screen.</span>
-                        </span>
-                    </a>
-                    <a class="console-card" href="wii-mini.html">
-                        <span class="console-photo"><img src="img/console-mini.webp" width="520" height="337" alt=""></span>
-                        <span class="console-words">
-                            <strong>Wii mini</strong>
-                            <span>Small, with a lid on top. RiftWii doesn't run on it, but other homebrew does.</span>
-                        </span>
-                    </a>
+            <section class="step grid-image" id="console">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><h2>Get your console ready</h2></div>
+                </header>
+                <p class="lead">RiftWii starts from the Homebrew Channel. If your console already has it, go to the <a href="#riftwii-copy">next step</a>.</p>
+                <p>If it doesn't, follow the <b>Wii Hacks Guide</b> first. It covers the Wii, the Wii Family Edition and the Wii U's Wii mode. Come back here when you're done.</p>
+                <div class="download">
+                    <div><h4>Wii Hacks Guide</h4><p>By Nintendo Homebrew, at wii.hacks.guide.</p></div>
+                    <a class="button button-main" href="https://wii.hacks.guide/get-started">Open the Wii Hacks Guide</a>
                 </div>
-
-                <div class="term split">
-                    <div>
-                        <h2>I'm not sure which one I have</h2>
-                        <p>Turn the console over and read the model number on its label.</p>
-                        <ul>
-                            <li><b>RVL-001</b> is the Wii.</li>
-                            <li><b>RVL-101</b> is the Wii Family Edition. In some countries its number starts with <b>RVK</b>.</li>
-                            <li><b>RVL-201</b> is the Wii mini.</li>
-                        </ul>
-                        <p>Still unsure? Open the long flap on the top of the console (the left side if it lies flat). GameCube controller ports under it mean you have the Wii.</p>
-                    </div>
-                    <figure class="screen screen-small">
-                        <img class="tutorial-image" src="img/gamecube-ports.webp" width="520" height="499" loading="lazy" alt="A Wii with its top flap open and a GameCube controller plugged in">
-                        <figcaption>Only the original Wii has these ports.</figcaption>
-                    </figure>
+                <table class="facts">
+                    <thead><tr><th scope="col">What to set up there</th><th scope="col">Do you need it?</th></tr></thead>
+                    <tbody>
+                        <tr><td><a href="https://wii.hacks.guide/get-started">Homebrew Channel</a></td><td>Yes. RiftWii starts from it.</td></tr>
+                        <tr><td><a href="https://wii.hacks.guide/cios">d2x cIOS</a></td><td>For Wii game files, and for anything on a USB drive. Follow the part for your console: the Wii and the Wii U need different files.</td></tr>
+                        <tr><td><a href="https://wii.hacks.guide/nand-backup">NAND backup</a> and <a href="https://wii.hacks.guide/priiloader">Priiloader</a></td><td>Recommended. They help you rescue the console if something goes wrong.</td></tr>
+                    </tbody>
+                </table>
+                <div class="note note-caution">
+                    <h3>RiftWii doesn't run on a Wii mini</h3>
+                    <p>It needs an SD card, and the Wii mini has no slot for one. The Wii Hacks Guide covers other homebrew for it.</p>
                 </div>
-                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with Nintendo's pages on <a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/2650">Wii models</a> and <a href="https://www.nintendo.com/au/support/articles/identifying-if-a-wii-console-is-compatible-with-nintendo-gamecube-software-and-accessories">GameCube support</a>.</p>
             </section>
 
-            <section class="step grid-image" id="before">
+            <section class="step grid-image" id="riftwii-copy">
                 <header class="step-head">
-                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-shield"></use></svg></span>
-                    <div><h2>Before you begin</h2><p>For the Wii and Wii Family Edition only.</p></div>
+                    <span class="step-icon step-icon-computer"><svg aria-hidden="true"><use href="#icon-computer"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-computer">On your computer</span></p><h2>Put RiftWii on the SD card</h2></div>
                 </header>
-                <p class="lead">This has low risk if you follow every step in order. These rules matter most:</p>
+                <p class="lead">RiftWii is one ZIP file. It goes on your SD card.</p>
+                <div class="download">
+                    <div><h4 id="riftwiiVersion">RiftWii, newest version</h4><p id="riftwiiFile">On the page that opens, choose the file that starts with <code>riftwii-v</code> and ends with <code>.zip</code>.</p></div>
+                    <a class="button button-main" id="riftwiiDownload" href="https://github.com/KakarottoCake/Riftwii/releases/latest">Download RiftWii</a>
+                </div>
+
+                <ol class="tasks">
+                    <li>
+                        <p><b>Windows:</b> Right-click the ZIP and choose <b>Extract All</b>, then <b>Extract</b>.</p>
+                        <p><b>Mac:</b> Double-click the ZIP.</p>
+                        <p><b>Linux:</b> Right-click the ZIP and extract it.</p>
+                    </li>
+                    <li><p>Open the new folder. Inside, open the folder called <b>sd-card</b>.</p></li>
+                    <li>
+                        <p><b>Windows and Linux:</b> Copy <b>everything inside sd-card</b> to the top of your SD card. Let your computer <b>merge</b> folders if it asks.</p>
+                        <p><b>Mac:</b> Copy <b>everything inside sd-card</b> to the top of your SD card. If a folder like <b>apps</b> is already there, <b>don't choose Replace</b>: that deletes what's in it. Open both folders and copy what's inside instead.</p>
+                    </li>
+                    <li>
+                        <p>Compare your SD card with this picture. Other files on it are fine.</p>
+                        <div class="tree">
+                            <p class="tree-root">SD card</p>
+                            <ul>
+                                <li class="folder">apps
+                                    <ul>
+                                        <li class="folder new">riftwii <em>RiftWii itself</em></li>
+                                        <li class="folder new">riftwii_channel <em>puts it on the Wii Menu</em></li>
+                                    </ul>
+                                </li>
+                                <li class="folder new">riftwii <em>settings, covers and themes</em></li>
+                                <li class="folder new">riivolution <em>mods go here</em></li>
+                                <li class="folder new">games <em>GameCube games and Wii .rvz files</em></li>
+                                <li class="folder new">wbfs <em>Wii games</em></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+                <div class="compare">
+                    <div class="compare-good"><strong>Right</strong><code>SD card / apps / riftwii</code></div>
+                    <div class="compare-bad"><strong>Wrong</strong><code>SD card / sd-card / apps</code></div>
+                </div>
+                <details class="help">
+                    <summary>I also want to use a USB drive for games</summary>
+                    <p>The ZIP has a folder called <b>usb-drive</b>. Copy what's inside it to the top of the USB drive. RiftWii itself stays on the SD card.</p>
+                    <p>The drive must be FAT32 or NTFS. Plug in only one USB drive.</p>
+                </details>
+                <details class="help">
+                    <summary>Does my SD card work?</summary>
+                    <p>If the Homebrew Channel already starts apps from it, yes. RiftWii needs a FAT32 card.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with release 2612-1570 and <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#step-2-put-riftwii-on-the-sd-card">RiftWii's guide</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="riftwii-games">
+                <header class="step-head">
+                    <span class="step-icon step-icon-computer"><svg aria-hidden="true"><use href="#icon-computer"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-computer">On your computer</span><span class="place place-optional">Optional</span></p><h2>Add your games</h2></div>
+                </header>
+                <p class="lead">Only want to play from the disc? Skip this step.</p>
+                <p>Put copies of your own games in these folders. Use the SD card or the USB drive.</p>
+                <table class="facts">
+                    <thead><tr><th scope="col">Your file</th><th scope="col">Where it goes</th></tr></thead>
+                    <tbody>
+                        <tr><td>Wii game, <b>.wbfs</b></td><td><code>wbfs / RMCE01.wbfs</code></td></tr>
+                        <tr><td>Wii game, <b>.iso</b> or <b>.rvz</b></td><td><code>games / Mario Kart Wii.rvz</code></td></tr>
+                        <tr><td>GameCube game</td><td>In its own folder: <code>games / Luigi's Mansion / game.iso</code></td></tr>
+                    </tbody>
+                </table>
+                <div class="note note-caution">
+                    <h3>Wii and Wii Family Edition without a cIOS</h3>
+                    <p>Without it, only Wii discs and GameCube files on the SD card will start. <a href="https://wii.hacks.guide/cios">Set it up with the Wii Hacks Guide</a>.</p>
+                </div>
+                <div class="note note-caution">
+                    <h3>Wii U: game files need a cIOS too</h3>
+                    <p>Wii game files, and anything on USB, need a d2x cIOS <b>made for the Wii U</b>. Follow the <b>vWii (Wii U)</b> part of the <a href="https://wii.hacks.guide/cios">Wii Hacks Guide's cIOS page</a>. Never use the Wii version.</p>
+                </div>
+                <details class="help">
+                    <summary>How do I copy my own discs?</summary>
+                    <p><b>Wii discs:</b> RiftWii can do it. Open <b>Settings</b>, <b>Drives</b>, <b>Copy a game disc</b>. This needs a cIOS.</p>
+                    <p><b>Original Wii:</b> <b>GameCube discs:</b> use <a href="https://oscwii.org/library/app/CleanRip">CleanRip</a>, a homebrew app.</p>
+                </details>
+                <details class="help">
+                    <summary>My game is in several pieces (.wbfs, .wbf1)</summary>
+                    <p>That's fine. Keep all the pieces together in the same folder.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#step-3-add-your-games-skip-this-if-you-play-from-the-disc">RiftWii's guide</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="riftwii-start">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span></p><h2>Start RiftWii</h2></div>
+                </header>
+                <ol class="tasks">
+                    <li>
+                        <p><b>Wii:</b> Put the SD card in the Wii. Plug in your USB drive if you use one.</p>
+                        <p><b>Wii U:</b> Put the SD card in the Wii U. Open <b>Wii Menu</b>.</p>
+                    </li>
+                    <li>
+                        <p>Open the <b>Homebrew Channel</b>. Choose <b>RiftWii</b>, then <b>Load</b>.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/hbc-riftwii.webp" width="854" height="493" loading="lazy" alt="RiftWii and RiftWii Channel Installer in the Homebrew Channel">
+                            <figcaption>The small text may differ in your version.</figcaption>
+                        </figure>
+                    </li>
+                    <li><p>Read the short tour and press <b>A</b>.</p></li>
+                    <li>
+                        <p>You're on RiftWii's Home. Press <b>1</b> until it shows <b>All games</b>.</p>
+                        <figure class="screen"><img class="tutorial-image" src="../resources/img/home/home.webp" width="854" height="480" loading="lazy" alt="RiftWii's Home with two rows of game covers"></figure>
+                    </li>
+                    <li>
+                        <p>Pick a game, or put in a Wii disc and pick <b>Disc drive</b>. Choose <b>Play</b>. If the game starts, everything works.</p>
+                        <figure class="screen"><img class="tutorial-image" src="../resources/img/home/game.webp" width="854" height="480" loading="lazy" alt="A game's page in RiftWii with Play, Mods, Cheats, Saves and Options"></figure>
+                    </li>
+                </ol>
+                <details class="help">
+                    <summary>My games don't show up</summary>
+                    <p>RiftWii first shows only games with mods. Press <b>1</b> for all games. Then check that the files are in <code>wbfs</code> or <code>games</code>. The line at the bottom of Home says if a drive has a problem.</p>
+                </details>
+                <details class="help">
+                    <summary>"No d2x cIOS", or "Your cIOS is out of date"</summary>
+                    <p><b>Wii:</b> Wii game files need a d2x cIOS. Set it up with the <a href="https://wii.hacks.guide/cios">Wii Hacks Guide</a>.</p>
+                    <p><b>Wii U:</b> Wii game files need a cIOS made for the Wii U. Follow the <b>vWii (Wii U)</b> part of the <a href="https://wii.hacks.guide/cios">same page</a>.</p>
+                </details>
+                <details class="help">
+                    <summary>My USB drive isn't found</summary>
+                    <p>In RiftWii, open <b>Settings</b>, <b>Help</b>, <b>USB drive help</b>. Try a drive with its own power supply.</p>
+                </details>
+                <details class="help">
+                    <summary>RiftWii isn't in the list</summary>
+                    <p>Check on your computer that the card has <code>apps/riftwii/boot.dol</code>. If you see a folder called <code>sd-card</code> on the card, move what's inside it to the top.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#step-5-start-riftwii">RiftWii's guide</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="riftwii-channel" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span><span class="place place-optional">Optional</span></p><h2>Put RiftWii on the Wii Menu</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead">This is optional. It gives RiftWii its own channel, and games return to RiftWii when you quit them.</p>
                 <div class="note note-danger">
-                    <h3>Keep your Wii safe</h3>
+                    <h3>This writes to the Wii's memory</h3>
+                    <p><b>Wii:</b> Have a <a href="https://wii.hacks.guide/nand-backup">backup</a> and <a href="https://wii.hacks.guide/priiloader">Priiloader</a> first. Don't turn the Wii off while it installs.</p>
+                    <p><b>Wii U:</b> Have a <a href="https://wii.hacks.guide/nand-backup">backup of its Wii mode</a> and <a href="https://wii.hacks.guide/priiloader">Priiloader</a> first. Don't turn the Wii U off while the channel installs.</p>
+                </div>
+                <div class="note note-caution">
+                    <h3>Wii and Wii Family Edition without a cIOS</h3>
+                    <p>The channel needs it. <a href="https://wii.hacks.guide/cios">Set it up first</a>, or skip this step.</p>
+                </div>
+                <ol class="tasks">
+                    <li><p>Open the <b>Homebrew Channel</b>. Choose <b>RiftWii Channel Installer</b>, then <b>Load</b>.</p></li>
+                    <li>
+                        <p>Press <b>A</b> to install.</p>
+                        <figure class="screen">
+                            <img class="tutorial-image" src="img/channel-installer.webp" width="854" height="524" loading="lazy" alt="RiftWii Channel Installer: A installs, HOME goes back">
+                            <figcaption>If the channel is already there, the − button removes it.</figcaption>
+                        </figure>
+                    </li>
+                    <li><p>When it says it's done, press <b>HOME</b>.</p></li>
+                    <li><p>Go to the Wii Menu and open the new <b>RiftWii</b> channel. Leave the SD card in: the channel starts RiftWii from it.</p></li>
+                </ol>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/CHANNEL.md">RiftWii's channel notes</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="riftwii-power-on" data-review="pending">
+                <header class="step-head">
+                    <span class="step-icon step-icon-wii"><svg aria-hidden="true"><use href="#icon-wii"></use></svg></span>
+                    <div><p class="step-meta"><span class="place place-wii">On your console</span><span class="place place-optional">Optional</span></p><h2>Start RiftWii when the Wii turns on</h2><p class="review-note">Draft: a person still has to check this step on a real console.</p></div>
+                </header>
+                <p class="lead"><b>Wii and Wii Family Edition only.</b> This is optional too. It needs Priiloader. <a href="#ready">Skip this step</a>.</p>
+                <ol class="tasks">
+                    <li><p>In RiftWii, open <b>Settings</b>, then <b>Help</b>.</p></li>
+                    <li><p>Set <b>Start at power-on</b> to <b>On</b>.</p></li>
+                    <li><p>Turn the Wii off and on again. RiftWii should open by itself.</p></li>
+                </ol>
+                <div class="note note-good">
+                    <h3>How to undo it</h3>
+                    <p>Set <b>Start at power-on</b> to <b>Off</b>. If RiftWii doesn't open, hold <b>RESET</b> while you turn the Wii on. That always opens Priiloader's own menu.</p>
+                </div>
+                <details class="help">
+                    <summary>I don't see "Start at power-on"</summary>
+                    <p>It only shows up when Priiloader is installed. <a href="https://wii.hacks.guide/priiloader">Install Priiloader</a> first.</p>
+                </details>
+                <details class="help">
+                    <summary>What if I take the SD card out?</summary>
+                    <p>RiftWii is on the card, so it needs to stay in the Wii.</p>
+                </details>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#settings">RiftWii's guide</a>.</p>
+            </section>
+
+            <section class="step grid-image" id="ready">
+                <header class="step-head">
+                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-flag"></use></svg></span>
+                    <div><h2>You're ready!</h2></div>
+                </header>
+                <p class="lead">Your console runs homebrew and RiftWii. Here's what you can do next.</p>
+                <div class="next-grid">
+                    <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#step-3-add-your-games-skip-this-if-you-play-from-the-disc"><strong>Play your games</strong><span>Wii games from disc, SD or USB, and your GameCube backups.</span></a>
+                    <a href="../tutorials/installing-mods.html"><strong>Add mods</strong><span>Riivolution mods load with the game. Your game files never change.</span></a>
+                    <a href="../features.html#riftplay"><strong>Play online with RiftPlay</strong><span>Host a room, share the code, play together.</span></a>
+                    <a href="../apps.html"><strong>Get apps from the Rift Store</strong><span>Games, emulators and tools, without a computer.</span></a>
+                    <a href="../themes.html"><strong>Change the theme</strong><span>New colors, pictures and music.</span></a>
+                    <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#step-6-play-a-game-with-a-mod"><strong>Look after your saves</strong><span>Keep modded saves apart from your real ones.</span></a>
+                    <a href="../tutorials/updating-riftwii.html"><strong>Update RiftWii</strong><span>On the Wii itself, or with a computer.</span></a>
+                    <a href="../tutorials/send-a-problem-report.html"><strong>Something's wrong</strong><span>Send a problem report from RiftWii and get help.</span></a>
+                </div>
+                <div class="note note-danger">
+                    <h3>Keep it safe</h3>
                     <ul>
-                        <li><b>Never turn the Wii off while something is installing.</b> Not during a storm, either.</li>
-                        <li><b>Only use files made for the Wii.</b> Wii U and Wii mini files can break it for good.</li>
-                        <li><b>If a screen looks different from our picture, stop.</b> Open the help on that page before you press anything.</li>
+                        <li>Don't run a Wii system update. On a Wii it removes Priiloader.</li>
+                        <li>Only install files made for your console.</li>
+                        <li><b>Wii:</b> If the Wii Menu won't start, hold <b>RESET</b> while you turn the Wii on.</li>
                     </ul>
                 </div>
-                <h3>Get these ready</h3>
-                <ol class="tasks">
-                    <li><p>Your Wii and a <b>Wii Remote with fresh batteries</b>.</p></li>
-                    <li><p>An <b>SD card</b>. The first part helps you pick one.</p></li>
-                    <li><p>A <b>computer</b> that can read SD cards. A cheap USB card reader works too. A phone or Chromebook can't prepare the card.</p></li>
-                    <li><p>About <b>an hour</b>. You can stop between steps and come back later.</p></li>
-                </ol>
-                <div class="term">
-                    <h3>What can go wrong?</h3>
-                    <p>If the Wii's own software gets damaged, the console may not start any more. People call that a "brick". Part 3 of this guide sets up the tools that can fix the most common ones.</p>
-                    <p>Nintendo doesn't make or support any of this.</p>
-                </div>
-                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with the <a href="https://wii.hacks.guide/bricks">Wii Hacks Guide's page on bricks</a>.</p>
+                <h3>Need a person?</h3>
+                <p>Ask about RiftWii on the <a href="https://discord.gg/gGsTdjjQaK">RiftWii Discord</a>.</p>
             </section>
 
-            <section class="step grid-image" id="homebrew">
-                <header class="step-head">
-                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-choice"></use></svg></span>
-                    <div><h2>Check for the Homebrew Channel</h2></div>
-                </header>
-                <div class="split">
-                    <div>
-                        <p>It's the app that starts everything else. A second-hand console may already have it.</p>
-                        <p>Turn on your Wii and look through the channels for one called <b>The Homebrew Channel</b>. It looks like this when you open it:</p>
-                        <p><b>If it's missing or you're not sure,</b> start with <a href="sd-card.html">part 1</a>. Installing it twice does no harm.</p>
-                        <p><b>If it's there,</b> check <a href="#have">what you already have</a> or go to <a href="riftwii.html">part 5, Start RiftWii</a>.</p>
-                    </div>
-                    <figure class="screen">
-                        <img class="tutorial-image" src="img/hbc-empty.webp" width="817" height="480" alt="The Homebrew Channel: blue water with rising bubbles">
-                        <figcaption>The Homebrew Channel. Yours may list some apps.</figcaption>
-                    </figure>
-                </div>
-                <div class="term">
-                    <h3>What does "homebrew" mean?</h3>
-                    <p>Programs made by fans instead of companies. A normal Wii refuses to run them. The Homebrew Channel lets you start them from an SD card.</p>
-                </div>
-                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with the <a href="http://hbc.hackmii.com/faq/">Homebrew Channel's own questions page</a>.</p>
-
-                <h3 id="have">If you already have the Homebrew Channel</h3>
-                <div class="note note-caution">
-                    <h3>If it works, leave it alone</h3>
-                    <p>Don't replace a setup that already runs your games. RiftWii tells you if something is too old for it.</p>
-                </div>
-                <h3 id="haveProtect">A backup and Priiloader</h3>
-                <p>These help you rescue the Wii if something goes wrong. To see if you have Priiloader, hold <b>RESET</b> while you turn the Wii on. A plain text menu means you do.</p>
-                <p>If you're missing either or you're not sure, get the <a href="sd-card.html#downloads">files in part 1</a>, then follow <a href="backup.html">part 3</a>.</p>
-                <h3 id="haveCios">A d2x cIOS</h3>
-                <p>This lets you play Wii games from an SD card or USB drive. Games from the disc don't need it.</p>
-                <p>If your Wii has none or RiftWii said yours is out of date, get the <a href="sd-card.html#downloads">installer in part 1</a>, then follow <a href="cios.html">part 4</a>.</p>
-                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md#what-you-need">RiftWii's guide</a> and <a href="https://github.com/DacoTaco/priiloader">Priiloader</a>.</p>
-            </section>
-
-            <div class="ahead">
-                <h2>The five parts</h2>
-                <ol>
-                    <li><svg aria-hidden="true"><use href="#icon-card"/></svg><b><a href="sd-card.html">Prepare an SD card</a></b><span>Get the files and copy them over.</span></li>
-                    <li><svg aria-hidden="true"><use href="#icon-channel"/></svg><b><a href="homebrew-channel.html">Homebrew Channel</a></b><span>Your Wii can then run apps.</span></li>
-                    <li><svg aria-hidden="true"><use href="#icon-shield"/></svg><b><a href="backup.html">Protect your Wii</a></b><span>Make a backup and add a rescue menu.</span></li>
-                    <li><svg aria-hidden="true"><use href="#icon-disc"/></svg><b><a href="cios.html">Add a cIOS</a></b><span>For games from SD or USB.</span></li>
-                    <li><svg aria-hidden="true"><use href="#icon-play"/></svg><b><a href="riftwii.html">Start RiftWii</a></b><span>Pick a game and play.</span></li>
-                </ol>
-            </div>
-
-            <nav class="pager" aria-label="Start">
-                <a class="button button-main" href="sd-card.html">Start with part 1: Prepare an SD card</a>
-            </nav>
-
-            <section class="term thanks">
-                <h2>Who made this possible</h2>
-                <p>The words on these pages are our own. The knowledge comes from others:</p>
-                <ul>
-                    <li>The <a href="https://wii.hacks.guide/">Wii Hacks Guide</a> by Nintendo Homebrew and, before them, RiiConnect24. Many console screenshots are theirs, used under the <a href="img/LICENSES.txt">MIT License</a>.</li>
-                    <li>Contentbomb by <a href="https://layle.me/">Layle</a>.</li>
-                    <li>The Homebrew Channel, BootMii and the HackMii Installer by <a href="https://bootmii.org/credits/">Team Twiizers</a>.</li>
-                    <li>Priiloader by <a href="https://github.com/DacoTaco">DacoTaco</a>, nanddumper@IOS by <a href="https://github.com/Naim2000">thepikachugamer</a>, and NUSGet by <a href="https://github.com/NinjaCheetah">NinjaCheetah</a>.</li>
-                    <li>d2x cIOS by davebaol, Waninkoko, xabby666, XFlak and the <a href="https://github.com/wiidev/d2x-cios">d2x contributors</a>. Its installer by dragbe.</li>
-                    <li>For the Wii U: the <a href="https://wiiu.hacks.guide/">Wii U Hacks Guide</a> by Nintendo Homebrew, Aroma by <a href="https://github.com/wiiu-env">Maschell</a>, vWii Compat Installer by <a href="https://github.com/Xpl0itU/vwii-compat-installer">TheLordScruffy, DaThinkingChair and zer00p</a>, evWii by <a href="https://github.com/GaryOderNichts">GaryOderNichts</a> and the vWii version of the d2x installer by FIX94.</li>
-                    <li>For the Wii mini: BlueBomb by <a href="https://github.com/Fullmetal5/bluebomb">Fullmetal5</a>, its helper script by twosecslater and urmum_69, BlueBomb Micro by GaryOderNichts, BlueMii by <a href="https://github.com/Zarithya/BlueMii">Zarithya</a> and d2xl cIOS by Leseratte.</li>
-                    <li>Homebrew hosting by the <a href="https://oscwii.org/">Open Shop Channel</a>.</li>
-                    <li>Console photos by Evan-Amos (public domain). Family Edition drawing by Supersonic 101 (CC BY-SA 3.0). <a href="img/LICENSES.txt">Details</a>.</li>
-                </ul>
-                <p>Not connected to Nintendo. Wii, Wii U and GameCube are Nintendo's trademarks.</p>
-            </section>
             <script>
-                // The guide used to be one page. A link to one of its steps
-                // leads to the page that has it now.
-                (function () {
-                    const pages = {
-                        "sd-card.html": ["sd-card", "sd-check", "sd-backup", "sd-format", "downloads", "sd-copy"],
-                        "homebrew-channel.html": ["open-sd-screen", "run-contentbomb", "install-hbc", "install-bootmii"],
-                        "backup.html": ["protect", "nand-backup", "nand-store", "priiloader", "priiloader-settings"],
-                        "cios.html": ["cios-need", "cios-files", "cios-install", "cios-check", "cios-online"],
-                        "riftwii.html": ["riftwii-copy", "riftwii-games", "riftwii-start", "riftwii-channel", "riftwii-power-on", "ready"],
-                        "wii-u.html": ["wii-u"],
-                        "wii-mini.html": ["wii-mini"]
-                    };
-                    function followStep() {
-                        const step = location.hash.slice(1);
-                        const page = Object.keys(pages).find((name) => pages[name].includes(step));
-                        if (page) location.replace(page + "#" + step);
-                    }
-                    followStep();
-                    window.addEventListener("hashchange", followStep);
-                })();
+                // The hacking guide that was here had more steps. An old link
+                // to one of them leads to the step that replaced them.
+                if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) {
+                    location.replace("#console");
+                }
             </script>
         </main>
     </div>
@@ -274,7 +368,7 @@
                 <nav aria-labelledby="footerPages">
                     <h2 id="footerPages">Pages</h2>
                     <ul>
-                        <li><a href="./">Wii Hacking Guide</a></li>
+                        <li><a href="./">Setup Guide</a></li>
                         <li><a href="../themes.html">Themes</a></li>
                         <li><a href="../apps.html">Apps</a></li>
                         <li><a href="../compatibility.html">Compatibility</a></li>
