@@ -2,7 +2,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
 /* What every page shares: the font, the sky, the bar at the top, the footer and
-   the fade from page to page. Loaded last, and on its own: the guide and the
+   page navigation. Loaded last, and on its own: the guide and the
    tutorials don't use style.css. */
 
 @font-face {
@@ -22,27 +22,24 @@
 
 /* ---- From page to page ---- */
 
-/* The browser keeps the old page on screen until the next one is ready, then
-   fades between them. The sky is the same on both, so it doesn't seem to change,
-   and the bar is left out of the fade. */
+/* Keep the previous frame until the new page is ready. */
 @view-transition {
     navigation: auto;
-}
-
-.site-header {
-    view-transition-name: site-header;
 }
 
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
-    animation-duration: 0.2s;
+    animation: none;
+    mix-blend-mode: normal;
 }
 
-html:has(body.reduced-motion)::view-transition-group(*),
-html:has(body.reduced-motion)::view-transition-old(*),
-html:has(body.reduced-motion)::view-transition-new(*) {
-    animation: none;
+::view-transition-old(*) {
+    display: none;
+}
+
+:where(a, button, input, select, summary, [role="button"]) {
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 /* ---- The sky ---- */

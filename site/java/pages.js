@@ -2,13 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // Going from page to page without a flash. Loaded in the head of every page,
-// before anything is drawn. The fade itself is in css/header.css, and
+// before anything is drawn.
 // java/header.js keeps the sky moving on from where it was.
 (function () {
     "use strict";
 
     if (document.referrer.startsWith(location.origin + "/")) {
-        document.documentElement.classList.add("from-site");
         // The old page stays on screen until this one is complete.
         const wait = document.createElement("link");
         wait.rel = "expect";
@@ -17,7 +16,7 @@
         document.head.append(wait);
     }
 
-    const PAGES = ["/", "/*.html", "/guide/", "/tutorials/*.html"];
+    const PAGES = ["/", "/*.html", "/guide/", "/guide/*.html", "/tutorials/*.html"];
 
     // Chrome and Edge build the page behind the scenes while the pointer rests
     // on a link, so it's there at the click.
@@ -47,11 +46,9 @@
     }, { passive: true });
 })();
 
-// The newest RiftWii release, for the home page and the guide. Kept for ten
-// minutes: GitHub answers only 60 questions an hour, and a page people come
-// back to shouldn't start with "Checking..." every time.
+// Share one release, including its notes, across the home page, download and guide for ten minutes.
 window.newestRelease = async function () {
-    const KEY = "riftwii-release";
+    const KEY = "riftwii-release-v2";
     try {
         const kept = JSON.parse(localStorage.getItem(KEY));
         if (kept && Date.now() - kept.at < 600000 && kept.at <= Date.now()) return kept.release;
@@ -62,6 +59,7 @@ window.newestRelease = async function () {
     if (!response.ok) throw new Error("GitHub release request failed");
     const full = await response.json();
     const release = {
+        body: full.body || "",
         name: full.name,
         tag_name: full.tag_name,
         html_url: full.html_url,
@@ -71,4 +69,11 @@ window.newestRelease = async function () {
         localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), release }));
     } catch (error) { /* asked again next time */ }
     return release;
+};
+
+window.releaseZip = function (release) {
+    return release.assets.find(asset =>
+        /^riftwii-v[\d-]+\.zip$/.test(asset.name) &&
+        asset.browser_download_url.startsWith("https://github.com/KakarottoCake/Riftwii/releases/download/")
+    );
 };

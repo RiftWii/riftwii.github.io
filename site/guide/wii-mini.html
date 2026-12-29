@@ -1,0 +1,148 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <script src="../java/pages.js?v=20261229-4"></script>
+    <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wii mini - Wii Hacking Guide - RiftWii</title>
+    <meta name="description" content="The Wii mini needs its own files. Where to find them.">
+    <meta property="og:title" content="Wii mini - Wii Hacking Guide - RiftWii">
+    <meta property="og:description" content="The Wii mini needs its own files. Where to find them.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riftwii.com/guide/wii-mini.html">
+    <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../resources/img/servericon.png?v=20261128">
+    <link rel="stylesheet" href="../css/lightbox.css?v=20261229-4">
+    <link rel="stylesheet" href="../css/guide.css?v=20261229-4">
+    <link rel="stylesheet" href="../css/header.css?v=20261229-4">
+    <script>
+        // Before the first paint, so a light page never flashes dark.
+        try {
+            if (localStorage.getItem("riftwii-guide-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
+            }
+        } catch (error) { /* no storage: the site's dark look stays */ }
+    </script>
+</head>
+<body>
+    <!-- Line icons, used beside the headings. -->
+    <svg class="icons" aria-hidden="true" focusable="false">
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.6z"/><path d="M9 11.8l2.2 2.2 4-4.2"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#step-area">Skip to the guide</a>
+
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
+                    <a class="only-in-menu" href="../index.html">Home</a>
+                    <a class="only-in-menu" href="../download.html">Download</a>
+                    <a href="../features.html">Features</a>
+                    <a href="../tutorials.html">Tutorials</a>
+                    <a class="only-in-menu" href="../index.html#socials">Community</a>
+                    <a class="only-in-menu" href="../credits.html">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="./" aria-current="page">Wii Hacking Guide</a>
+                    <a href="../themes.html">Themes</a>
+                    <a href="../apps.html">Apps</a>
+                    <a href="../compatibility.html">Compatibility</a>
+                    <a href="../rooms.html">Rooms</a>
+                </div>
+            </nav>
+            <button class="site-tool" id="themeToggle" type="button" hidden>Light mode</button>
+            <a class="site-download" href="../download.html">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
+
+    <div class="layout layout-wide">
+        <main id="step-area" tabindex="-1">
+            <section class="step grid-image" id="wii-mini">
+                <header class="step-head">
+                    <span class="step-icon"><svg aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+                    <div><h1>This guide doesn't cover the Wii mini</h1></div>
+                </header>
+                <div class="note note-danger">
+                    <h2>Don't follow the Wii steps here</h2>
+                    <p>The Wii mini needs its own files. Files made for the Wii can break it for good.</p>
+                </div>
+                <p>The Wii mini has no SD card slot, and RiftWii needs an SD card. So RiftWii isn't made for it.</p>
+                <p>You can still get the Homebrew Channel. These pages are written for your console:</p>
+                <div class="links">
+                    <a class="button button-main" href="https://wii.hacks.guide/bluebomb">Wii mini: Homebrew Channel</a>
+                    <a class="button" href="https://wii.hacks.guide/cios-mini">Wii mini: cIOS</a>
+                </div>
+                <p class="sources">Checked on <time datetime="2026-12-27">December 27, 2026</time> with <a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/2650">Nintendo</a> and the <a href="https://wii.hacks.guide/get-started">Wii Hacks Guide</a>.</p>
+            </section>
+
+            <nav class="pager" aria-label="Guide">
+                <a class="button" href="./">Back: Start of the guide</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="../download.html">Download</a></li>
+                        <li><a href="../features.html">Features</a></li>
+                        <li><a href="../tutorials.html">Tutorials</a></li>
+                        <li><a href="../credits.html">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="./">Wii Hacking Guide</a></li>
+                        <li><a href="../themes.html">Themes</a></li>
+                        <li><a href="../apps.html">Apps</a></li>
+                        <li><a href="../compatibility.html">Compatibility</a></li>
+                        <li><a href="../rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="../tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../java/header.js?v=20261229-1"></script>
+    <script src="../java/guide.js?v=20261229-4"></script>
+    <script src="../java/lightbox.js?v=20261229-4"></script>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>

@@ -84,7 +84,6 @@
 
 html[data-theme] {
     scroll-padding-top: 1.5rem;
-    scroll-padding-bottom: var(--pager-space, 0px);
 }
 
 html {
@@ -131,15 +130,6 @@ main:focus {
     outline: none;
 }
 
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
 .icons {
     position: absolute;
     width: 0;
@@ -164,12 +154,9 @@ main:focus {
 h1,
 h2,
 h3,
+h4,
 .button,
-.tool-button,
 .place,
-.progress-text,
-.pager-count,
-.answer strong,
 .console-card strong,
 .next-grid strong,
 .ahead b {
@@ -179,22 +166,24 @@ h3,
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
     margin: 0;
     color: var(--bright);
     line-height: 1.25;
     text-wrap: balance;
 }
 
-h1 {
+h1,
+.step-head h2 {
     font-size: clamp(1.55rem, 1.2rem + 1.7vw, 2.2rem);
 }
 
-h2 {
+h3 {
     font-size: 1.3rem;
 }
 
-h3 {
+h4 {
     font-size: 1.1rem;
 }
 
@@ -215,8 +204,7 @@ code {
 
 /* ---- Buttons ---- */
 
-.button,
-.tool-button {
+.button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -233,8 +221,7 @@ code {
     cursor: pointer;
 }
 
-.button:hover,
-.tool-button:hover {
+.button:hover {
     border-color: var(--main);
     background: var(--panel-hover);
 }
@@ -250,21 +237,8 @@ code {
     background: var(--main-hover);
 }
 
-.button:disabled {
-    opacity: 0.45;
-    cursor: default;
-}
-
-.tool-button {
-    min-height: 44px;
-    padding: 0.4rem 1rem;
-    font-size: 0.95rem;
-}
-
 /* ---- The site's bar ---- */
 
-/* It scrolls away here: the progress strip and the Next button already keep
-   their places on a phone's screen. */
 body .site-header {
     position: relative;
 }
@@ -275,8 +249,7 @@ body .site-header {
     }
 }
 
-/* ---- Progress and step list, in one panel beside the step ---- */
-
+/* Parts and links to this page's steps. */
 .layout {
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
@@ -299,57 +272,6 @@ body .site-header {
     box-shadow: var(--shadow);
 }
 
-.progress {
-    padding: 1.1rem 1.2rem 1rem;
-    border-bottom: 1px solid var(--line);
-}
-
-.progress-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-}
-
-.progress-text {
-    color: var(--bright);
-    font-size: 1.1rem;
-    font-variant-numeric: tabular-nums;
-}
-
-.console-chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-left: auto;
-    font-size: 0.95rem;
-}
-
-.map-button {
-    display: none;
-}
-
-.progress-bar {
-    display: flex;
-    gap: 4px;
-    margin-top: 0.3rem;
-}
-
-.progress-bar > span {
-    flex-basis: 0;
-    height: 10px;
-    border-radius: 5px;
-    background: var(--panel-hover);
-    overflow: hidden;
-}
-
-.progress-bar > span > span {
-    display: block;
-    height: 100%;
-    border-radius: 5px;
-    background: var(--main);
-}
-
 .map {
     min-height: 0;
     overflow: auto;
@@ -358,7 +280,8 @@ body .site-header {
     padding: 0.7rem;
 }
 
-.map summary {
+.map-part,
+.map-home {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -368,16 +291,11 @@ body .site-header {
     color: var(--bright);
     font-family: "Rounded", system-ui, sans-serif;
     font-size: 1.02rem;
-    list-style: none;
-    cursor: pointer;
+    text-decoration: none;
 }
 
-.map summary::-webkit-details-marker {
-    display: none;
-}
-
-.map summary:hover {
-    background: var(--panel-raised);
+.map-home {
+    color: var(--link);
 }
 
 .part-number {
@@ -393,48 +311,12 @@ body .site-header {
     line-height: 1;
 }
 
-.map details[open] > summary .part-number {
+.map-part[aria-current] .part-number {
     border-color: var(--main);
     background: var(--main);
     color: var(--on-main);
 }
 
-.map details:not([open]) > summary.is-done .part-number {
-    border-color: var(--good);
-    background: var(--good-back);
-    color: transparent;
-    position: relative;
-}
-
-.map details:not([open]) > summary.is-done .part-number::before {
-    content: "";
-    position: absolute;
-    left: 0.66rem;
-    top: 0.38rem;
-    width: 0.42rem;
-    height: 0.8rem;
-    border: solid var(--good);
-    border-width: 0 2.5px 2.5px 0;
-    transform: rotate(45deg);
-}
-
-.map summary::after {
-    content: "";
-    flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    margin: -0.25rem 0.2rem 0 auto;
-    border: solid var(--soft);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-}
-
-.map details[open] > summary::after {
-    margin-top: 0.25rem;
-    transform: rotate(225deg);
-}
-
-/* The line that joins a part's steps. */
 .map ol {
     margin: 0.15rem 0 0.5rem 1.33rem;
     padding: 0 0 0 0.6rem;
@@ -442,7 +324,7 @@ body .site-header {
     list-style: none;
 }
 
-.map a {
+.map ol a {
     position: relative;
     display: block;
     padding: 0.42rem 0.6rem 0.42rem 0.9rem;
@@ -459,61 +341,43 @@ body .site-header {
     color: var(--bright);
 }
 
-/* A dot on that line, or a tick when the step is done. */
-.map a::before {
-    content: "";
-    position: absolute;
-    left: calc(-0.6rem - 7px);
-    top: 0.8rem;
-    width: 12px;
-    height: 12px;
-    border: 2px solid var(--line-strong);
-    border-radius: 50%;
-    background: var(--panel);
+.layout-wide {
+    display: block;
+    container: start / inline-size;
 }
 
-.map a.is-done::before {
-    border-color: var(--good);
-    background: var(--good);
+main > * + * {
+    margin-top: 1.5rem;
 }
 
-.map a[aria-current]::before {
-    border-color: var(--main);
-    background: var(--main);
-    box-shadow: 0 0 0 4px var(--wii-back);
+.part-head {
+    padding-inline: 0.5rem;
 }
 
-.map a.is-done::after {
-    content: "\2713";
-    margin-left: 0.4rem;
-    color: var(--good);
+.part-count {
+    color: var(--main);
+    font-family: "Rounded", system-ui, sans-serif;
 }
 
-.map-restart {
-    min-height: 44px;
-    margin-top: 0.4rem;
-    padding: 0 0.6rem;
-    border: 0;
-    background: none;
-    color: var(--link);
-    font: inherit;
-    font-size: 0.95rem;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
+.part-head h1 {
+    margin-bottom: 0.4rem;
 }
 
-/* ---- A step ---- */
+.layout:not(.layout-wide) main {
+    counter-reset: step;
+}
+
+.layout:not(.layout-wide) .step-head h2::before {
+    content: counter(step) ". ";
+    color: var(--main);
+}
 
 main {
     min-width: 0;
 }
 
-main:not(.is-ready) > .step {
-    display: none;
-}
-
 .step {
+    counter-increment: step;
     padding: 2rem 2.2rem;
     border: 1px solid var(--line);
     border-radius: 24px;
@@ -522,7 +386,8 @@ main:not(.is-ready) > .step {
 }
 
 .step > * + *,
-.step > div[data-os] > * + * {
+.start > * + *,
+#sd-format > h3 + div > * + * {
     margin-top: 1.35rem;
 }
 
@@ -530,11 +395,11 @@ main:not(.is-ready) > .step {
     max-width: 44rem;
 }
 
-.step > h2 {
+.step > h3 {
     margin-top: 2.1rem;
 }
 
-.step > h2 + * {
+.step > h3 + * {
     margin-top: 0.6rem;
 }
 
@@ -673,12 +538,12 @@ main:not(.is-ready) > .step {
     color: var(--text);
 }
 
-.note h2 {
+.note :is(h2, h3) {
     font-size: 1.15rem;
     line-height: 1.8rem;
 }
 
-.note h2 + * {
+.note :is(h2, h3) + * {
     margin-top: 0.2rem;
 }
 
@@ -696,7 +561,7 @@ main:not(.is-ready) > .step {
 }
 
 .note-danger,
-.note-danger h2 {
+.note-danger :is(h2, h3) {
     color: var(--danger);
 }
 
@@ -706,7 +571,7 @@ main:not(.is-ready) > .step {
 }
 
 .note-caution,
-.note-caution h2 {
+.note-caution :is(h2, h3) {
     color: var(--caution);
 }
 
@@ -716,12 +581,11 @@ main:not(.is-ready) > .step {
 }
 
 .note-good,
-.note-good h2 {
+.note-good :is(h2, h3) {
     color: var(--good);
 }
 
-/* ---- Tasks with ticks ---- */
-
+/* Number each action, with its picture alongside on wider screens. */
 .tasks {
     padding: 0;
     list-style: none;
@@ -730,7 +594,7 @@ main:not(.is-ready) > .step {
 
 .tasks > li {
     display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr);
+    grid-template-columns: 1.4rem minmax(0, 1fr);
     /* The last row takes the height a tall picture leaves over. */
     grid-template-rows: repeat(5, auto) 1fr;
     column-gap: 0.7rem;
@@ -752,72 +616,16 @@ main:not(.is-ready) > .step {
     grid-column: 2;
 }
 
-.tasks > li > p {
-    padding-top: 0.5rem;
-}
-
-.tasks label {
-    display: block;
-    cursor: pointer;
-}
-
-.tasks > li > :nth-child(1 of p:not([hidden])) label::before {
-    content: counter(task) ".\00a0";
+.tasks > li::before {
+    content: counter(task) ".";
+    grid-column: 1;
+    grid-row: 1;
     color: var(--main);
     font-family: "Rounded", system-ui, sans-serif;
 }
 
-.tasks > li > .tick {
-    grid-column: 1;
-    grid-row: 1 / span 6;
-}
-
-.tick {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin: 0 0 0 -4px;
-    border-radius: 12px;
-    background: none;
-    cursor: pointer;
-    appearance: none;
-}
-
-/* The box people see is smaller than the area that takes the tap. */
-.tick::before {
-    content: "";
-    grid-area: 1 / 1;
-    width: 30px;
-    height: 30px;
-    border: 2px solid var(--line-strong);
-    border-radius: 9px;
-    background: var(--panel-raised);
-}
-
-.tick:hover::before {
-    border-color: var(--main);
-    background: var(--panel-hover);
-}
-
-.tick:checked::before {
-    border-color: var(--good);
-    background: var(--good);
-}
-
-.tick:checked::after {
-    content: "";
-    grid-area: 1 / 1;
-    width: 9px;
-    height: 16px;
-    margin-top: -4px;
-    border: solid var(--panel);
-    border-width: 0 3.5px 3.5px 0;
-    transform: rotate(45deg);
-}
-
-.round .tasks > li > :nth-child(1 of p:not([hidden])) label::before {
-    content: none;
+.tasks > li > p + p {
+    margin-top: 0.5rem;
 }
 
 .tasks > li > :is(figure, table, .tree, .button) {
@@ -827,7 +635,7 @@ main:not(.is-ready) > .step {
 /* With room for it, the picture stands beside its words. */
 @media (min-width: 48rem) {
     .tasks > li:has(> figure) {
-        grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 24rem);
+        grid-template-columns: 1.4rem minmax(0, 1fr) minmax(0, min(50%, 24rem));
     }
 
     .tasks > li > figure {
@@ -837,17 +645,9 @@ main:not(.is-ready) > .step {
     }
 
     .tasks-downloads > li {
-        grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+        grid-template-columns: 1.4rem minmax(0, 1fr) auto;
         grid-template-rows: auto;
         align-items: center;
-    }
-
-    .tasks-downloads > li > p {
-        padding-top: 0;
-    }
-
-    .tasks-downloads > li > .tick {
-        grid-row: 1;
     }
 
     .tasks-downloads > li > .button {
@@ -895,40 +695,24 @@ figure {
     font-size: 0.95rem;
 }
 
-/* ---- Questions ---- */
+/* ---- Text beside a picture ---- */
 
 .split {
     display: grid;
     gap: 1.35rem 1.8rem;
 }
 
-.split > div > p + p {
+.split > div > * + * {
     margin-top: 0.8rem;
 }
 
 @media (min-width: 48rem) {
     .split {
-        grid-template: "words picture" auto "answers picture" 1fr / minmax(0, 1fr) minmax(0, 24rem);
-    }
-
-    .split > figure {
-        grid-area: picture;
-    }
-
-    .split > .answers {
-        grid-area: answers;
-        grid-template-columns: minmax(0, 1fr);
-        align-content: start;
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, 24rem));
     }
 }
 
-.ask-note {
-    padding: 0.8rem 1rem;
-    border: 1px solid var(--caution-line);
-    border-radius: 14px;
-    background: var(--caution-back);
-}
-
+/* Console links */
 .consoles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -951,13 +735,11 @@ figure {
     font: inherit;
     line-height: 1.4;
     text-align: left;
-    cursor: pointer;
+    text-decoration: none;
 }
 
-.console-card:hover,
-.console-card[aria-pressed="true"] {
+.console-card:hover {
     border-color: #22b4e6;
-    box-shadow: 0 0 0 4px rgba(52, 190, 237, 0.4), var(--shadow);
 }
 
 .console-photo {
@@ -988,150 +770,15 @@ figure {
     font-size: 1.25rem;
 }
 
-.answers {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.9rem;
+.start {
+    padding-top: 1rem;
 }
 
-.answer {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 1rem 1.2rem 1.05rem 3.6rem;
-    border: 2px solid var(--line-strong);
-    border-radius: 18px;
-    background: var(--panel-raised);
-    color: var(--soft);
-    font: inherit;
-    line-height: 1.45;
-    text-align: left;
-    cursor: pointer;
-}
-
-.answer:hover {
-    border-color: var(--main);
-    background: var(--panel-hover);
-}
-
-.answer[aria-pressed="true"] {
-    border-color: var(--main);
-    background: var(--wii-back);
-    box-shadow: 0 0 0 1px var(--main);
-}
-
-.answer::before {
-    content: "";
-    position: absolute;
-    left: 1.15rem;
-    top: 1.1rem;
-    width: 1.5rem;
-    height: 1.5rem;
-    border: 2px solid var(--line-strong);
-    border-radius: 50%;
-}
-
-.answer[aria-pressed="true"]::before {
-    border: 0.45rem solid var(--main);
-    background: var(--on-main);
-}
-
-.answer strong {
-    display: block;
-    font-size: 1.2rem;
-}
-
-.resume {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    padding: 1rem 1.2rem;
-    border: 1px solid var(--good-line);
-    border-radius: 18px;
-    background: var(--good-back);
-}
-
-.resume > div {
-    flex: 1 1 14rem;
-}
-
-/* One control with a few choices, like the switches in the Wii's settings. */
-.segments {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-.segments legend {
-    float: left;
-    margin-right: 0.9rem;
-    padding: 0;
-    color: var(--soft);
-}
-
-.segments button {
-    min-height: 44px;
-    padding: 0.3rem 1.2rem;
-    border: 1.5px solid var(--line-strong);
-    background: var(--panel-raised);
-    color: var(--soft);
-    font: inherit;
-    cursor: pointer;
-}
-
-.segments button + button {
-    margin-left: -1.5px;
-}
-
-.segments button:first-of-type {
-    border-radius: 14px 0 0 14px;
-}
-
-.segments button:last-of-type {
-    border-radius: 0 14px 14px 0;
-}
-
-.segments button:hover {
-    background: var(--panel-hover);
-    color: var(--bright);
-}
-
-.segments button[aria-pressed="true"] {
-    background: var(--main);
-    border-color: var(--main);
-    color: var(--on-main);
-}
-
-/* ---- Start page ---- */
-
-#console {
-    container: start / inline-size;
-}
-
-.not-started .layout {
-    display: block;
-}
-
-.not-started .rail {
-    display: none;
-}
-
-.not-started #console {
-    padding: 1rem 0 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-}
-
-.not-started #console > h1 {
+.start > h1 {
     font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem);
 }
 
-.not-started #console > .lead {
+.start > .lead {
     max-width: 44rem;
     color: var(--text);
     font-size: 1.2rem;
@@ -1149,25 +796,18 @@ figure {
     margin-top: 1rem;
 }
 
-.not-started #console > :is(.help, .term, .sources, .resume),
-.ahead {
+.start > .sources {
     background: var(--panel);
-}
-
-.not-started #console > .sources {
     padding: 0.9rem 1.2rem;
     border: 1px solid var(--line);
     border-radius: 18px;
 }
 
 .ahead {
+    background: var(--panel);
     padding: 1.5rem 1.7rem 1.7rem;
     border: 1px solid var(--line);
     border-radius: 24px;
-}
-
-#console > .ahead {
-    margin-top: 2rem;
 }
 
 .ahead ol {
@@ -1363,6 +1003,7 @@ figure {
 }
 
 .compare code {
+    display: block;
     padding: 0;
     background: none;
 }
@@ -1396,76 +1037,34 @@ figure {
     background: var(--panel-raised);
 }
 
-.round-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin-bottom: 1.2rem;
-}
-
-.round-tabs button {
-    min-height: 44px;
-    padding: 0.55rem;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 14px;
-    background: var(--panel);
-    color: var(--soft);
-    font: inherit;
-    line-height: 1.35;
-    cursor: pointer;
-}
-
-.round-tabs button:hover {
-    border-color: var(--main);
-}
-
-.round-tabs button span {
-    display: block;
-    color: var(--bright);
-    font-family: "Rounded", system-ui, sans-serif;
-}
-
-.round-tabs button.is-done {
-    border-color: var(--good-line);
-    background: var(--good-back);
-}
-
-.round-tabs button.is-done span::after {
-    content: " \2713";
-    color: var(--good);
-}
-
-.round-tabs button[aria-pressed="true"] {
-    border-color: var(--main);
-    box-shadow: 0 0 0 2px var(--main);
-}
-
 .round {
     display: grid;
     gap: 1.1rem;
 }
 
-.round > .tasks > li {
-    border-top: 0;
-    padding: 0;
+.round + .round {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-strong);
+}
+
+.round-name {
+    font-size: 1.3rem;
+}
+
+.round-done {
+    color: var(--good);
 }
 
 @media (min-width: 48rem) {
     .round {
-        grid-template: "values picture" auto "done picture" 1fr / minmax(0, 1fr) minmax(0, 23rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
         column-gap: 1.4rem;
     }
 
-    .round > .values {
-        grid-area: values;
-    }
-
     .round > figure {
-        grid-area: picture;
-    }
-
-    .round > .tasks {
-        grid-area: done;
+        grid-column: 2;
+        grid-row: 1 / span 3;
     }
 }
 
@@ -1564,11 +1163,25 @@ figure {
     font-size: 1.15rem;
 }
 
+.term {
+    background: var(--panel);
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--soft);
+}
+
+.term:not(.split) > * + * {
+    margin-top: 0.6rem;
+}
+
+.term ul {
+    padding-left: 1.3rem;
+}
+
 /* ---- Folded help ---- */
 
-details.help,
-details.term,
-.thanks {
+details.help {
     border: 1px solid var(--line);
     border-radius: 16px;
 }
@@ -1577,7 +1190,7 @@ details.term,
     margin-top: 0.6rem;
 }
 
-:is(details.help, details.term, .thanks) > summary {
+details.help > summary {
     display: flex;
     align-items: center;
     gap: 0.8rem;
@@ -1590,35 +1203,28 @@ details.term,
     cursor: pointer;
 }
 
-:is(details.help, details.term, .thanks) > summary::-webkit-details-marker {
+details.help > summary::-webkit-details-marker {
     display: none;
 }
 
-:is(details.help, details.term, .thanks) > summary:hover {
+details.help > summary:hover {
     background: var(--panel-raised);
 }
 
-/* "!" for a problem, "?" for a word or a question. */
-:is(details.help, details.term, .thanks) > summary::before {
-    content: "?";
+details.help > summary::before {
+    content: "!";
     flex: none;
     display: grid;
     place-items: center;
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 50%;
-    background: var(--wii-back);
-    color: var(--link);
     font: 1rem/1 "Rounded", system-ui, sans-serif;
-}
-
-details.help > summary::before {
-    content: "!";
     background: var(--caution-back);
     color: var(--caution);
 }
 
-:is(details.help, details.term, .thanks) > summary::after {
+details.help > summary::after {
     content: "";
     flex: none;
     width: 0.55rem;
@@ -1629,37 +1235,33 @@ details.help > summary::before {
     transform: rotate(45deg);
 }
 
-:is(details.help, details.term, .thanks)[open] > summary::after {
+details.help[open] > summary::after {
     margin-top: 0.25rem;
     transform: rotate(225deg);
 }
 
-:is(details.help, details.term, .thanks) > :not(summary) {
+details.help > :not(summary) {
     max-width: 44rem;
     margin: 0 1.2rem 1rem 3.45rem;
 }
 
-:is(details.help, details.term, .thanks) > :is(ul, ol) {
+details.help > :is(ul, ol) {
     padding-left: 1.3rem;
 }
 
-:is(details.help, details.term, .thanks) li + li {
+details.help li + li,
+.thanks li + li {
     margin-top: 0.35rem;
 }
 
 .thanks {
-    margin-top: 1.5rem;
-    background: var(--panel);
-    color: var(--soft);
     font-size: 0.95rem;
 }
 
 /* ---- Previous and Next ---- */
 
 .pager {
-    position: sticky;
-    bottom: 0.8rem;
-    z-index: 15;
+    justify-content: space-between;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -1672,189 +1274,24 @@ details.help > summary::before {
     box-shadow: var(--shadow);
 }
 
-/* Covers the words that would show in the gap under it. */
-.pager::after {
-    content: "";
-    position: absolute;
-    inset: calc(100% + 1px) 0 auto;
-    height: 0.8rem;
-    background: var(--page);
-}
-
-.pager .button {
-    min-height: 52px;
-}
-
-#nextButton {
-    margin-left: auto;
-    padding-inline: 1.6rem;
-    font-size: 1.08rem;
-}
-
-.pager-count {
-    color: var(--soft);
-    font-variant-numeric: tabular-nums;
-}
-
-.pager-count.is-done {
-    color: var(--good);
-}
-
-.pager-note {
-    flex-basis: 100%;
-    padding: 0.3rem 0.5rem 0;
-    color: var(--caution);
-}
-
-.detour {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
-    margin-top: 1rem;
-    padding: 1rem 1.2rem;
-    border: 1px solid var(--caution-line);
-    border-radius: 18px;
-    background: var(--caution-back);
-}
-
-.detour p {
-    flex: 1 1 14rem;
-}
-
-/* ---- Restart ---- */
-
-.confirm {
-    width: min(27rem, 100% - 2rem);
-    padding: 1.6rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 24px;
-    background: var(--panel);
-    color: var(--text);
-    box-shadow: var(--shadow);
-}
-
-.confirm::backdrop {
-    background: rgba(2, 5, 28, 0.7);
-}
-
-.confirm p {
-    margin-top: 0.5rem;
-}
-
-.confirm form {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.6rem;
-    margin-top: 1.25rem;
-}
-
-/* ---- Tablets and phones ---- */
-
-@media (max-width: 62rem) {
-    html[data-theme] {
-        scroll-padding-top: 7rem;
-    }
-
+@media (max-width: 64rem) {
     .layout {
         width: min(52rem, 100% - 2rem);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .layout {
-        display: block;
-        padding-top: 0;
-    }
-
-    /* The panel comes apart: progress stays at the top of the window, and the
-       step list drops down from it. */
     .rail {
-        display: contents;
-    }
-
-    .progress {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin-bottom: 1rem;
-        padding: 0.6rem 0 0.8rem;
-        border: 0;
-    }
-
-    .progress::before {
-        content: "";
-        position: absolute;
-        inset: 0 calc(50% - 50vw);
-        z-index: -1;
-        border-bottom: 1px solid var(--line);
-        background: var(--panel);
-    }
-
-    .progress-row {
-        flex-wrap: nowrap;
-        gap: 1rem;
-    }
-
-    .map-button {
-        display: inline-flex;
-    }
-
-    .map {
-        display: none;
-        position: fixed;
-        inset: calc(var(--strip-end, 6.4rem) + 0.4rem) 1rem auto;
-        z-index: 18;
-        max-height: calc(100vh - var(--strip-end, 6.4rem) - 1.4rem);
-        max-height: calc(100dvh - var(--strip-end, 6.4rem) - 1.4rem);
-        border: 1px solid var(--line-strong);
-        border-radius: 20px;
-        background: var(--panel);
-        box-shadow: var(--shadow);
-    }
-
-    .map-open .map {
-        display: block;
-    }
-
-    .map a {
-        padding-block: 0.7rem;
-    }
-
-    .map a::before {
-        top: 1.08rem;
+        position: static;
+        max-height: none;
+        order: 1;
     }
 }
 
 @media (max-width: 40rem) {
     .layout {
         width: calc(100% - 1.25rem);
-    }
-
-    .progress {
-        margin-bottom: 0.7rem;
-        padding-inline: 0.2rem;
-    }
-
-    .progress-row {
-        gap: 0.75rem;
-    }
-
-    .progress-text {
-        min-width: 0;
-        font-size: 1rem;
-    }
-
-    .console-chip {
-        min-width: min-content;
-        flex: 1 1 0;
-        justify-content: flex-end;
-        font-size: 0.9rem;
-        line-height: 1.2;
-        text-align: right;
-    }
-
-    .map-button {
-        flex: none;
     }
 
     .step {
@@ -1877,7 +1314,7 @@ details.help > summary::before {
         height: 1.8rem;
     }
 
-    .not-started #console > :is(h1, .lead, h2) {
+    .start > :is(h1, .lead, h2) {
         padding-inline: 0.3rem;
     }
 
@@ -1913,7 +1350,6 @@ details.help > summary::before {
         border-radius: 20px;
     }
 
-    .answers,
     .compare,
     .next-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1930,19 +1366,8 @@ details.help > summary::before {
         height: 1.6rem;
     }
 
-    .note h2 {
+    .note :is(h2, h3) {
         padding-left: 2.1rem;
-    }
-
-    .segments legend {
-        float: none;
-        flex-basis: 100%;
-        margin-bottom: 0.35rem;
-    }
-
-    .segments button {
-        flex: 1;
-        padding-inline: 0.5rem;
     }
 
     .download .button,
@@ -1955,54 +1380,25 @@ details.help > summary::before {
         column-gap: 0.4rem;
     }
 
-    /* Pictures and boxes use the whole width, not the space beside the tick. */
     .tasks > li > :is(figure, .tree, table) {
         grid-column: 1 / -1;
-    }
-
-    .tasks > li > .tick {
-        grid-row: 1 / span 2;
     }
 
     .rounds {
         padding: 0.8rem;
     }
 
-    .round-tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    :is(details.help, details.term, .thanks) > :not(summary) {
-        margin-inline: 1rem;
-    }
-
-    .pager {
-        bottom: max(0.4rem, env(safe-area-inset-bottom));
-        gap: 0.5rem;
+    .values > div {
         padding: 0.5rem;
-        border-radius: 20px;
+        gap: 0.4rem;
     }
 
-    .pager-count {
-        display: none;
+    .pager .button {
+        width: 100%;
     }
 
-    #nextButton {
-        flex: 1;
-        padding-inline: 0.8rem;
-        font-size: 1rem;
-    }
-}
-
-@media (max-height: 24rem) {
-    /* Two sticky bars can leave no room to read at high zoom. */
-    html[data-theme] {
-        scroll-padding-bottom: 0;
-    }
-
-    .pager {
-        position: relative;
-        bottom: auto;
+    details.help > :not(summary) {
+        margin-inline: 1rem;
     }
 }
 
@@ -2025,27 +1421,13 @@ details.help > summary::before {
     }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .progress-bar > span > span {
-        transition: width 0.3s ease;
+@media (scripting: none) {
+    .screen img {
+        cursor: auto;
     }
 
-    .console-card {
-        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .console-card:hover {
-        transform: translateY(-4px);
-    }
-
-    .is-ready > .step:not([hidden]) {
-        animation: step-in 0.28s ease-out;
-    }
-
-    @keyframes step-in {
-        from {
-            opacity: 0;
-            transform: translateY(10px);
-        }
+    body .site-menu-button,
+    body #motionToggle {
+        display: none;
     }
 }

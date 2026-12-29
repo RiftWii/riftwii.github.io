@@ -1,0 +1,256 @@
+/* SPDX-FileCopyrightText: 2026 RiftWii contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.title-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.riftwii {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    isolation: isolate;
+    z-index: 10;
+    margin: 0;
+    font-size: clamp(3rem, 8vw, 8rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    --orbit-opacity: 0.92;
+    --orbit-thickness: 6;
+    --orbit-rotation: 12deg;
+    --orbit-scale: 1.38;
+}
+
+.rift-letter {
+    position: relative;
+    display: inline-block;
+    z-index: 3;
+    animation: textWave 4s ease-in-out infinite;
+}
+
+.letter-face {
+    position: relative;
+    display: inline-block;
+    z-index: 3;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.letter-glow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.left-group .letter-face {
+    background-image: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f8fdff 28%,
+        #e8faff 56%,
+        #caefff 76%,
+        #a2e5ff 100%
+    );
+}
+
+.left-group .letter-glow {
+    color: #79e5ff;
+    text-shadow:
+        0 0 7px rgba(121, 229, 255, 0.60),
+        0 0 15px rgba(67, 215, 255, 0.34),
+        0 0 28px rgba(67, 215, 255, 0.16);
+}
+
+.right-group .letter-face {
+    background-image: linear-gradient(
+        180deg,
+        #83e9ff 0%,
+        #70dcff 22%,
+        #63ceff 45%,
+        #63c0ff 68%,
+        #73b2ff 100%
+    );
+}
+
+.right-group .letter-glow {
+    color: #b35cff;
+    text-shadow:
+        0 0 7px rgba(179, 92, 255, 0.58),
+        0 0 15px rgba(159, 74, 255, 0.34),
+        0 0 28px rgba(139, 61, 255, 0.16);
+}
+
+.rift-divider {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.34em;
+    height: 1.32em;
+    margin: 0 -0.02em;
+    z-index: 4;
+    transform: translateY(0.03em);
+}
+
+.rift-image {
+    position: relative;
+    z-index: 3;
+    width: 250%;
+    height: 250%;
+    object-fit: contain;
+    image-rendering: auto;
+    animation: riftPulse 3.1s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+}
+
+.rift-embers {
+    position: absolute;
+    inset: -10% -40%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ember {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.85),
+        0 0 14px rgba(255, 255, 255, 0.35);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: emberFloat var(--dur) ease-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes emberFloat {
+    0% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x0)), calc(-50% + var(--y0))) scale(0.4);
+    }
+
+    10% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x1)), calc(-50% + var(--y1))) scale(0.12);
+    }
+}
+
+@keyframes riftPulse {
+    0%, 100% {
+        transform: scaleY(0.985) scaleX(0.985);
+        filter:
+            drop-shadow(0 0 4px rgba(255, 255, 255, 0.82))
+            drop-shadow(0 0 10px rgba(180, 235, 255, 0.46))
+            drop-shadow(0 0 20px rgba(180, 235, 255, 0.22));
+    }
+
+    50% {
+        transform: scaleY(1.03) scaleX(1.02);
+        filter:
+            drop-shadow(0 0 7px rgba(255, 255, 255, 0.98))
+            drop-shadow(0 0 16px rgba(180, 235, 255, 0.68))
+            drop-shadow(0 0 28px rgba(180, 235, 255, 0.34));
+    }
+}
+
+.rift-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 170%;
+    height: 132%;
+    z-index: 0;
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--orbit-rotation))
+        scale(var(--orbit-scale));
+    overflow: visible;
+    pointer-events: none;
+}
+
+.orbit-trace {
+    fill: none;
+    stroke-width: var(--orbit-thickness);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.orbit-blue-trace {
+    stroke: url("#blueGradient");
+    filter: url("#blueOrbitGlow");
+    animation: orbitBreatheBlue 4s ease-in-out infinite;
+}
+
+.orbit-purple-trace {
+    stroke: url("#purpleGradient");
+    filter: url("#purpleOrbitGlow");
+    animation: orbitBreathePurple 4.8s ease-in-out infinite;
+}
+
+@keyframes orbitBreatheBlue {
+    0%, 100% {
+        opacity: calc(var(--orbit-opacity) * 0.55);
+    }
+
+    50% {
+        opacity: var(--orbit-opacity);
+    }
+}
+
+@keyframes orbitBreathePurple {
+    0%, 100% {
+        opacity: calc(var(--orbit-opacity) * 0.48);
+    }
+
+    50% {
+        opacity: calc(var(--orbit-opacity) * 0.94);
+    }
+}
+
+@keyframes textWave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+body.reduced-motion .orbit-trace,
+body.reduced-motion .orbit-blue-trace,
+body.reduced-motion .orbit-purple-trace {
+    animation: none !important;
+}
+
+body.reduced-motion .rift-letter {
+    animation: none !important;
+    transform: none !important;
+}
+
+body.reduced-motion .rift-image {
+    animation: none !important;
+    transform: none !important;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.82)) drop-shadow(0 0 12px rgba(180, 235, 255, 0.42));
+}
+
+body.reduced-motion .rift-embers,
+body.reduced-motion .ember {
+    display: none !important;
+}

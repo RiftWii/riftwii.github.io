@@ -29,16 +29,10 @@ html.lightbox-open {
     align-items: center;
     justify-content: center;
     background: rgba(2, 4, 20, 0.88);
-    opacity: 0;
-    transition: opacity 0.18s ease;
 }
 
 .lightbox[hidden] {
     display: none;
-}
-
-.lightbox.lightbox-visible {
-    opacity: 1;
 }
 
 .lightbox-stage {
@@ -48,12 +42,6 @@ html.lightbox-open {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    transform: scale(0.96);
-    transition: transform 0.18s ease;
-}
-
-.lightbox.lightbox-visible .lightbox-stage {
-    transform: none;
 }
 
 .lightbox-image {
@@ -153,13 +141,5 @@ html.lightbox-open {
         top: auto;
         bottom: max(16px, env(safe-area-inset-bottom));
         margin-top: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .lightbox,
-    .lightbox-stage {
-        transition: none;
-        transform: none;
     }
 }

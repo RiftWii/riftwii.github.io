@@ -1,0 +1,260 @@
+/* SPDX-FileCopyrightText: 2026 RiftWii contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The Rooms page (rooms.html). It reuses the panels and the navigation bar;
+   these rules are the stats line, the game filter and the room cards. */
+.rooms-page [hidden] {
+    display: none;
+}
+
+.rooms-page .content-box h3 {
+    margin: 0 0 8px;
+    font-size: 1.14rem;
+    color: #f6fbff;
+    overflow-wrap: anywhere;
+}
+
+.rooms-page .content-box a {
+    color: #9aeaff;
+    text-underline-offset: 4px;
+}
+
+.rooms-page .room-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.room-modes article {
+    min-width: 0;
+    scroll-margin-top: 16px;
+}
+
+.room-modes #riftplay {
+    background: #0b2143;
+    border-color: #367896;
+}
+
+.room-modes #riftplay h2 {
+    color: #8feaff;
+}
+
+.room-modes #lan h2 {
+    color: #ffdd93;
+}
+
+.rooms-page .room-modes h3 {
+    margin-top: 18px;
+}
+
+.rooms-page .room-modes p {
+    color: #d9e8ff;
+    line-height: 1.55;
+}
+
+.room-modes strong,
+.rooms-note strong {
+    color: white;
+}
+
+.room-modes p + p,
+.rooms-page .rooms-note {
+    margin-top: 12px;
+}
+
+.room-modes details {
+    margin-top: 16px;
+    border-top: 1px solid #395579;
+}
+
+.room-modes summary {
+    padding: 14px 0 6px;
+    cursor: pointer;
+    color: #bdeeff;
+}
+
+.room-modes details a,
+.room-join {
+    display: inline-block;
+    padding: 12px 0;
+}
+
+.room-modes details p a {
+    display: inline;
+    padding: 0;
+}
+
+.rooms-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.rooms-page .rooms-heading h2 {
+    margin: 0;
+}
+
+.rooms-page .rooms-stats {
+    color: #edf6ff;
+    font-size: 1.05rem;
+}
+
+.rooms-page .rooms-filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.rooms-page .rooms-filter label {
+    color: #d4e5ff;
+}
+
+.rooms-page .rooms-input {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 380px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #57769a;
+    border-radius: 10px;
+    background: #071530;
+    color: #eafdff;
+    font-size: 1rem;
+}
+
+.rooms-input::placeholder {
+    color: #c1d6f6;
+}
+
+.rooms-page #roomsClear {
+    background: transparent;
+    color: #9aeaff;
+    border: none;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+    .rooms-page .room-modes {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rooms-page .rooms-input:focus-visible,
+.rooms-page .room-copy:focus-visible {
+    outline: 2px solid #8feaff;
+    outline-offset: 2px;
+}
+
+.rooms-page .rooms-status {
+    margin-top: 16px;
+    color: rgba(190, 206, 245, 0.85);
+}
+
+.rooms-page .rooms-error {
+    padding: 10px 14px;
+    border: 1px solid rgba(230, 184, 64, 0.55);
+    border-radius: 12px;
+    background: rgba(210, 153, 34, 0.18);
+    color: #ffe3a3;
+}
+
+.rooms-page .rooms-updated {
+    margin-top: 4px;
+    font-size: 0.88rem;
+    color: #b6cae7;
+}
+
+.rooms-page .room-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.rooms-page .room-card {
+    min-width: 0;
+    padding: 14px 16px 16px;
+}
+
+.rooms-page .room-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    color: rgba(190, 206, 245, 0.85);
+}
+
+.rooms-page .room-id {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: rgba(190, 206, 245, 0.7);
+}
+
+.rooms-page .room-pill {
+    padding: 2px 10px;
+    border: 1px solid rgba(98, 217, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(59, 211, 255, 0.14);
+    color: #d6f6ff;
+    font-size: 0.78rem;
+}
+
+.rooms-page .room-pill-lan {
+    border-color: #a38347;
+    background: #342b26;
+    color: #ffdd93;
+}
+
+.rooms-page .room-code-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 12px;
+}
+
+.rooms-page .room-code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    letter-spacing: 0.06em;
+    color: #f6fbff;
+    text-shadow: 0 0 14px rgba(88, 221, 255, 0.35);
+    user-select: all;
+}
+
+.rooms-page #roomsRefresh,
+.rooms-page .room-copy {
+    min-width: 76px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid rgba(126, 229, 255, 0.45);
+    border-radius: 12px;
+    background: rgba(59, 211, 255, 0.16);
+    color: #eafdff;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.rooms-page #roomsRefresh {
+    min-width: 112px;
+}
+
+.rooms-page #roomsRefresh[aria-disabled="true"] {
+    cursor: progress;
+}
+
+.rooms-page #roomsRefresh:is(:hover, :focus-visible),
+.rooms-page .room-copy:is(:hover, :focus-visible) {
+    background: rgba(59, 211, 255, 0.3);
+}

@@ -193,8 +193,6 @@
         overlay.hidden = false;
         show(index);
         lockScroll();
-        // The class is added a frame later so the fade starts from hidden.
-        window.requestAnimationFrame(() => overlay.classList.add("lightbox-visible"));
         closeButton.focus();
     }
 
@@ -202,7 +200,6 @@
         if (!isOpen()) {
             return;
         }
-        overlay.classList.remove("lightbox-visible");
         overlay.hidden = true;
         shownImage.removeAttribute("src");
         unlockScroll();

@@ -3,68 +3,31 @@
 
 # RiftWii website
 
-The GitHub Pages website is currently kept in the `site/` directory.
+GitHub Pages serves the files in this directory directly. There is no build step.
 
 ## Preview locally
 
-The website can be previewed locally before publishing.
+Run `python -m http.server -d site 8000` from the repository root and open [the preview](http://localhost:8000/). Press Ctrl+C to stop it. Run `python scripts/check_site.py site` to check local links and guide review flags.
 
-### Windows
+## Pages
 
-From the repository root, run:
+The home page links to `features.html`, `tutorials.html` and `credits.html`. Keep the old section redirects in `index.html` working. The feature list comes from `features.md` and the credits come from `credits.md`.
 
-```text
-open-site.bat
-```
+The guide starts at `guide/index.html`. Each part is a plain HTML page with links to the other parts. Keep the console warnings, source dates, step IDs and Draft notes intact. See the [guide review instructions](../README.md#the-wii-hacking-guide).
 
-This starts the local web server and opens the website in your browser.
+Copy header and footer edits to every page, including guide and tutorial pages. When changing a CSS or JavaScript file, update its `?v=` on every page that loads it.
 
-### Python
+## Styles and scripts
 
-From the repository root, run:
-
-```text
-python serve.py
-```
-
-Then open the local address shown in the terminal, usually:
-
-```text
-http://localhost:8000
-```
-
-If port `8000` is already being used by another local server, stop the old server or change the port in `serve.py`.
-
-To stop the local server, return to the terminal and press:
-
-```text
-Ctrl + C
-```
+- `css/header.css` and `java/header.js` handle the bar, footer, sky and motion settings. `java/pages.js` prepares the next page and shares the latest release. Keep it in the head and keep `#pageEnd` last in the body.
+- `css/style.css` holds common styles for the top-level pages. `css/home.css` also styles Features, Tutorials and Credits. The animated title uses `css/logo.css` and `java/home.js`.
+- `java/features.js`, `java/tutorial-list.js` and `java/credits.js` load the three lists. The last two have matching stylesheets. `css/tutorials.css` styles the individual tutorials.
+- Themes, Apps, Compatibility and Rooms share `css/catalogue.css`. Apps and Rooms have extra stylesheets. Their scripts use the page names. `java/script.js` contains shared list helpers. Themes, Apps and Compatibility read data under `/themes/`, `/apps/` and `/compatibility/`. RiftPlay tests use `riftplay.json`.
+- `css/guide.css` and `java/guide.js` belong to the guide. `css/lightbox.css` and `java/lightbox.js` handle full-screen pictures. Shared pictures and fonts are in `resources/`. The guide and tutorials also have their own pictures.
+- `download.html`, `css/download.css` and `java/download.js` show the latest release through the section before “What to test.” A new visit starts a three-second countdown once the page is visible. A reload or return visit through browser history leaves the manual link available. Without JavaScript the link opens GitHub.
 
 ## Tutorials
 
-The tutorial list is controlled by:
-
-```text
-tutorials.json
-```
-
-To add a new tutorial:
-
-1. Add the tutorial `.html` file to the `tutorials/` folder.
-2. Add the tutorial filename to `tutorials.json`.
-
-For example:
-
-```json
-[
-    "getting-started.html",
-    "installing-mods.html",
-    "send-a-problem-report.html",
-    "my-new-tutorial.html"
-]
-```
-
-`tutorials.json` is the normal source used to build the tutorial list on the website.
-
-If `tutorials.json` cannot be loaded, the site may use its built-in fallback tutorial list instead.
+1. Add the tutorial HTML file to `tutorials/`.
+2. Add its filename to `tutorials.json` and the fallback list `TUTORIAL_FALLBACK_FILES` in `java/tutorial-list.js`.
+3. Check the list and search on `tutorials.html`.

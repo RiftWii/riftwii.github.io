@@ -1,0 +1,304 @@
+<!-- SPDX-FileCopyrightText: 2026 RiftWii contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="java/pages.js?v=20261229-4"></script>
+    <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - RiftWii</title>
+    <meta name="description" content="What RiftWii can do: online play with RiftPlay, mods, cheats, saves, themes and more.">
+    <link rel="stylesheet" href="css/lightbox.css?v=20261229-4">
+    <link rel="stylesheet" href="css/style.css?v=20261229-4">
+    <link rel="stylesheet" href="css/home.css?v=20261229-3">
+    <link rel="stylesheet" href="css/header.css?v=20261229-4">
+
+    <meta property="og:title" content="Features - RiftWii">
+    <meta
+        property="og:description"
+        content="What RiftWii can do: online play with RiftPlay, mods, cheats, saves, themes and more."
+    >
+    <meta property="og:type" content="website">
+    <meta
+        property="og:image"
+        content="https://riftwii.com/resources/img/home/social.png"
+    >
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Features - RiftWii">
+    <meta
+        name="twitter:description"
+        content="What RiftWii can do: online play with RiftPlay, mods, cheats, saves, themes and more."
+    >
+    <meta
+        name="twitter:image"
+        content="https://riftwii.com/resources/img/home/social.png"
+    >
+    <link
+        rel="icon"
+        type="image/png"
+        href="https://riftwii.com/resources/img/servericon.png"
+    >
+</head>
+<body class="loaded">
+    <div class="background">
+        <div class="haze-main"></div>
+        <div class="mist haze-1"></div>
+        <div class="mist haze-2"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header-bar">
+            <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+            <nav class="site-nav" id="siteMenu" aria-label="Main menu">
+                <div role="group" aria-labelledby="menuHome">
+                    <span class="site-nav-heading" id="menuHome">RiftWii</span>
+                    <a class="only-in-menu" href="index.html">Home</a>
+                    <a class="only-in-menu" href="download.html">Download</a>
+                    <a href="features.html" aria-current="page">Features</a>
+                    <a href="tutorials.html">Tutorials</a>
+                    <a class="only-in-menu" href="index.html#socials">Community</a>
+                    <a class="only-in-menu" href="credits.html">Credits</a>
+                </div>
+                <div role="group" aria-labelledby="menuPages">
+                    <span class="site-nav-heading" id="menuPages">Pages</span>
+                    <a href="guide/">Wii Hacking Guide</a>
+                    <a href="themes.html">Themes</a>
+                    <a href="apps.html">Apps</a>
+                    <a href="compatibility.html">Compatibility</a>
+                    <a href="rooms.html">Rooms</a>
+                </div>
+            </nav>
+            <a class="site-download" href="download.html">Download</a>
+            <button class="site-tool site-menu-button" id="siteMenuButton" type="button" aria-expanded="false" aria-controls="siteMenu"><i aria-hidden="true"></i>Menu</button>
+        </div>
+    </header>
+
+    <main class="page-content info-page">
+        <section class="page-section" id="features">
+            <div class="content-shell">
+                <article class="content-box section-box" id="riftplay">
+                    <h1 class="box-kicker">FEATURES</h1>
+                    <h2>RiftPlay</h2>
+                    <p class="play-lead">Play Wii and GameCube games with friends online, even if the game only has local multiplayer.</p>
+                    <p>Up to four consoles can play together, and friends can watch. Each Wii or Wii U in Wii mode runs its own copy of the game. RiftPlay shares controller inputs, including Wii Remote motion, the pointer and MotionPlus.</p>
+
+                    <div class="play-tour">
+                        <div class="play-steps" role="group" aria-label="Show a RiftPlay screenshot">
+                            <button type="button" aria-pressed="false" aria-controls="playHost">
+                                <strong>Host</strong>
+                                <span>Open the game’s RiftPlay tile, choose Host a room and share the code.</span>
+                            </button>
+                            <button type="button" aria-pressed="false" aria-controls="playJoin">
+                                <strong>Join</strong>
+                                <span>Choose Join a room, then Room code. Rooms on your home network appear automatically.</span>
+                            </button>
+                            <button type="button" aria-pressed="true" aria-controls="playRoom">
+                                <strong>Play</strong>
+                                <span>Check the controller assignments. When everyone is ready, the host chooses Start game.</span>
+                            </button>
+                            <button type="button" aria-pressed="false" aria-controls="playWatch">
+                                <strong>Watch</strong>
+                                <span>If the host allows watchers, choose Watch to follow the game without taking a player slot.</span>
+                            </button>
+                        </div>
+                        <div class="grid-image play-screens" aria-live="polite">
+                            <figure id="playHost" hidden>
+                                <img src="resources/img/home/riftplay-host.png" width="854" height="480" loading="lazy" alt="The host’s RiftPlay room and its code">
+                                <figcaption>Send the code shown on your Wii to your friends.</figcaption>
+                            </figure>
+                            <figure id="playJoin" hidden>
+                                <img src="resources/img/home/riftplay-type-code.png" width="854" height="480" loading="lazy" alt="Entering a RiftPlay room code">
+                                <figcaption>Enter the host’s code on your own console.</figcaption>
+                            </figure>
+                            <figure id="playRoom">
+                                <img src="resources/img/home/riftplay-room.png" width="854" height="480" loading="lazy" alt="Four players on two Wiis in a Newer Super Mario Bros. Wii room">
+                                <figcaption>Four players on two Wiis, with two controllers in each home.</figcaption>
+                            </figure>
+                            <figure id="playWatch" hidden>
+                                <img src="resources/img/home/riftplay-watch.png" width="854" height="480" loading="lazy" alt="Watching a RiftPlay room">
+                                <figcaption>Friends can join the room as spectators.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <h3>Before you play</h3>
+                    <p>Everyone needs the same RiftWii version, game region, disc revision, mods and options. Update to <strong>2612-1489 or newer</strong> on every console to avoid a hosting bug in older versions. The room tells you what differs.</p>
+                    <p>Try <strong>Wii Sports</strong>, <strong>New Super Mario Bros. Wii</strong> or <strong>Mario Party 6</strong>. The team tested these on real consoles. Mario Kart Wii, Brawl and Melee use other online options and aren’t available in RiftPlay.</p>
+                    <details class="play-help">
+                        <summary>Controllers, saves and connection tips</summary>
+                        <p>For Wii games, use <strong>Options → Controllers act as</strong> to make a GameCube, USB or Classic Controller act like the Wii Remote the game expects. For GameCube games, use GameCube controls.</p>
+                        <p>Guests normally play on a copy of the host’s save and can keep or delete it afterward. In Wii rooms the host can choose <strong>Saves → Fresh</strong>. A mod pack that manages its own saves uses each console’s local save.</p>
+                        <p>The host can set <strong>Button delay</strong> to Short for quicker controls or Long for a smoother game over distance. If a room code fails, check the host’s <strong>Set up internet play</strong> option.</p>
+                        <p>If you see “Not in step,” the consoles are showing different gameplay. <a href="tutorials/send-a-problem-report.html">Send a problem report</a> from each console.</p>
+                    </details>
+                    <div class="play-links">
+                        <a href="compatibility.html#riftplay">See tested RiftPlay games</a>
+                        <a href="tutorials/updating-riftwii.html">Update RiftWii</a>
+                    </div>
+                </article>
+
+                <article class="content-box section-box feature-browser">
+                    <h2>Explore RiftWii</h2>
+                    <div class="feature-tools">
+                        <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/GUIDE.md">Full player guide</a>
+                        <button id="featuresToggle" aria-controls="featuresGrid" class="features-toggle" type="button" hidden>Expand all</button>
+                    </div>
+                    <div id="featuresGrid" class="features-grid">
+                        <div class="features-status">Loading features…</div>
+                    </div>
+                    <div class="play-links">
+                        <a href="rooms.html">Public GameCube rooms</a>
+                        <a href="compatibility.html">Game compatibility reports</a>
+                        <a href="tutorials.html">Setup tutorials</a>
+                    </div>
+                    <h3>Inside the menu</h3>
+                    <div class="grid-image">
+                        <img src="resources/img/home/covers3d.webp" width="854" height="480" loading="lazy" alt="Your games as 3D cases on a turning wheel">
+                        <img src="resources/img/home/box-inspect-disc.png" width="875" height="480" loading="lazy" alt="A 3D game case with the disc removed">
+                        <img src="resources/img/home/shelf.webp" width="854" height="480" loading="lazy" alt="The Bookshelf theme: game boxes on a wooden shelf">
+                        <img src="resources/img/home/channels.webp" width="854" height="480" loading="lazy" alt="Your games as channels, each with its own animated icon">
+                        <img src="resources/img/home/channel-banner.webp" width="854" height="480" loading="lazy" alt="A game's start screen with its banner, Settings and Start">
+                        <img src="resources/img/home/mods.webp" width="854" height="480" loading="lazy" alt="A game's mods with their options">
+                        <img src="resources/img/home/cheats.webp" width="854" height="480" loading="lazy" alt="A game's cheats, ready to switch on">
+                        <img src="resources/img/home/midnight.webp" width="854" height="480" loading="lazy" alt="Home in the Midnight theme">
+                        <img src="resources/img/home/homemenu.webp" width="854" height="480" loading="lazy" alt="The HOME Menu">
+                    </div>
+                </article>
+
+            </div>
+        </section>
+        <section class="page-section" id="guide">
+            <div class="content-shell">
+                <article class="content-box section-box side-box side-flip">
+                    <div class="side-text">
+                        <span class="box-kicker">WII HACKING GUIDE</span>
+                        <h2>Never modded your Wii? Start here</h2>
+                        <p>Go from an untouched Wii to playing games in RiftWii, one small step at a time. Pick your console and follow the pictures.</p>
+                        <a class="download-button hero-primary" href="guide/">Open the guide</a>
+                    </div>
+                    <div class="side-picture">
+                        <img src="resources/img/home/guide.webp" width="854" height="480" loading="lazy" alt="The Wii Hacking Guide asking which console you have: Wii, Wii Family Edition, Wii U or Wii mini">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="themes">
+            <div class="content-shell">
+                <article class="content-box section-box side-box">
+                    <div class="side-text">
+                        <span class="box-kicker">THEMES</span>
+                        <h2>Choose a menu theme</h2>
+                        <p>Change the colors, pictures and music, or turn Home into a bookshelf. Get more themes inside RiftWii, or build one with the theme kit.</p>
+                        <a class="download-button" href="themes.html">Browse themes</a>
+                    </div>
+                    <div class="side-picture">
+                        <img src="resources/img/home/themes.webp" width="854" height="480" loading="lazy" alt="Four RiftWii themes side by side">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="apps">
+            <div class="content-shell">
+                <article class="content-box section-box side-box side-flip">
+                    <div class="side-text">
+                        <span class="box-kicker">APPS</span>
+                        <h2>Homebrew without a computer</h2>
+                        <p>The Rift Store installs and updates games, emulators and tools right on your Wii. Browse the same list here first.</p>
+                        <a class="download-button" href="apps.html">Browse apps</a>
+                    </div>
+                    <div class="side-picture">
+                        <img src="resources/img/home/store.webp" width="854" height="480" loading="lazy" alt="The Rift Store with its app categories">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="compatibility">
+            <div class="content-shell">
+                <article class="content-box section-box side-box">
+                    <div class="side-text">
+                        <span class="box-kicker">COMPATIBILITY</span>
+                        <h2>Will my game run?</h2>
+                        <p>Compare regular play on real hardware and Dolphin, or check whether a game stays in sync with RiftPlay.</p>
+                        <a class="download-button" href="compatibility.html">Regular play</a>
+                        <a class="download-button" href="compatibility.html#riftplay">RiftPlay tests</a>
+                    </div>
+                    <div class="side-picture">
+                        <img src="resources/img/home/game.webp" width="854" height="480" loading="lazy" alt="A game's page with Play, Mods, Cheats, Saves and Options">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="rooms">
+            <div class="content-shell">
+                <article class="content-box section-box side-box side-flip">
+                    <div class="side-text">
+                        <span class="box-kicker">ROOMS</span>
+                        <h2>Find a room to play in</h2>
+                        <p>Join a friend's RiftPlay room with a code, or see which public GameCube LAN rooms are open right now.</p>
+                        <a class="download-button" href="rooms.html">Browse rooms</a>
+                    </div>
+                    <div class="side-picture">
+                        <img src="resources/img/home/riftplay-type-code.png" width="854" height="480" loading="lazy" alt="Entering a RiftPlay room code">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-links">
+                <div class="site-footer-about">
+                    <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
+                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                </div>
+                <nav aria-labelledby="footerRiftWii">
+                    <h2 id="footerRiftWii">RiftWii</h2>
+                    <ul>
+                        <li><a href="download.html">Download</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="tutorials.html">Tutorials</a></li>
+                        <li><a href="credits.html">Credits</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerPages">
+                    <h2 id="footerPages">Pages</h2>
+                    <ul>
+                        <li><a href="guide/">Wii Hacking Guide</a></li>
+                        <li><a href="themes.html">Themes</a></li>
+                        <li><a href="apps.html">Apps</a></li>
+                        <li><a href="compatibility.html">Compatibility</a></li>
+                        <li><a href="rooms.html">Rooms</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footerCommunity">
+                    <h2 id="footerCommunity">Community</h2>
+                    <ul>
+                        <li><a href="https://discord.gg/gGsTdjjQaK">Discord</a></li>
+                        <li><a href="https://github.com/KakarottoCake/Riftwii">GitHub</a></li>
+                        <li><a href="tutorials/send-a-problem-report.html">Report a problem</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="site-footer-end">
+                <span>Website by Ｄｉａ！♪～☆</span>
+                <span>RiftWii 2026 · Not affiliated with Nintendo</span>
+                <button class="site-tool" id="motionToggle" type="button" aria-pressed="false">Animations: On</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="java/header.js?v=20261229-1"></script>
+    <script src="java/script.js?v=20261229-4"></script>
+    <script src="java/features.js?v=20261229-4"></script>
+    <script src="java/lightbox.js?v=20261229-4"></script>
+    <i id="pageEnd" hidden></i>
+</body>
+</html>
