@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // The Apps page: fills the app list from apps.json. The list is published by
-// the RiftWii/apps repository, which GitHub serves under this same address, at
-// /apps/, and is the same list the Rift Store inside RiftWii installs from.
+// the RiftWii/store repository, which GitHub serves under this same address, at
+// /store/, and is the same list the Rift Store inside RiftWii installs from.
 // Every value from the file goes in with textContent or a checked URL, never
 // as HTML. #<id> in the address opens that app's page.
 (function () {
@@ -26,7 +26,7 @@
 
     // Fetched from this origin, like the themes and compatibility lists: the
     // old riftwii.github.io address only redirects here without a CORS header.
-    const appsJsonUrl = "/apps/apps.json";
+    const appsJsonUrl = "/store/apps.json";
     const pageAnchors = ["top", "apps", "install"];
 
     const CATEGORIES = {
