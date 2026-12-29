@@ -1,83 +1,9 @@
 Pictures in this folder
 =======================
 
-Console screenshots
--------------------
-Resized and cropped copies of screenshots from the Wii Hacks Guide
-(https://github.com/hacks-guide/Guide_Wii, commit a79d4a6d), under the MIT
-License below:
+RiftWii's own, from this site's Getting started tutorial:
 
-  open-options, data-management, channels, sd-card-tab, contentbomb-tiles,
-  run-contentbomb, hackmii-*, hbc-empty, hbc-priiloader, hbc-bootmii,
-  hbc-nanddumper, nand-start, nand-done, priiloader-*, d2x-248, d2x-249,
-  d2x-250, d2x-251, d2x-done, menu-version, nusget-*, protect-apps,
-  u-boot, u-d2x-*, u-environment, u-exploit, u-hbc, u-menu, u-nand-files,
-  u-nusget, u-wads, u-warning, u-wii-menu, mini-* (all of them)
+  hbc-riftwii, channel-installer
 
-In nand-start the console's model, ID and serial number were blanked out.
-
-  Copyright (c) 2017-2023 RiiConnect24
-  Copyright (c) 2023-2026 Nintendo Homebrew
-
-  Permission is hereby granted, free of charge, to any person obtaining a copy
-  of this software and associated documentation files (the "Software"), to deal
-  in the Software without restriction, including without limitation the rights
-  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-  copies of the Software, and to permit persons to whom the Software is
-  furnished to do so, subject to the following conditions:
-
-  The above copyright notice and this permission notice shall be included in
-  all copies or substantial portions of the Software.
-
-  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-  SOFTWARE.
-
-RiftWii's own
--------------
-  d2x-welcome       the d2x cIOS installer running in Dolphin
-  hbc-riftwii       from this site's Getting started tutorial
-  channel-installer from this site's Getting started tutorial
-
-Console photos, from Wikimedia Commons
---------------------------------------
-By Evan-Amos, public domain, resized (sd-slot also cropped):
-  console-wii       https://commons.wikimedia.org/wiki/File:Wii-Console.png
-  console-mini      https://commons.wikimedia.org/wiki/File:Wii-Mini-Console-Set-H.jpg
-  console-wiiu      https://commons.wikimedia.org/wiki/File:Nintendo-Wii-U-Console-FL.jpg
-  gamecube-ports    https://commons.wikimedia.org/wiki/File:Wii-gamecube-compatibility.jpg
-  sd-slot           https://commons.wikimedia.org/wiki/File:Wii-Console-SD-Card.jpg
-
-By Supersonic 101, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/),
-unchanged:
-  console-family    https://commons.wikimedia.org/wiki/File:WiiFamilyEdition.svg
-
-The Wii Menu, the consoles and their names belong to Nintendo. The Homebrew
-Channel, BootMii and the HackMii Installer belong to Team Twiizers. They are
-shown here only to explain how to use them.
-
-Wii U Hacks Guide
------------------
-Resized and cropped copies of screenshots from the Wii U Hacks Guide
-(https://github.com/hacks-guide/Guide-WiiU, commit 6e3e89e), under the license
-below:
-
-  u-aroma, u-nand, u-payloads
-
-  Copyright (c) 2024, Nintendo Homebrew
-
-  Permission to use, copy, modify, and/or distribute this software for any
-  purpose with or without fee is hereby granted, provided that the above
-  copyright notice and this permission notice appear in all copies.
-
-  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+The Homebrew Channel belongs to Team Twiizers. It is shown here only to explain
+how to use it.

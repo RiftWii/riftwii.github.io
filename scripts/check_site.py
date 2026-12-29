@@ -9,7 +9,7 @@ Fails when a page links to a file inside the site that does not exist, when a
 file is larger than 5 MB, or when a file's type is not one the site serves.
 Links to other sites, mailto: and in-page anchors are not followed.
 
-It also warns, without failing, about each step of the Wii Hacking Guide that
+It also warns, without failing, about each step of the setup guide that
 changes the reader's console and that no person has checked. Such a step has a
 data-review attribute: "pending", or the reviewer and the day,
 "Name, YYYY-MM-DD".
