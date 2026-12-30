@@ -31,7 +31,7 @@
             const file = releaseZip(release);
             if (!file) return;
             byId("riftwiiVersion").textContent = release.name || release.tag_name;
-            byId("riftwiiFile").textContent = "The newest version, straight from RiftWii's own page.";
+            byId("riftwiiFile").textContent = "This ZIP includes the app and its plugins.";
             byId("riftwiiDownload").textContent = "Download " + file.name;
             byId("riftwiiDownload").href = file.browser_download_url;
         } catch (error) {

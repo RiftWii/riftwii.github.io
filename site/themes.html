@@ -8,7 +8,7 @@
     <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Themes - RiftWii</title>
-    <meta name="description" content="Menu themes for RiftWii, the all-in-one Wii and GameCube gaming platform. Download one for your SD card, or make your own.">
+    <meta name="description" content="Preview RiftWii menu themes, install them on your SD card or submit a theme of your own.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261229-5">
     <link rel="stylesheet" href="css/style.css?v=20261229-5">
     <link rel="stylesheet" href="css/catalogue.css?v=20261229-5">
@@ -17,7 +17,7 @@
     <meta property="og:title" content="RiftWii Themes">
     <meta
         property="og:description"
-        content="Menu themes for RiftWii, the all-in-one Wii and GameCube gaming platform. Download one for your SD card, or make your own."
+        content="Preview RiftWii menu themes, install them on your SD card or submit a theme of your own."
     >
     <meta property="og:type" content="website">
     <meta
@@ -28,7 +28,7 @@
     <meta name="twitter:title" content="RiftWii Themes">
     <meta
         name="twitter:description"
-        content="Menu themes for RiftWii, the all-in-one Wii and GameCube gaming platform. Download one for your SD card, or make your own."
+        content="Preview RiftWii menu themes, install them on your SD card or submit a theme of your own."
     >
     <meta
         name="twitter:image"
@@ -80,7 +80,7 @@
             <div class="content-shell">
                 <article class="content-box intro-box section-box">
                     <h1>RiftWii themes</h1>
-                    <p>Preview community themes for your menu. Each one is checked before listing and free to download and share.</p>
+                    <p>All community themes are reviewed before publication. You can download and share them for free.</p>
                     <div class="themes-actions">
                         <a class="download-button" href="#themes">Browse themes</a>
                         <a class="download-button" href="#make">Make your own</a>
@@ -113,8 +113,8 @@
                     </div>
 
                     <p class="themes-note">
-                        Something wrong with a theme?
-                        <a href="https://github.com/RiftWii/themes/issues/new?template=takedown.md" target="_blank" rel="noopener noreferrer">Report it</a>.
+                        To request removal of a theme,
+                        <a href="https://github.com/RiftWii/themes/issues/new?template=takedown.md" target="_blank" rel="noopener noreferrer">open an issue</a>.
                     </p>
                 </article>
             </div>
@@ -123,23 +123,23 @@
         <section class="page-section" id="install">
             <div class="content-shell">
                 <article class="content-box section-box">
-                    <h2>Installing a theme</h2>
-                    <p>On your Wii, turn on <strong>Settings → Online → Downloads</strong>. Open <strong>Settings → Menu → Get more themes</strong> to install, update or remove a theme. Choose it under <strong>Menu → Theme</strong>.</p>
-                    <h3>Using a computer instead</h3>
-                    <p>Use the SD card that runs RiftWii.</p>
+                    <h2>Install a theme on your Wii</h2>
+                    <p>On your Wii, turn on <strong>Settings → Online → Downloads</strong>. Open <strong>Settings → Menu → Get more themes</strong> to install, update or remove a theme. Apply the theme under <strong>Menu → Theme</strong>.</p>
+                    <h3>Install from a computer</h3>
+                    <p>Insert your RiftWii SD card into your computer.</p>
 
                     <div class="theme-steps">
                         <div class="theme-step">
                             <h3>Download</h3>
-                            <p>Pick a theme above and download its zip.</p>
+                            <p>Download the theme’s ZIP file.</p>
                         </div>
                         <div class="theme-step">
                             <h3>Copy to the SD card</h3>
-                            <p>Unzip it into <code>sd:/riftwii/themes/</code>. The zip already holds the theme's folder, so you end up with <code>sd:/riftwii/themes/&lt;name&gt;/theme.ini</code>.</p>
+                            <p>Extract the ZIP to <code>sd:/riftwii/themes/</code>. Check that the settings file is at <code>sd:/riftwii/themes/&lt;name&gt;/theme.ini</code>.</p>
                         </div>
                         <div class="theme-step">
-                            <h3>Choose it</h3>
-                            <p>On the Wii, open RiftWii, go to <strong>Settings &gt; Menu &gt; Theme</strong> and step to the new theme. RiftWii offers to restart its menu to show it.</p>
+                            <h3>Apply the theme</h3>
+                            <p>In RiftWii, open <strong>Settings &gt; Menu &gt; Theme</strong> and select the new theme. Restart the menu when prompted.</p>
                         </div>
                     </div>
                 </article>
@@ -149,17 +149,17 @@
         <section class="page-section" id="make">
             <div class="content-shell">
                 <article class="content-box section-box">
-                    <h2>Make your own</h2>
+                    <h2>Create a theme</h2>
                     <p>
-                        A theme is a small folder: a <code>theme.ini</code> with its colors and shape, plus any pictures, music or sounds you want to replace. RiftWii's
+                        Set the colors and layout in <code>theme.ini</code>. Put any custom images, music and sounds in the same theme folder. The
                         <a href="https://github.com/KakarottoCake/Riftwii/blob/main/docs/THEMES.md" target="_blank" rel="noopener noreferrer">theme guide</a>
-                        lists every picture and its exact size, and its theme kit can paint the pictures in your colors.
+                        lists the image sizes and explains how to recolor artwork with the theme kit.
                     </p>
 
                     <div class="theme-steps">
                         <div class="theme-step">
-                            <h3>Build and try it</h3>
-                            <p>Put your folder in <code>sd:/riftwii/themes/</code> and test it on your Wii, or in Dolphin.</p>
+                            <h3>Test the theme</h3>
+                            <p>Put your folder in <code>sd:/riftwii/themes/</code> and test it on your Wii or in Dolphin.</p>
                         </div>
                         <div class="theme-step">
                             <h3>Add a LICENSE</h3>
@@ -167,18 +167,18 @@
                         </div>
                         <div class="theme-step">
                             <h3>Open a pull request</h3>
-                            <p>Add your folder under <code>themes/</code> in <a href="https://github.com/RiftWii/themes" target="_blank" rel="noopener noreferrer">RiftWii/themes</a>. The automatic check tells you straight away if anything needs fixing.</p>
+                            <p>Add your folder under <code>themes/</code> in <a href="https://github.com/RiftWii/themes" target="_blank" rel="noopener noreferrer">RiftWii/themes</a>. Check the test results on your pull request for errors.</p>
                         </div>
                     </div>
 
                     <div class="theme-rules" aria-label="The rules in short">
                         <div class="theme-rule">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                            <p>Only artwork, music and fonts you made yourself, or have permission to share.</p>
+                            <p>Only include artwork, music and fonts you made or have permission to share.</p>
                         </div>
                         <div class="theme-rule">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
-                            <p>No Nintendo material: no ripped Wii Menu music, sounds, icons or fonts.</p>
+                            <p>Leave out Nintendo material, including Wii Menu music, sounds, icons and fonts.</p>
                         </div>
                         <div class="theme-rule">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5zM8 7h6"/></svg>
@@ -195,7 +195,7 @@
             <div class="site-footer-links">
                 <div class="site-footer-about">
                     <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                    <p>An open-source Wii and GameCube game loader for Wii and Wii U.</p>
                 </div>
                 <nav aria-labelledby="footerRiftWii">
                     <h2 id="footerRiftWii">RiftWii</h2>
@@ -235,7 +235,7 @@
 
     <script src="java/header.js?v=20261229-5"></script>
     <script src="java/script.js?v=20261229-4"></script>
-    <script src="java/themes.js?v=20261229-4"></script>
+    <script src="java/themes.js?v=20261230-1"></script>
     <script src="java/lightbox.js?v=20261229-4"></script>
     <i id="pageEnd" hidden></i>
 </body>

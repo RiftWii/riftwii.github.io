@@ -190,7 +190,7 @@
         }
 
         if (!found.length) {
-            const empty = el("p", "compat-empty", "No app matches that. Try a different search or clear a filter.");
+            const empty = el("p", "compat-empty", "No matching apps. Change your search or clear a filter.");
             listEl.appendChild(empty);
             return;
         }
@@ -218,7 +218,7 @@
         const app = apps.find((a) => a.id === id);
         if (!app) {
             detailEl.appendChild(el("h2", null, "App not found"));
-            detailEl.appendChild(el("p", null, "There is no app called “" + id + "” in the list. It may have been renamed or removed."));
+            detailEl.appendChild(el("p", null, "“" + id + "” isn’t in the current app list."));
             return;
         }
 

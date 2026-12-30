@@ -257,7 +257,7 @@
         if (!rooms.length) {
             if (errorEl.hidden) {
                 listEl.appendChild(el("p", "rooms-status",
-                    "No public rooms right now. You can still join a friend with their code."));
+                    "No public rooms are open. To join an unlisted room, ask the host for a code."));
             }
             return;
         }
@@ -329,7 +329,7 @@
             if (hideAbort) return;
             failures += 1;
             errorEl.hidden = false;
-            errorEl.textContent = "Couldn’t refresh the public list. Refresh to try again, or wait for the automatic retry.";
+            errorEl.textContent = "The room list didn’t update. Select Refresh or wait for the next update.";
             statsEl.textContent = loaded && rooms.length ? "Last known rooms · Codes may have expired" : "Room counts unavailable";
             updatedEl.textContent = lastUpdate;
             renderList();

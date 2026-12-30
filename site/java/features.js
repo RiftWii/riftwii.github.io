@@ -92,7 +92,7 @@ function makeFeatureGroup(section) {
 async function loadFeaturesMarkdown() {
     if (!featuresGrid || !featuresToggle) return;
     try {
-        const response = await fetch("features.md?v=20261227-6");
+        const response = await fetch("features.md?v=20261230-1");
         if (!response.ok) throw new Error("Features unavailable");
         const sections = parseFeaturesMarkdown(await response.text());
         if (!sections.length) throw new Error("Empty feature list");

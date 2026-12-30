@@ -93,13 +93,13 @@
 
     function started() {
         stop();
-        status.textContent = "The download has started. If your browser blocked it, use the link below.";
+        status.textContent = "If the download didn’t start, use the link below.";
     }
 
     function countdown() {
         if (!automatic || document.hidden || timer) return;
         history.replaceState({ ...history.state, visited: true }, "");
-        status.textContent = "The download will automatically start";
+        status.textContent = "Download starts";
         let left = 3;
         seconds.textContent = "in 3 seconds.";
         timer = setInterval(() => {
@@ -121,12 +121,12 @@
             if (!file) throw new Error("No ZIP");
             manual.href = file.browser_download_url;
             manual.download = file.name;
-            manual.textContent = "Download it now";
+            manual.textContent = "Download ZIP";
             manual.addEventListener("click", started);
             document.addEventListener("visibilitychange", countdown);
             countdown();
         } catch {
-            status.textContent = "We couldn't get the latest ZIP. You can download it from GitHub.";
+            status.textContent = "The download link didn’t load. Get the ZIP from GitHub.";
         }
     }
 

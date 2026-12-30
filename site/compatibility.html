@@ -8,7 +8,7 @@
     <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compatibility - RiftWii</title>
-    <meta name="description" content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled.">
+    <meta name="description" content="Find Wii and GameCube test results by game, console and RiftWii version, including RiftPlay sync tests.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261229-5">
     <link rel="stylesheet" href="css/style.css?v=20261229-5">
     <link rel="stylesheet" href="css/catalogue.css?v=20261229-5">
@@ -17,7 +17,7 @@
     <meta property="og:title" content="RiftWii Compatibility">
     <meta
         property="og:description"
-        content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled."
+        content="Find Wii and GameCube test results by game, console and RiftWii version, including RiftPlay sync tests."
     >
     <meta property="og:type" content="website">
     <meta
@@ -28,7 +28,7 @@
     <meta name="twitter:title" content="RiftWii Compatibility">
     <meta
         name="twitter:description"
-        content="Check regular game reports and RiftPlay sync tests separately, with real hardware and Dolphin results labeled."
+        content="Find Wii and GameCube test results by game, console and RiftWii version, including RiftPlay sync tests."
     >
     <meta
         name="twitter:image"
@@ -80,7 +80,7 @@
             <div class="content-shell">
                 <article class="content-box intro-box section-box">
                     <h1>Game compatibility</h1>
-                    <p>Does a game run on your setup? Can friends stay in sync online? Choose the test that answers your question.</p>
+                    <p>Regular play reports cover how a game runs. RiftPlay tests show whether players stayed in sync online.</p>
                     <div class="themes-actions">
                         <a class="download-button" href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml" target="_blank" rel="noopener noreferrer">Report regular play</a>
                         <a class="download-button" href="#report">How to report</a>
@@ -98,12 +98,12 @@
                     </nav>
                     <div id="regularInfo" class="compat-info">
                         <h2>Regular game reports</h2>
-                        <p>Each rating applies to the game ID, console and RiftWii version shown. Dolphin is an emulator. Check real hardware and RiftPlay separately.</p>
+                        <p>Match the game ID, console and RiftWii version to your setup. Dolphin results come from an emulator.</p>
                     </div>
                     <div id="playInfo" class="compat-info" hidden>
                         <h2>RiftPlay sync tests</h2>
-                        <p>These results cover multiplayer sessions over RiftPlay. They don’t rate regular play or GameCube LAN.</p>
-                        <p><strong>Hardware included</strong> means at least one real console took part. <strong>Dolphin only</strong> means the guide lists emulator testing alone.</p>
+                        <p>These tests cover RiftPlay only. GameCube LAN uses a separate connection.</p>
+                        <p><strong>Hardware included</strong> means at least one real console took part. <strong>Dolphin only</strong> means the test ran entirely in the emulator.</p>
                         <p>Based on the <a href="https://github.com/KakarottoCake/Riftwii/blob/v2612-1489/docs/RIFTPLAY.md#games-that-work">2612-1489 test list</a>. <a href="rooms.html#riftplay">How to join a room</a></p>
                     </div>
                     <p id="compatCount" role="status">Loading the list…</p>
@@ -142,30 +142,29 @@
             <div class="content-shell">
                 <article class="content-box section-box">
                     <h2>Report a problem</h2>
-                    <p><strong>RiftPlay went out of sync?</strong> Send a <a href="tutorials/send-a-problem-report.html">problem report</a> from every console in the room. Include the game and what happened in the <a href="https://discord.gg/gGsTdjjQaK">RiftWii Discord</a>.</p>
-                    <p>For <strong>regular play</strong>, <a href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml">submit one report</a> for each game and setup.</p>
+                    <p><strong>If RiftPlay goes out of sync,</strong> send a <a href="tutorials/send-a-problem-report.html">problem report</a> from every console in the room. Post the game title and a description of the problem in the <a href="https://discord.gg/gGsTdjjQaK">RiftWii Discord</a>.</p>
 
                     <div class="theme-steps">
                         <div class="theme-step">
-                            <h3>Open the form</h3>
-                            <p>Fill in the <a href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml" target="_blank" rel="noopener noreferrer">report form</a> for the game you tried.</p>
+                            <h3>Regular play</h3>
+                            <p>Open the <a href="https://github.com/RiftWii/compatibility/issues/new?template=report.yml" target="_blank" rel="noopener noreferrer">report form</a> for the game you tried.</p>
                         </div>
                         <div class="theme-step">
-                            <h3>One report per setup</h3>
-                            <p>Send one report per game and setup. If you tried the same game on two consoles, send two reports.</p>
+                            <h3>Separate reports</h3>
+                            <p>Submit one report per game and setup. If you tested on both Wii and Dolphin, report each result separately.</p>
                         </div>
                         <div class="theme-step">
-                            <h3>Pick a status</h3>
+                            <h3>Rate the game</h3>
                             <p>Choose <strong>Perfect</strong> if you saw no problems or <strong>Playable</strong> for minor issues. Use <strong>Has problems</strong> for crashes or major issues and <strong>Won’t start</strong> if you couldn’t reach gameplay.</p>
                         </div>
                         <div class="theme-step">
-                            <h3>Where to find things</h3>
-                            <p>The Game ID is on the game's page in RiftWii. Write the RiftWii version and cIOS as RiftWii shows them. For a crash, attach a problem report from <strong>Settings &gt; Help &gt; Send a problem report</strong> (<a href="tutorials/send-a-problem-report.html">how to send one</a>).</p>
+                            <h3>Game ID and version</h3>
+                            <p>Copy the game ID from the game’s page. Enter the RiftWii and cIOS versions shown on your console. For a crash, attach a problem report from <strong>Settings &gt; Help &gt; Send a problem report</strong> (<a href="tutorials/send-a-problem-report.html">how to send one</a>).</p>
                         </div>
                     </div>
 
                     <p class="themes-note">
-                        Don't post personal info. CISO files aren't supported: convert to ISO or RVZ in Dolphin first.
+                        Leave personal information out of reports. If your game is in CISO format, convert it to ISO or RVZ in Dolphin before testing.
                     </p>
                 </article>
             </div>
@@ -177,7 +176,7 @@
             <div class="site-footer-links">
                 <div class="site-footer-about">
                     <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                    <p>An open-source Wii and GameCube game loader for Wii and Wii U.</p>
                 </div>
                 <nav aria-labelledby="footerRiftWii">
                     <h2 id="footerRiftWii">RiftWii</h2>
@@ -217,7 +216,7 @@
 
     <script src="java/header.js?v=20261229-5"></script>
     <script src="java/script.js?v=20261229-4"></script>
-    <script src="java/compatibility.js?v=20261229-4"></script>
+    <script src="java/compatibility.js?v=20261230-1"></script>
     <script src="java/lightbox.js?v=20261229-4"></script>
     <i id="pageEnd" hidden></i>
 </body>
