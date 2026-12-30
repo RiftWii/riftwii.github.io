@@ -50,9 +50,9 @@ def local_target(page, ref, root):
     path = urllib.parse.unquote(parts.path)
     if not path:
         return None
-    # A leading "/" is the site's root; /themes/ and /store/ are other repositories' own sites.
+    # A leading "/" is the site's root; /themes/ is another repository's own site.
     if path.startswith("/"):
-        if path.startswith(("/themes/", "/store/")) or path in ("/themes", "/store"):
+        if path.startswith("/themes/") or path == "/themes":
             return None
         target = root / path.lstrip("/")
     else:

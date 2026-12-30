@@ -1,9 +1,8 @@
 // SPDX-FileCopyrightText: 2026 RiftWii contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// The Apps page: fills the app list from apps.json. The list is published by
-// the RiftWii/store repository, which GitHub serves under this same address, at
-// /store/, and is the same list the Rift Store inside RiftWii installs from.
+// The Apps page: fills the app list from the Rift Store's apps.json, which has
+// its own address, apps.riftwii.com, together with the apps' icons.
 // Every value from the file goes in with textContent or a checked URL, never
 // as HTML. #<id> in the address opens that app's page.
 riftPage(function (signal) {
@@ -23,9 +22,9 @@ riftPage(function (signal) {
         return;
     }
 
-    // Fetched from this origin, like the themes and compatibility lists: the
-    // old riftwii.github.io address only redirects here without a CORS header.
-    const appsJsonUrl = "/store/apps.json";
+    // That server lets only https://riftwii.com read the list, so a local copy
+    // of this page shows its "didn't load" message instead.
+    const appsJsonUrl = "https://apps.riftwii.com/apps.json";
     const pageAnchors = ["top", "apps", "install"];
 
     const CATEGORIES = {
@@ -58,14 +57,11 @@ riftPage(function (signal) {
         return s.charAt(0).toUpperCase() + s.slice(1);
     }
 
-    // Icons are on riftwii.github.io (a redirect to this site): use this origin.
-    function ownUrl(value) {
+    // Icons are published next to the list: a picture from anywhere else is not loaded.
+    function iconUrl(value) {
         try {
-            const url = new URL(value, location.href);
-            if (url.hostname === "riftwii.github.io") {
-                return location.origin + url.pathname + url.search;
-            }
-            return url.origin === location.origin ? url.href : null;
+            const url = new URL(value, appsJsonUrl);
+            return url.origin === new URL(appsJsonUrl).origin ? url.href : null;
         } catch (e) {
             return null;
         }
@@ -96,7 +92,7 @@ riftPage(function (signal) {
     function icon(app, big) {
         const box = el("span", "app-icon" + (big ? " app-icon-big" : ""));
         box.setAttribute("aria-hidden", "true");
-        const url = app.icon ? ownUrl(app.icon) : null;
+        const url = app.icon ? iconUrl(app.icon) : null;
         const letter = el("span", "app-icon-letter", (app.name || "?").trim().charAt(0).toUpperCase());
         box.appendChild(letter);
         if (url) {
