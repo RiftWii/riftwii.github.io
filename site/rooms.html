@@ -8,7 +8,7 @@
     <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RiftPlay and GameCube LAN rooms - RiftWii</title>
-    <meta name="description" content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console.">
+    <meta name="description" content="Join a RiftPlay room by code or browse public GameCube LAN rooms.">
     <link rel="stylesheet" href="css/lightbox.css?v=20261229-5">
     <link rel="stylesheet" href="css/style.css?v=20261229-5">
     <link rel="stylesheet" href="css/rooms.css?v=20261229-5">
@@ -18,7 +18,7 @@
     <meta property="og:title" content="RiftPlay and GameCube LAN rooms">
     <meta
         property="og:description"
-        content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console."
+        content="Join a RiftPlay room by code or browse public GameCube LAN rooms."
     >
     <meta property="og:type" content="website">
     <meta
@@ -29,7 +29,7 @@
     <meta name="twitter:title" content="RiftPlay and GameCube LAN rooms">
     <meta
         name="twitter:description"
-        content="Join friends by RiftPlay code, or find a public GameCube LAN room. See which menu to use on your console."
+        content="Join a RiftPlay room by code or browse public GameCube LAN rooms."
     >
     <meta
         name="twitter:image"
@@ -81,7 +81,7 @@
             <div class="content-shell">
                 <article class="content-box intro-box section-box">
                     <h1>Online rooms</h1>
-                    <p>Ask the host which mode they chose. A room code only works in the mode that created it.</p>
+                    <p>RiftPlay and GameCube LAN use different room codes. Choose the same mode as the host.</p>
                     <div class="themes-actions">
                         <a class="download-button" href="#rooms">Browse public rooms</a>
                     </div>
@@ -94,24 +94,24 @@
                 <article class="content-box" id="riftplay">
                     <h2>RiftPlay</h2>
                     <p>Play local multiplayer online in supported <strong>Wii and GameCube</strong> games. Up to four consoles can play, and friends can watch.</p>
-                    <h3>Join a friend</h3>
+                    <h3>Join a RiftPlay room</h3>
                     <p>Open the game and choose <strong>RiftPlay → Join a room → Room code</strong>. On the same home network, pick the room directly.</p>
-                    <p>RiftPlay rooms are unlisted. Get the code from the host. <a href="compatibility.html#riftplay">Check RiftPlay games</a></p>
+                    <p>RiftPlay rooms are unlisted. Ask the host for the code. <a href="compatibility.html#riftplay">Check RiftPlay games</a></p>
                     <details>
                         <summary>Host or watch a game</summary>
                         <p>Use the same RiftWii version, game region, disc revision, mods and options. Update every console to 2612-1489 or newer to avoid a hosting bug.</p>
                         <p>Choose <strong>RiftPlay → Host a room</strong>. Share the code with friends, check the controller assignments and choose <strong>Start game</strong>.</p>
-                        <p>To spectate, choose <strong>Watch</strong> instead of joining as a player. The host must allow watchers.</p>
+                        <p>To watch a game, choose <strong>Watch</strong> instead of joining as a player. The host must allow watchers.</p>
                         <a href="features.html#riftplay">See the RiftPlay walkthrough</a>
                     </details>
                 </article>
 
                 <article class="content-box" id="lan">
                     <h2>GameCube LAN</h2>
-                    <p>Use a <strong>GameCube game’s own LAN mode</strong> to connect consoles, as in Mario Kart: Double Dash!! or Kirby Air Ride.</p>
+                    <p><strong>GameCube LAN</strong> works with games that have a LAN mode, such as Mario Kart: Double Dash!! or Kirby Air Ride.</p>
                     <h3>Join a room</h3>
                     <p>Open <strong>Options → LAN play → Join over the internet</strong>. Pick a public room or choose <strong>Type a code or address</strong>.</p>
-                    <p>Match the game and disc revision. On your home network, use <strong>This network</strong>.</p>
+                    <p>Everyone needs the same game and disc revision. On your home network, use <strong>This network</strong>.</p>
                     <details>
                         <summary>Host a public or unlisted room</summary>
                         <p>Choose <strong>Options → LAN play → Host over the internet</strong>. Set <strong>Room</strong> to <strong>Public</strong> to list it here, or <strong>Unlisted</strong> to share the code yourself.</p>
@@ -148,7 +148,7 @@
                     </div>
 
                     <div id="roomsList"></div>
-                    <p class="rooms-note">The console’s GameCube LAN list shows matching rooms with space when <strong>Settings → Online → Downloads</strong> is on. You can enter a code with downloads off.</p>
+                    <p class="rooms-note">Your console lists rooms with an open slot for your game and disc revision when <strong>Settings → Online → Downloads</strong> is on. You can enter a code with downloads off.</p>
                     <p class="rooms-note">Public LAN connections are direct. The host and guests can see each other’s internet addresses.</p>
                 </article>
             </div>
@@ -160,7 +160,7 @@
             <div class="site-footer-links">
                 <div class="site-footer-about">
                     <a class="site-logo" href="index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                    <p>An open-source Wii and GameCube game loader for Wii and Wii U.</p>
                 </div>
                 <nav aria-labelledby="footerRiftWii">
                     <h2 id="footerRiftWii">RiftWii</h2>
@@ -200,7 +200,7 @@
 
     <script src="java/header.js?v=20261229-5"></script>
 
-    <script src="java/rooms.js?v=20261228-1"></script>
+    <script src="java/rooms.js?v=20261230-1"></script>
     <script src="java/lightbox.js?v=20261229-4"></script>
     <i id="pageEnd" hidden></i>
 </body>

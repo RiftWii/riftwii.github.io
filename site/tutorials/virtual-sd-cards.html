@@ -8,9 +8,9 @@
     <link rel="preload" href="../resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Virtual SD cards - RiftWii</title>
-    <meta name="description" content="A virtual SD card is a file ending in .raw that the game reads as an SD card. Use one for Brawl builds on cards larger than 32 GB, or to keep several builds separate.">
+    <meta name="description" content="A game reads a .raw file as an SD card. Use a virtual card to keep Brawl builds separate or run them from an SD card larger than 32 GB.">
     <meta property="og:title" content="Virtual SD cards - RiftWii">
-    <meta property="og:description" content="A virtual SD card is a file ending in .raw that the game reads as an SD card. Use one for Brawl builds on cards larger than 32 GB, or to keep several builds separate.">
+    <meta property="og:description" content="A game reads a .raw file as an SD card. Use a virtual card to keep Brawl builds separate or run them from an SD card larger than 32 GB.">
     <meta property="og:image" content="https://riftwii.com/resources/img/home/social.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../resources/img/servericon.png">
@@ -55,7 +55,7 @@
     <main>
         <article>
             <h1>Virtual SD cards</h1>
-            <p class="intro">A virtual SD card is a file ending in .raw that the game reads as an SD card. Use one for Brawl builds on cards larger than 32 GB, or to keep several builds separate.</p>
+            <p class="intro">A game reads a .raw file as an SD card. Use a virtual card to keep Brawl builds separate or run them from an SD card larger than 32 GB.</p>
             <nav aria-label="On this page">
                 <strong>On this page</strong>
                 <ul>
@@ -69,14 +69,14 @@
                 <h2>Choose where to store the image</h2>
                 <p><strong>On SD</strong>, put the image in <code>sd:/riftwii/</code>. The game can run from disc, SD or USB.</p>
                 <p><strong>On USB</strong>, put it in <code>usb:/riftwii/</code>. The game must also run from USB. If the two drives have images with the same name, RiftWii uses the SD copy.</p>
-                <p>Already have a FAT32 <code>sd.raw</code> from Dolphin? Copy it to the folder above and skip to <a href="#play">Start the build</a>.</p>
+                <p>If you have a FAT32 <code>sd.raw</code> from Dolphin, copy it to the folder above and skip to <a href="#play">Start the build</a>.</p>
             </section>
             <section id="rift">
                 <h2>Make an image in RiftWii</h2>
                 <p>The built-in image maker is experimental. Start with the <a href="installing-mods.html#gecko-code-builds">build files on the physical SD card</a>. Leave room for another copy plus 128–512 MB for the game.</p>
                 <ol>
                     <li>Open the game’s <strong>Mods</strong> page. Under the build, choose <strong>Make an SD image...</strong></li>
-                    <li>Check the space required and choose <strong>Make it</strong>. Large builds can take several minutes. Choosing <strong>Stop</strong> removes the partial copy.</li>
+                    <li>Check the space required and choose <strong>Make it</strong>. Large builds can take several minutes. Select <strong>Stop</strong> to cancel and delete the unfinished image.</li>
                     <li>RiftWii saves the image in <code>sd:/riftwii/</code>, splits large files automatically and enables the copy in the image.</li>
                 </ol>
                 <img class="tutorial-image" src="resources/makeimg.png" width="1071" height="610" alt="Space and build options for making an SD image in RiftWii" loading="lazy">
@@ -110,7 +110,7 @@ sd:/riftwii/rex.raw.002</code></pre>
             <div class="site-footer-links">
                 <div class="site-footer-about">
                     <a class="site-logo" href="../index.html" aria-label="RiftWii home page">Rift<span>Wii</span></a>
-                    <p>Wii and GameCube games with mods and online play. Free and open source.</p>
+                    <p>An open-source Wii and GameCube game loader for Wii and Wii U.</p>
                 </div>
                 <nav aria-labelledby="footerRiftWii">
                     <h2 id="footerRiftWii">RiftWii</h2>

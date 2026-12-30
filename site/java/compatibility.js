@@ -132,8 +132,8 @@
         if (params.size) addClearButton(count, search, () => {
             for (const filter of Object.values(filters)) filter.value = "all";
         });
-        const message = multiplayer ? "No matching RiftPlay test. An unlisted game may still work."
-            : "No matching regular play report. A missing result doesn’t mean the game failed.";
+        const message = multiplayer ? "No RiftPlay tests match these filters."
+            : "No regular play reports match these filters.";
         list.replaceChildren(total ? grid : el("p", "compat-note", message));
         return params;
     }

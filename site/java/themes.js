@@ -117,8 +117,8 @@
     function emptyState() {
         const box = el("div", "theme-empty");
         box.appendChild(el("h3", null, "No themes yet"));
-        box.appendChild(el("p", null, "This collection has only just opened. Make the first theme, and it will appear here as soon as it's merged."));
-        const make = el("a", "download-button", "Make the first theme");
+        box.appendChild(el("p", null, "You can submit a theme for review on GitHub."));
+        const make = el("a", "download-button", "Create a theme");
         make.href = "#make";
         box.appendChild(make);
         return box;
@@ -136,7 +136,7 @@
 
         list.textContent = "";
         if (themes.length === 0) {
-            count.textContent = "Themes appear here as soon as they're added.";
+            count.textContent = "0 themes";
             list.appendChild(emptyState());
             return;
         }

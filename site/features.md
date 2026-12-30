@@ -3,14 +3,14 @@
 # Wii and GameCube games
 
 - Start a Wii disc or load Wii games from SD or USB in WBFS, ISO or RVZ format. USB drives can use FAT32, NTFS or WBFS.
-- Play GameCube ISO, GCM and RVZ files from SD or USB. Keep both discs of a two-disc game in one folder and RiftWii changes discs for you.
+- Play GameCube ISO, GCM and RVZ files from SD or USB. Store both discs in the same folder so RiftWii can switch discs automatically.
 - Wii game files and GameCube games on USB need d2x cIOS v11 or later. GameCube games on SD and original Wii discs work without it.
 - Copy a Wii disc to SD or a FAT32 USB drive. RiftWii splits large copies automatically. Burned Wii discs and USB DVD drives are experimental.
 
 # Mods and code builds
 
-- Load Riivolution packs from SD, USB or a computer running RiiFS. Choose options before launch and leave the original game files intact.
-- Find mods in RiftWii and give a favorite setup its own Home tile. Keep different choices for the same game.
+- Load Riivolution packs from SD, USB or a computer running RiiFS. RiftWii applies your choices at launch without changing the original game files.
+- Find mods in RiftWii and save different mod settings for the same game. Each setup can have its own tile on the Home screen.
 - Run Project+ and REX from a physical or virtual SD card. Make a card image in RiftWii for Brawl builds on cards larger than 32 GB.
 - Play Mario Kart Wii packs such as Retro Rewind. CTGP Revolution 1.03 runs offline only in RiftWii.
 
@@ -22,9 +22,9 @@
 
 # Saves and memory cards
 
-- Keep a modded Wii save separate from your original. Start fresh or copy the Wii save to SD.
+- For a modded Wii game, start a new save or copy your existing save to SD.
 - Download a save from the menu. RiftWii backs up the current save first. You can also share emulated Wii storage with USB Loader GX on SD or USB.
-- Choose a separate virtual GameCube memory card per game or share one across games. On compatible Wiis, use a physical memory card too.
+- Use one virtual GameCube memory card per game or share a card across games. Wiis with memory card slots also support physical cards.
 
 # Controllers and player order
 
@@ -37,11 +37,11 @@
 
 - Download cheats or load your own text files. Select a list, fill in missing values and edit individual lines on the console.
 - Set picture width, borders, video mode, deflicker, language and cIOS for each game.
-- Capture menu screenshots with 1 and HOME on a Wii Remote. In-game screenshots for Wii games are experimental and start switched off.
+- Capture menu screenshots with 1 and HOME on a Wii Remote. Screenshots during Wii games are experimental and off by default.
 
 # Home, covers and themes
 
-- Browse covers, a carousel, a shelf or channels with animated banners. Search by title, browse genres and find favorites or recently played games.
+- Show games as covers, a carousel, a shelf or channels with animated banners. Search by title or filter by genre, favorites or recently played games.
 - Press A on a game box to inspect the 3D case. Turn it over with A or tilt the Wii Remote to spin it. With Disc art on, press 2 to take out the disc.
 - Download GameTDB covers and game details, track play time and arrange games and homebrew apps in separate custom orders.
 - Install themes, change music and sounds, and choose English, Spanish, Japanese, Portuguese, Italian, French or Korean.
@@ -49,7 +49,7 @@
 # Channels, homebrew and emulators
 
 - Play WiiWare and Virtual Console channels from the console or a copy of Wii system storage on SD. Install WAD files into that copy.
-- Install and update homebrew games, emulators and tools from the Rift Store without a computer.
+- Use the Rift Store to install and update homebrew games, emulators and tools on your Wii.
 - Add supported emulator games to Home with their own cover art and launch settings.
 
 # Drives, startup and family settings
