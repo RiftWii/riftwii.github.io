@@ -3,7 +3,7 @@
 
 // Shared list controls and recovery after a failed request.
 // A link below the list may have been followed before the cards pushed it down.
-function keepListAnchor(loading, anchors) {
+function keepListAnchor(loading, anchors, signal) {
     const input = new AbortController();
     let hash = location.hash;
     for (const event of ["pointerdown", "wheel", "touchstart", "keydown"]) {
@@ -12,7 +12,7 @@ function keepListAnchor(loading, anchors) {
     window.addEventListener("hashchange", () => { hash = location.hash; }, { signal: input.signal });
     loading.finally(() => {
         function align() {
-            if (hash === location.hash && anchors.includes(hash)) {
+            if (!signal.aborted && hash === location.hash && anchors.includes(hash)) {
                 document.getElementById(hash.slice(1)).scrollIntoView({ behavior: "instant" });
             }
         }

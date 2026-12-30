@@ -6,7 +6,7 @@
 // under this same address, at /compatibility/, so the list is same-origin.
 // Every value from the file is put in with textContent or checked URLs,
 // never as HTML.
-(function () {
+riftPage(function (signal) {
     "use strict";
 
     const list = document.getElementById("compatList");
@@ -178,7 +178,7 @@
         list.replaceChildren();
         if (mode === "list" || multiplayer) document.getElementById("list").scrollIntoView();
         try {
-            const response = await fetch(multiplayer ? "riftplay.json" : dataJsonUrl);
+            const response = await fetch(multiplayer ? "riftplay.json" : dataJsonUrl, { signal });
             if (!response.ok) throw new Error(response.status);
             const data = await response.json();
             if (current !== request) return;
@@ -198,6 +198,6 @@
     for (const filter of Object.values(filters)) filter.addEventListener("change", update);
     window.addEventListener("hashchange", () => {
         if (!location.hash || /^#(list|riftplay)(\?|$)|^#q=/.test(location.hash)) loadGames();
-    });
-    keepListAnchor(loadGames(), ["#report"]);
-})();
+    }, { signal });
+    keepListAnchor(loadGames(), ["#report"], signal);
+});

@@ -11,7 +11,7 @@
     const sky = document.querySelector(".background");
     const holder = document.getElementById("stars");
 
-    // The same 90 stars on every page, so they don't jump when the page changes.
+    // Keep the same pattern on direct visits and reloads.
     let seed = 20261228;
     function chance() {
         seed = (seed * 48271) % 2147483647;
@@ -37,9 +37,6 @@
     }
 
     keepTime();
-    // Again right before the page is shown: it may have been ready for a while,
-    // or be back from the browser's memory.
-    window.addEventListener("pagereveal", keepTime);
     window.addEventListener("pageshow", keepTime);
     document.addEventListener("prerenderingchange", keepTime);
     document.addEventListener("motionchange", keepTime);
@@ -100,18 +97,23 @@
         button.setAttribute("aria-expanded", String(open));
     }
 
-    const current = menu.querySelector('[aria-current="page"]');
-    if (current) {
-        const marker = document.createElement("span");
-        marker.className = "site-marker";
-        current.append(marker);
+    function updateMenu() {
+        setOpen(false);
+        const current = menu.querySelector('[aria-current="page"]');
+        if (current) {
+            const marker = document.createElement("span");
+            marker.className = "site-marker";
+            current.append(marker);
+        }
     }
+    document.addEventListener("menuupdated", updateMenu);
+    updateMenu();
 
     const isOpen = () => menu.classList.contains("is-open");
 
     button.addEventListener("click", () => setOpen(!isOpen()));
     menu.addEventListener("click", (event) => {
-        if (event.target.closest("a:not(.page-pressed)")) setOpen(false);
+        if (event.target.closest("a")) setOpen(false);
     });
     document.addEventListener("click", (event) => {
         if (isOpen() && !header.contains(event.target)) setOpen(false);

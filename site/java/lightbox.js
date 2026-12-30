@@ -6,7 +6,7 @@
 // same group (the Features grid, the theme grid, or one tutorial page) can be
 // stepped through with the arrow buttons, the arrow keys or a swipe.
 // Loaded by every page that has screenshots, together with css/lightbox.css.
-(function () {
+riftPage(function (signal) {
     "use strict";
 
     // Which pictures open in the overlay. Logos, icons and avatars are not here,
@@ -211,7 +211,7 @@
 
     window.addEventListener("hashchange", () => {
         if (opener && opener.closest("[hidden]")) close();
-    });
+    }, { signal });
 
     // Tab stays on the overlay's own visible buttons.
     function trapFocus(event) {
@@ -252,7 +252,7 @@
             event.preventDefault();
             open(target);
         }
-    });
+    }, { signal });
 
     document.addEventListener("click", (event) => {
         const target = event.target;
@@ -260,7 +260,7 @@
             event.preventDefault();
             open(target);
         }
-    });
+    }, { signal });
 
     // Makes a picture reachable with the keyboard and announced as a button.
     function prepare(image) {
@@ -287,7 +287,7 @@
     prepareAll(document);
 
     // The theme cards are added after the page loads, and again at every search.
-    new MutationObserver((records) => {
+    const observer = new MutationObserver((records) => {
         records.forEach((record) => {
             record.addedNodes.forEach((node) => {
                 if (node.nodeType === 1) {
@@ -295,5 +295,11 @@
                 }
             });
         });
-    }).observe(document.body, { childList: true, subtree: true });
-})();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    signal.addEventListener("abort", () => {
+        observer.disconnect();
+        close();
+        overlay?.remove();
+    });
+});

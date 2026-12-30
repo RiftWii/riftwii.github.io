@@ -6,7 +6,7 @@
 // address, at /themes/, so the list and every picture and zip in it are
 // same-origin. Every value from the file is put in with textContent or
 // checked URLs, never as HTML.
-(function () {
+riftPage(function (signal) {
     "use strict";
 
     const list = document.getElementById("themeList");
@@ -153,7 +153,7 @@
     }
 
     function loadThemes() {
-        return fetch(themesJsonUrl)
+        return fetch(themesJsonUrl, { signal })
             .then((response) => {
                 if (!response.ok) throw new Error(response.status);
                 return response.json();
@@ -176,7 +176,7 @@
     }
 
     music.addEventListener("change", render);
-    keepListAnchor(loadThemes(), ["#install", "#make"]);
+    keepListAnchor(loadThemes(), ["#install", "#make"], signal);
 
     search.addEventListener("input", render);
-})();
+});
