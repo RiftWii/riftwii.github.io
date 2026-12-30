@@ -5,7 +5,7 @@
 // meeting server. The server only lists rooms; the consoles connect to each
 // other directly. Every value from the server goes in with textContent, never
 // as HTML, and an entry whose fields are not what is expected is dropped.
-(function () {
+riftPage(function (signal) {
     "use strict";
 
     const listEl = document.getElementById("roomsList");
@@ -291,7 +291,7 @@
     function schedule(ms) {
         clearTimeout(timer);
         timer = null;
-        if (document.hidden) return;
+        if (signal.aborted || document.hidden) return;
         timer = setTimeout(refresh, ms);
     }
 
@@ -351,7 +351,7 @@
     }
 
     function loadTitles() {
-        fetchJson(titlesUrl).then((data) => {
+        fetchJson(titlesUrl, signal).then((data) => {
             if (!Array.isArray(data)) return;
             const map = {};
             data.forEach((game) => {
@@ -389,8 +389,13 @@
             const since = Date.now() - lastFetch;
             schedule(since >= 5000 ? 0 : 5000 - since);
         }
+    }, { signal });
+    signal.addEventListener("abort", () => {
+        clearTimeout(timer);
+        clearTimeout(copyTimer);
+        controller?.abort();
     });
 
     loadTitles();
     refresh();
-})();
+});

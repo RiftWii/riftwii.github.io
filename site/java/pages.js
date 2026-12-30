@@ -1,146 +1,265 @@
 // SPDX-FileCopyrightText: 2026 RiftWii contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
-//
-// Going from page to page without a flash. Loaded in the head of every page,
-// before anything is drawn.
-// java/header.js keeps the sky moving on from where it was.
+
 (function () {
     "use strict";
 
-    if (document.referrer.startsWith(location.origin + "/")) {
-        // The old page stays on screen until this one is complete.
-        const wait = document.createElement("link");
-        wait.rel = "expect";
-        wait.href = "#pageEnd";
-        wait.setAttribute("blocking", "render");
-        document.head.append(wait);
-    }
-
     const root = document.documentElement;
-    let pressed, loading, expiry, pending;
+    const site = new URL("../", document.currentScript.src);
+    const pages = new Map();
+    const scripts = new Map();
+    const mounts = new Map();
+    let lifetime = new AbortController();
+    let current = new URL(location.href);
+    let pending;
+    let loading;
 
-    function clearPress() {
-        clearTimeout(loading);
-        clearTimeout(expiry);
-        pressed?.classList.remove("page-pressed");
-        pressed = null;
-        pending = null;
-        root.classList.remove("page-loading");
+    // A script runs once, but its controls and listeners belong to one visit.
+    window.riftPage = function (mount) {
+        const script = document.currentScript;
+        mounts.set(script.src, mount);
+        if (!script.hasAttribute("data-deferred")) mount(lifetime.signal, "initial");
+    };
+
+    if (!/^https?:$/.test(site.protocol)) return;
+
+    function pageKey(url) {
+        return url.pathname.replace(/\/index\.html$/, "/") + url.search;
     }
 
     function destination(event) {
         const link = event.target.closest?.("a[href]");
-        if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-            (link.target && link.target !== "_self") || link.hasAttribute("download") ||
-            link.origin !== location.origin || !/(\/|\.html)$/.test(link.pathname) ||
-            (link.pathname === location.pathname && link.search === location.search)) return null;
-        return link;
+        if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self") ||
+            link.origin !== site.origin || !link.pathname.startsWith(site.pathname)) return;
+        const path = link.pathname.slice(site.pathname.length);
+        if (/^(?:|guide\/(?:index\.html)?|(?:tutorials\/)?[\w-]+\.html)$/.test(path)) return link;
     }
 
-    // Touch :active can arrive late. Paint on contact, then keep the color
-    // through a real click, without intercepting the browser's navigation.
-    document.addEventListener("pointerdown", (event) => {
-        clearPress();
-        pressed = destination(event);
-        pressed?.classList.add("page-pressed");
-    }, true);
-    document.addEventListener("pointercancel", clearPress);
-    document.addEventListener("pointerup", () => {
-        if (pressed) expiry = setTimeout(clearPress, 400);
-    });
-    document.addEventListener("click", (event) => {
-        clearPress();
-        pressed = destination(event);
-        if (!pressed) return;
-        pressed.classList.add("page-pressed");
-        loading = setTimeout(() => root.classList.add("page-loading"), 300);
-        // A server can return 204 or an attachment for a page URL without
-        // sending the old document a cancellation event.
-        expiry = setTimeout(clearPress, 10000);
-        setTimeout(() => { if (event.defaultPrevented && !pending) clearPress(); }, 0);
-    }, true);
-    window.navigation?.addEventListener("navigate", (event) => {
-        if (!pressed) return;
-        if (event.downloadRequest != null || event.hashChange) return clearPress();
-        pending = event;
-        event.signal.addEventListener("abort", () => {
-            if (pending === event) clearPress();
-        }, { once: true });
-    });
-    window.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") clearPress();
-    });
-    window.addEventListener("pagehide", clearPress);
-    window.addEventListener("pageshow", clearPress);
-
-    function canMove(transition) {
-        if (!transition) return false;
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
-            document.body?.classList.contains("reduced-motion")) {
-            transition.skipTransition();
-            return false;
+    function loadPage(url) {
+        const key = pageKey(url);
+        if (!pages.has(key)) {
+            const request = fetch(key, { signal: AbortSignal.timeout(12000) }).then(response => {
+                if (!response.ok || response.redirected ||
+                    !response.headers.get("content-type")?.includes("text/html")) {
+                    throw new Error("Expected a site page");
+                }
+                return response.text();
+            });
+            pages.set(key, request);
+            request.catch(() => pages.delete(key));
         }
-        return true;
+        return pages.get(key);
     }
 
-    window.addEventListener("pageswap", (event) => {
-        clearPress();
-        if (!canMove(event.viewTransition)) return;
-        // Separate names preserve each snapshot's own scroll offset and size.
-        root.dataset.swap = "out";
-        const target = event.activation?.entry?.url;
-        const toGuide = target && new URL(target).pathname.includes("/guide/");
-        root.classList.toggle("switch-theme", !!toGuide !== root.hasAttribute("data-theme"));
-        event.viewTransition.finished.then(() => {
-            if (root.dataset.swap === "out") delete root.dataset.swap;
-            root.classList.remove("switch-theme");
-        });
-    });
-
-    window.addEventListener("pagereveal", (event) => {
-        delete root.dataset.swap;
-        if (!canMove(event.viewTransition)) return;
-        const from = window.navigation?.activation?.from;
-        const previous = from?.url && new URL(from.url).pathname;
-        const parts = Array.from(document.querySelectorAll(".map-part"), link => link.pathname);
-        const before = parts.indexOf(previous);
-        const after = parts.indexOf(location.pathname);
-        root.dataset.swap = before >= 0 && after >= 0 && before !== after
-            ? (before < after ? "next" : "previous") : "in";
-        event.viewTransition.finished.then(() => {
-            // A rapid second navigation may already be taking its snapshot.
-            if (root.dataset.swap !== "out") delete root.dataset.swap;
-        });
-    });
-
-    const PAGES = ["/", "/*.html", "/guide/", "/guide/*.html", "/tutorials/*.html"];
-
-    // Chrome and Edge build the page behind the scenes while the pointer rests
-    // on a link, so it's there at the click.
-    if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
-        const rules = document.createElement("script");
-        rules.type = "speculationrules";
-        rules.textContent = JSON.stringify({
-            prerender: [{
-                where: { or: PAGES.map((page) => ({ href_matches: page + "\\?*#*" })) },
-                eagerness: "moderate"
-            }]
-        });
-        document.head.append(rules);
-        return;
+    function loadScript(src) {
+        if (!scripts.has(src)) {
+            scripts.set(src, new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.dataset.deferred = "";
+                script.src = src;
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.append(script);
+            }));
+        }
+        return scripts.get(src);
     }
 
-    // The others at least have its text ready.
-    const asked = new Set([location.pathname]);
-    document.addEventListener("pointerover", (event) => {
-        const link = event.target.closest && event.target.closest("a[href]");
-        if (!link || link.origin !== location.origin || !/(\/|\.html)$/.test(link.pathname) || asked.has(link.pathname)) return;
-        asked.add(link.pathname);
-        const early = document.createElement("link");
-        early.rel = "prefetch";
-        early.href = link.pathname;
-        document.head.append(early);
-    }, { passive: true });
+    // Keep the current styles active until every replacement is ready.
+    function prepareStyles(next, url, signal) {
+        const styles = [];
+        const ready = [];
+        const active = [...document.querySelectorAll('link[rel="stylesheet"]')];
+        const bar = active.find(link => new URL(link.href).pathname === site.pathname + "css/header.css");
+        for (const item of next.querySelectorAll('link[rel="stylesheet"]')) {
+            const href = new URL(item.getAttribute("href"), url).href;
+            const existing = active.find(link => link.href === href && !link.media);
+            if (existing) {
+                styles.push(existing);
+                continue;
+            }
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = href;
+            link.media = "not all";
+            ready.push(new Promise((resolve, reject) => {
+                link.onload = resolve;
+                link.onerror = reject;
+                signal.addEventListener("abort", () => {
+                    link.remove();
+                    reject(signal.reason);
+                }, { once: true });
+            }));
+            bar.before(link);
+            styles.push(link);
+        }
+        return Promise.all(ready).then(() => styles);
+    }
+
+    function show(next, styles, sources, visit, url) {
+        const still = document.body.classList.contains("reduced-motion");
+        lifetime.abort();
+        lifetime = new AbortController();
+        if (visit === "push") {
+            history.replaceState({ ...history.state, scroll: scrollY }, "");
+            history.pushState({}, "", url);
+        }
+        current = url;
+        document.title = next.title;
+        const meta = 'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]';
+        document.querySelectorAll(meta).forEach(item => item.remove());
+        document.head.append(...next.querySelectorAll(meta));
+
+        let before = null;
+        for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+            if (!styles.includes(link)) link.remove();
+        }
+        // Follow the destination's cascade order, including on return visits.
+        for (const link of styles.reverse()) {
+            if (before && link.nextElementSibling !== before) before.before(link);
+            link.removeAttribute("media");
+            before = link;
+        }
+        document.body.className = next.body.className;
+        document.body.classList.toggle("reduced-motion", still);
+        delete root.dataset.theme;
+        if (next.documentElement.hasAttribute("data-theme")) {
+            root.dataset.theme = "dark";
+            try {
+                if (localStorage.getItem("riftwii-guide-theme") === "light") root.dataset.theme = "light";
+            } catch { /* Storage is optional. */ }
+        }
+
+        const header = document.querySelector(".site-header");
+        const menu = document.getElementById("siteMenu");
+        menu.replaceChildren(...next.getElementById("siteMenu").children);
+        header.querySelector(".site-logo").href = next.querySelector(".site-logo").getAttribute("href");
+        const download = header.querySelector(".site-download");
+        document.getElementById("themeToggle")?.remove();
+        const toggle = next.getElementById("themeToggle");
+        if (toggle) download.before(toggle);
+        download.replaceWith(next.querySelector(".site-download"));
+        document.dispatchEvent(new Event("menuupdated"));
+
+        document.querySelectorAll("body > .icons, body > .skip-link").forEach(node => node.remove());
+        document.body.prepend(...next.querySelectorAll("body > .icons, body > .skip-link"));
+        const content = next.querySelector("body > main, body > .layout");
+        document.querySelector("body > main, body > .layout").replaceWith(content);
+        const footer = next.querySelector(".site-footer");
+        footer.querySelector("#motionToggle").replaceWith(document.getElementById("motionToggle"));
+        document.querySelector(".site-footer").replaceWith(footer);
+
+        const main = document.querySelector("main");
+        main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "instant" });
+        for (const src of sources) mounts.get(src)?.(lifetime.signal, visit);
+        const anchor = document.getElementById(url.hash.slice(1));
+        if (visit === "pop" && history.state?.scroll != null) {
+            window.scrollTo({ top: history.state.scroll, behavior: "instant" });
+        } else if (anchor) {
+            anchor.scrollIntoView({ behavior: "instant" });
+        }
+        if (!still && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            content.animate([{ opacity: 0.65, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
+                { duration: 150, easing: "ease-out" });
+        }
+    }
+
+    function cancel() {
+        pending?.abort();
+        pending = null;
+        clearLoading();
+    }
+
+    function clearLoading() {
+        clearTimeout(loading);
+        root.classList.remove("page-loading");
+        document.querySelector(".page-pressed")?.classList.remove("page-pressed");
+    }
+
+    async function navigate(url, visit, link) {
+        cancel();
+        const request = new AbortController();
+        pending = request;
+        const { signal } = request;
+        link?.classList.add("page-pressed");
+        loading = setTimeout(() => root.classList.add("page-loading"), 250);
+        try {
+            const html = await loadPage(url);
+            if (signal.aborted) return;
+            const next = new DOMParser().parseFromString(html, "text/html");
+            if (!next.getElementById("siteMenu") || !next.querySelector("main")) {
+                throw new Error("Use normal navigation for redirects");
+            }
+            const sources = [...next.querySelectorAll("body > script[src]")]
+                .map(script => new URL(script.getAttribute("src"), url).href)
+                .filter(src => new URL(src).pathname !== site.pathname + "java/header.js");
+            if (sources.some(src => !src.startsWith(site.href + "java/"))) throw new Error("Unknown script");
+            const [styles] = await Promise.all([
+                prepareStyles(next, url, signal),
+                ...sources.map(loadScript)
+            ]);
+            if (signal.aborted) return;
+            pending = null;
+            clearLoading();
+            show(next, styles, sources, visit, url);
+        } catch (error) {
+            if (signal.aborted) return;
+            cancel();
+            if (visit === "pop" || location.href === url.href) location.reload();
+            else location.assign(url.href);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        for (const script of document.scripts) {
+            if (script.src) scripts.set(script.src, Promise.resolve());
+        }
+        // Relative assets in the persistent head must survive nested URLs.
+        for (const link of document.querySelectorAll("head link[href]")) link.href = link.href;
+        function warmLink(event) {
+            const link = destination(event);
+            if (link && pageKey(link) !== pageKey(current)) loadPage(link).catch(() => {});
+        }
+        document.addEventListener("pointerover", warmLink);
+        document.addEventListener("focusin", warmLink);
+        document.addEventListener("click", event => {
+            if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+                event.shiftKey || event.altKey) return;
+            const link = destination(event);
+            if (!link) return;
+            const url = new URL(link.href);
+            if (pageKey(url) === pageKey(current) && pageKey(url) === pageKey(location)) {
+                cancel();
+                if (url.pathname !== location.pathname) {
+                    url.pathname = location.pathname;
+                    if (url.hash) {
+                        event.preventDefault();
+                        location.hash = url.hash;
+                        return;
+                    }
+                }
+                if (url.hash || link.getAttribute("href").startsWith("#")) return;
+                event.preventDefault();
+                if (location.hash) location.hash = "";
+                window.scrollTo({ top: 0, behavior: "instant" });
+                return;
+            }
+            event.preventDefault();
+            navigate(url, "push", link);
+        });
+        window.addEventListener("popstate", () => {
+            cancel();
+            const url = new URL(location.href);
+            if (pageKey(url) !== pageKey(current)) navigate(url, "pop");
+        });
+        // Back can change both the path and the hash. The outgoing app or
+        // catalog must not interpret the destination's anchor as its own.
+        window.addEventListener("hashchange", event => {
+            if (pageKey(location) !== pageKey(current)) event.stopImmediatePropagation();
+        }, true);
+    });
 })();
 
 // Share one release, including its notes, across the home page, download and guide for ten minutes.

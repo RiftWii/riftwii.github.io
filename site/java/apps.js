@@ -6,7 +6,7 @@
 // /store/, and is the same list the Rift Store inside RiftWii installs from.
 // Every value from the file goes in with textContent or a checked URL, never
 // as HTML. #<id> in the address opens that app's page.
-(function () {
+riftPage(function (signal) {
     "use strict";
 
     const listEl = document.getElementById("appsList");
@@ -323,14 +323,15 @@
 
     async function load() {
         try {
-            const response = await fetch(appsJsonUrl);
+            const response = await fetch(appsJsonUrl, { signal });
             if (!response.ok) throw new Error("HTTP " + response.status);
             const data = await response.json();
+            if (signal.aborted) return;
             if (!data || !Array.isArray(data.apps)) throw new Error("bad list");
             apps = data.apps.filter((a) => a && typeof a.id === "string" && typeof a.name === "string");
             if (!apps.length) throw new Error("empty list");
         } catch (e) {
-            failed();
+            if (!signal.aborted) failed();
             return;
         }
         loadedOk = true;
@@ -344,6 +345,6 @@
     searchEl.addEventListener("input", renderList);
     platformEl.addEventListener("change", renderList);
     sortEl.addEventListener("change", renderList);
-    window.addEventListener("hashchange", route);
-    keepListAnchor(load(), ["#install"]);
-})();
+    window.addEventListener("hashchange", route, { signal });
+    keepListAnchor(load(), ["#install"], signal);
+});

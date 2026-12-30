@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 RiftWii contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-(function () {
+riftPage(function (signal, visit) {
     "use strict";
 
     const manual = document.getElementById("manual");
@@ -9,7 +9,8 @@
     const seconds = document.getElementById("seconds");
     const notes = document.getElementById("changes");
     const navigation = performance.getEntriesByType("navigation")[0];
-    let automatic = navigation?.type === "navigate" && !history.state?.visited && !document.wasDiscarded;
+    let automatic = visit === "push" || (visit === "initial" && navigation?.type === "navigate" &&
+        !history.state?.visited && !document.wasDiscarded);
     let timer;
 
     function add(parent, tag, text) {
@@ -113,6 +114,7 @@
     async function openPage() {
         try {
             const release = await newestRelease();
+            if (signal.aborted) return;
             document.getElementById("version").textContent = release.name || release.tag_name;
             const full = https(release.html_url);
             if (full) document.getElementById("fullNotes").href = full.href;
@@ -123,15 +125,16 @@
             manual.download = file.name;
             manual.textContent = "Download ZIP";
             manual.addEventListener("click", started);
-            document.addEventListener("visibilitychange", countdown);
+            document.addEventListener("visibilitychange", countdown, { signal });
             countdown();
         } catch {
             status.textContent = "The download link didn’t load. Get the ZIP from GitHub.";
         }
     }
 
-    window.addEventListener("pagehide", stop);
+    signal.addEventListener("abort", stop);
+    window.addEventListener("pagehide", stop, { signal });
     if (document.prerendering) {
-        document.addEventListener("prerenderingchange", openPage, { once: true });
+        document.addEventListener("prerenderingchange", openPage, { once: true, signal });
     } else openPage();
-})();
+});

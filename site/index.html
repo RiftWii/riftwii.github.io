@@ -4,7 +4,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script src="java/pages.js?v=20261229-5"></script>
+    <script src="java/pages.js?v=20261230-2"></script>
     <link rel="preload" href="resources/fonts/rounded-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RiftWii | Wii and GameCube game loader</title>
@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/style.css?v=20261229-5">
     <link rel="stylesheet" href="css/logo.css?v=20261229-9">
     <link rel="stylesheet" href="css/home.css?v=20261230-1">
-    <link rel="stylesheet" href="css/header.css?v=20261229-7">
+    <link rel="stylesheet" href="css/header.css?v=20261230-2">
 
     <meta property="og:title" content="RiftWii | Wii and GameCube game loader">
     <meta property="og:description" content="Play Wii and GameCube games online with friends through RiftPlay. Launch games, mods, channels and homebrew from one menu on Wii or Wii U.">
@@ -30,22 +30,6 @@
     type="image/png"
     href="resources/img/servericon.png?v=20261128"
 >
-    <script>
-        // These were parts of this page once. Old links to them still work.
-        (function () {
-            const moved = {
-                features: "features.html", riftplay: "features.html#riftplay",
-                tutorials: "tutorials.html", credits: "credits.html", guide: "guide/", themes: "themes.html",
-                apps: "apps.html", compatibility: "compatibility.html", rooms: "rooms.html"
-            };
-            function followSection() {
-                const place = location.hash.slice(1);
-                if (Object.hasOwn(moved, place)) location.replace(moved[place]);
-            }
-            followSection();
-            window.addEventListener("hashchange", followSection);
-        })();
-    </script>
 </head>
 <body class="loaded">
     <div class="background">
@@ -227,8 +211,8 @@
         </div>
     </footer>
 
-    <script src="java/header.js?v=20261229-5"></script>
-    <script src="java/home.js?v=20261229-8"></script>
+    <script src="java/header.js?v=20261230-2"></script>
+    <script src="java/home.js?v=20261230-2"></script>
     <i id="pageEnd" hidden></i>
 </body>
 </html>
